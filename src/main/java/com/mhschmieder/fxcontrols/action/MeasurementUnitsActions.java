@@ -41,23 +41,19 @@ import java.util.Collections;
  */
 public final class MeasurementUnitsActions {
 
-    public XAction _resetAction;
+    public XAction resetAction;
 
     public MeasurementUnitsActions( final ClientProperties pClientProperties ) {
-        _resetAction
-                =
-                com.mhschmieder.fxcontrols.action.LabeledActionFactory.getResetAction(
-                pClientProperties );
+        resetAction = LabeledActionFactory.getResetAction( pClientProperties );
 
         // The tool tip for "Reset" is unique per context so isn't in the
         // locale-sensitive resources for the generic action lookup.
-        _resetAction.setLongText( "Reset to Default Scientific Units" );
-        //$NON-NLS-1$
+        resetAction.setLongText( "Reset to Default Scientific Units" );
     }
 
     public Collection< Action > getMeasurementUnitsActionCollection() {
         final Collection< Action > measurementUnitsActionCollection
-                = Collections.singletonList( _resetAction );
+                = Collections.singletonList( resetAction );
 
         return measurementUnitsActionCollection;
     }
