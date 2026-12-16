@@ -37,7 +37,7 @@ import javafx.scene.layout.Region;
 
 public final class DataTableViewerToolBar extends ToolBar {
 
-    // Declare all of the tool bar components.
+    // Declare all the tool bar components.
     public FileActionButtons _fileActionButtons;
     public NavigationButtons _navigationButtons;
 

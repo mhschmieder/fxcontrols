@@ -40,7 +40,7 @@ import javafx.scene.layout.Region;
  */
 public class SvgViewerToolBar extends ToolBar {
 
-    // Declare all of the tool bar components.
+    // Declare all the tool bar components.
     public FileActionButtons _fileActionButtons;
 
     // Default constructor
