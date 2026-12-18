@@ -60,15 +60,12 @@ public class TableControlToolBar extends ToolBar {
         // Make the Nodes for the Tool Bar.
         tableActionButtons = new TableActionButtons( type, orientation );
 
-        // TODO: We should force the Table Action Buttons to right-justify, and
-        //  to stay right-justified if the window width changes.
-
         // Add all the Nodes to the Tool Bar.
         final ObservableList< Node > nodes = getItems();
         nodes.addAll( tableActionButtons.addButton,
                       tableActionButtons.removeButton );
 
-        // NOTE: This is a hack until the tool bar's parent node sets its
+        // NOTE: This is a hack until the Tool Bar's parent node sets its
         //  background and CSS is called to set the custom button colors.
         setBackground( tableActionButtons.addButton.getBackground() );
     }

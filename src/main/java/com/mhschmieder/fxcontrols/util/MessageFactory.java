@@ -250,27 +250,16 @@ public class MessageFactory {
      *                   clause
      * @return the descriptive clause to insert in "Confirm File Changes" alert
      */
-    public static String getFileSavePostActionClause( final FileAction fileAction ) {
+    public static String getFileSavePostActionClause(
+            final FileAction fileAction ) {
         String actionClause = "";
         switch ( fileAction ) {
-            case NEW:
-                actionClause = "creating a new one";
-                break;
-            case OPEN:
-                actionClause = "opening another one";
-                break;
-            case RUN_BATCH:
-                actionClause = "running a batch directory";
-                break;
-            case CLOSE:
-                actionClause = "closing the window";
-                break;
-            case EXIT:
-                actionClause = "exiting the application";
-                break;
-            //$CASES-OMITTED$
-            default:
-                break;
+            case NEW -> actionClause = "creating a new one";
+            case OPEN -> actionClause = "opening another one";
+            case RUN_BATCH -> actionClause = "running a batch directory";
+            case CLOSE -> actionClause = "closing the window";
+            case EXIT -> actionClause = "exiting the application";
+            default -> {}
         }
 
         return actionClause;
@@ -334,6 +323,24 @@ public class MessageFactory {
         return "Invalid User Account or Login Credentials";
     }
 
+    public static String getLegacyFileRenamedMasthead( final File file ) {
+        final String legacyFileRenamedMasthead = " Partially or Fully Loaded"
+                                                 + ",\nRenamed and Resaved for Compatibility";
+        return "Legacy " + getFilePromptMessage(
+                legacyFileRenamedMasthead,
+                file );
+    }
+
+    public static String getLegacyFileRenamedMessage( final File file ) {
+        final String legacyFileRenamedBody
+                = " was converted/resaved for compatibility."
+                  + " The new name is displayed in the title bar."
+                  + " Some settings may have been rejected as incompatible."
+                  + "\n\nUse Legacy Project Viewer to copy/paste missing "
+                  + "settings?";
+        return getFilePromptMessage( legacyFileRenamedBody, file );
+    }
+
     public static String getLoginCredentialsMasthead( final LoginType loginType,
                                                       final String loginTarget ) {
         return "Please Log In to the " + loginTarget + ' ' + loginType.label();
@@ -351,7 +358,8 @@ public class MessageFactory {
         return "Login Error";
     }
 
-    public static String getMissingGraphicsSourceOnSaveMessage( final File file ) {
+    public static String getMissingGraphicsSourceOnSaveMessage(
+            final File file ) {
         final String errorMessageBody =
                 " was partially saved as the graphics import source has moved,"
                 + " is missing from file system, or is corrupted.";
@@ -451,7 +459,8 @@ public class MessageFactory {
         return securityManagedFileMessage;
     }
 
-    public static String getServerRequestFileWriteErrorMessage( final File file ) {
+    public static String getServerRequestFileWriteErrorMessage(
+            final File file ) {
         final String errorMessageBody =
                 " could not save server request due to write access denied."
                 + " Please see Session Log for details (if the JRE forwarded "
@@ -462,7 +471,8 @@ public class MessageFactory {
         return serverRequestFileNotSavedMessage;
     }
 
-    public static String getServerResponseFileWriteErrorMessage( final File file ) {
+    public static String getServerResponseFileWriteErrorMessage(
+            final File file ) {
         final String errorMessageBody =
                 " could not save server response due to write access denied."
                 + " Please see Session Log for details (if the JRE forwarded "
