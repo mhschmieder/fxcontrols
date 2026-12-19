@@ -50,13 +50,17 @@ public class PredictToolBar extends ToolBar {
 
     // Default constructor
     public PredictToolBar( final PredictActions predictActions,
+                           final boolean hasOptionalCheckBox,
                            final XAction resetAction,
                            final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initToolBar( pClientProperties, predictActions, resetAction );
+            initToolBar( pClientProperties,
+                         hasOptionalCheckBox,
+                         predictActions,
+                         resetAction );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -65,6 +69,7 @@ public class PredictToolBar extends ToolBar {
 
     // Initialize the JavaFX components in this GUI sub-hierarchy.
     private void initToolBar( final ClientProperties pClientProperties,
+                              final boolean hasOptionalCheckBox,
                               final PredictActions predictActions,
                               final XAction resetAction ) {
         // Make the JavaFX Nodes for the Tool Bar.
@@ -75,11 +80,26 @@ public class PredictToolBar extends ToolBar {
         toolbarNodes.addAll( predictButtons.predictButton,
                              predictButtons.clearButton );
 
+        // If there should be a custom Check Box, call the overridable method.
+        if ( hasOptionalCheckBox ) {
+            addOptionalCheckBox( toolbarNodes );
+        }
+
         // If provided, add a button for the Reset Action.
         if ( resetAction != null ) {
             addResetButton( resetAction, toolbarNodes, pClientProperties );
         }
     }
+
+    /**
+     * Adds an optional Check Box between the Predict Buttons and Reset Button.
+     * <p>
+     * NOTE: As optional check boxes are rarer than the need for a Reset Button,
+     *  this method is a no-op unless overridden by a subclass.
+     * </p>
+     */
+    protected void addOptionalCheckBox(
+            final ObservableList< Node > toolbarNodes ) {}
 
     private void addResetButton( final XAction resetAction,
                                  final ObservableList< Node > toolbarNodes,
@@ -90,7 +110,7 @@ public class PredictToolBar extends ToolBar {
                 resetAction );
 
         // Add a spacer to separate logical groupings. This forces the Reset
-        //  Button to right-justify, even if the window width changes.
+        //  Button to right-justify, even if window width changes.
         final Region spacer = new Region();
         HBox.setHgrow( spacer, Priority.ALWAYS );
 

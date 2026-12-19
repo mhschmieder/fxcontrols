@@ -33,66 +33,54 @@ package com.mhschmieder.fxcontrols.control;
 import com.mhschmieder.fxcontrols.action.NaturalEnvironmentActions;
 import com.mhschmieder.jcommons.util.ClientProperties;
 
-import javafx.scene.control.Button;
+import javafx.collections.ObservableList;
+import javafx.scene.Node;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.ToolBar;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 
 /**
  * This class implemented the main Tool Bar for Natural Environment.
  */
-public final class NaturalEnvironmentToolBar extends ToolBar {
+public final class NaturalEnvironmentToolBar extends PredictToolBar {
 
     // Declare tool bar buttons for shortcuts, etc.
-    public PredictButtons predictButtons;
     public CheckBox useAirAttenuationCheckBox;
-    public Button resetButton;
 
     // Default constructor
     public NaturalEnvironmentToolBar(
             final NaturalEnvironmentActions naturalEnvironmentActions,
             final ClientProperties pClientProperties ) {
-        // Always call the superclass constructor first!
-        super();
-
-        try {
-            initToolBar( pClientProperties, naturalEnvironmentActions );
-        }
-        catch ( final Exception ex ) {
-            ex.printStackTrace();
-        }
-    }
-
-    private void initToolBar(
-            final ClientProperties pClientProperties,
-            final NaturalEnvironmentActions naturalEnvironmentActions ) {
-        // Make the Nodes for the Tool Bar.
-        predictButtons = new PredictButtons(
-                pClientProperties,
-                naturalEnvironmentActions.predictActions );
+        // NOTE: We make the Air Attenuation Check Box immediately so that the
+        //  Optional Check Box method in the superclass doesn't need reference.
         useAirAttenuationCheckBox
                 = LabeledControlFactory.getUseAirAttenuationCheckBox(
                 pClientProperties,
                 naturalEnvironmentActions.useAirAttenuationAction );
-        resetButton = LabeledControlFactory.getResetButton(
-                pClientProperties,
-                naturalEnvironmentActions.resetAction );
 
-        // Add some spacers to separate logical groupings.
-        // NOTE: We also force the Reset button to right-justify, and to stay
-        //  right-justified if the window width changes, by using a spacer.
-        final int spacerWidth = 40;
-        final Region spacer1 = new Region();
-        final Region spacer2 = new Region();
-        spacer2.setPrefWidth( spacerWidth );
-        HBox.setHgrow( spacer1, Priority.ALWAYS );
+        // Always call the superclass constructor first!
+        super( naturalEnvironmentActions.predictActions,
+               true,
+               naturalEnvironmentActions.resetAction,
+               pClientProperties );
+    }
 
-        // Add all the Nodes to the Tool Bar.
-        getItems().addAll( predictButtons.predictButton,
-                           predictButtons.clearButton,
-                           spacer1, useAirAttenuationCheckBox,
-                           spacer2, resetButton );
+    /**
+     * Adds the custom Air Attenuation check box between the Predict Buttons and
+     * Reset Button.
+     * <p>
+     * NOTE: As optional check boxes are rarer than the need for a Reset Button,
+     *  this method is overridden by this subclass so that a domain-named Check
+     *  Box can be accessed by downstream clients and lead to clearer code.
+     */
+    @Override
+    protected void addOptionalCheckBox(
+            final ObservableList< Node > toolbarNodes ) {
+        // Add a spacer to separate logical groupings between the standard
+        // Predict Buttons and the Reset Button, even if window width changes.
+        final Region spacer = new Region();
+
+        // Add the Air Attenuation Check Box to the existing Tool Bar via its
+        // node list, along with the spacer.
+        toolbarNodes.addAll( spacer, resetButton );
     }
 }
