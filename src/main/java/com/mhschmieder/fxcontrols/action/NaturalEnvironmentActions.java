@@ -41,33 +41,30 @@ import javafx.scene.paint.Color;
 /**
  * This is a struct-like container for actions used by Natural Environment.
  */
-public final class NaturalEnvironmentActions {
+public final class NaturalEnvironmentActions extends DefaultActions {
 
     private final boolean vectorGraphicsSupported;
     public FileActions fileActions;
     public SettingsActions settingsActions;
-    public SimulationActions simulationActions;
+    public PredictActions predictActions;
     public XAction useAirAttenuationAction;
-    public XAction resetAction;
 
-    public NaturalEnvironmentActions( final ClientProperties pClientProperties,
-                                      final boolean pVectorGraphicsSupported ) {
+    public NaturalEnvironmentActions(
+            final boolean pVectorGraphicsSupported,
+            final ClientProperties pClientProperties ) {
+        // Always call the superclass constructor first!
+        super( "Reset Natural Environment to Default Values",
+               pClientProperties );
+
         vectorGraphicsSupported = pVectorGraphicsSupported;
 
         fileActions = new FileActions( pClientProperties );
         settingsActions = new SettingsActions( pClientProperties );
-        simulationActions = new SimulationActions( pClientProperties );
+        predictActions = new PredictActions( pClientProperties );
 
         useAirAttenuationAction
                 = LabeledActionFactory.getUseAirAttenuationAction(
                 pClientProperties );
-
-        resetAction = LabeledActionFactory.getResetAction( pClientProperties );
-
-        // The tool tip for "Reset" is unique per context so isn't in the
-        // locale-sensitive resources for the generic action lookup.
-        resetAction.setLongText(
-                "Reset Natural Environment to Default " + "Values" );
     }
 
     public Collection< Action > getBackgroundColorChoiceCollection() {
@@ -77,40 +74,44 @@ public final class NaturalEnvironmentActions {
 
     public Collection< Action > getExportActionCollection() {
         // Forward this method to the File actions container.
-        return fileActions.getExportActionCollection( true, false );
+        return fileActions.getExportActionCollection(
+                true, false );
     }
 
-    public Collection< Action > getFileActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getFileActionCollection(
+            final ClientProperties pClientProperties ) {
         // Forward this method to the File actions container.
         // TODO: Enable standard Vector Graphics Export for XT.
-        return fileActions.getFileActionCollection( pClientProperties,
-                                                    vectorGraphicsSupported,
-                                                    false );
+        return fileActions.getFileActionCollection(
+                pClientProperties,
+                vectorGraphicsSupported,
+                false );
     }
 
-    public Collection< Action > getNaturalEnvironmentMenuBarActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getNaturalEnvironmentMenuBarActionCollection(
+            final ClientProperties pClientProperties ) {
         // TODO: Enable standard Vector Graphics Export for XT.
         final XActionGroup fileActionGroup
-                = LabeledActionFactory.getFileActionGroup( pClientProperties,
-                                                           fileActions,
-                                                           vectorGraphicsSupported,
-                                                           false );
+                = LabeledActionFactory.getFileActionGroup(
+                        pClientProperties,
+                        fileActions,
+                        vectorGraphicsSupported,
+                        false );
 
         final XActionGroup settingsActionGroup
-                =
-                LabeledActionFactory.getSettingsActionGroup( pClientProperties,
-                                                               settingsActions,
-                                                               true );
+                = LabeledActionFactory.getSettingsActionGroup(
+                        pClientProperties,
+                        settingsActions,
+                        true );
 
-        final XActionGroup simulationActionGroup
-                = LabeledActionFactory.getSimulationActionGroup(
-                pClientProperties,
-                simulationActions );
+        final XActionGroup predictActionGroup
+                = LabeledActionFactory.getPredictActionGroup(
+                pClientProperties, predictActions );
 
         final Collection< Action > naturalEnvironmentMenuBarActionCollection
                 = Arrays.asList( fileActionGroup,
                                  settingsActionGroup,
-                                 simulationActionGroup );
+                                 predictActionGroup );
 
         return naturalEnvironmentMenuBarActionCollection;
     }
@@ -120,21 +121,25 @@ public final class NaturalEnvironmentActions {
         return settingsActions.getSelectedBackgroundColorName();
     }
 
-    public Collection< Action > getSettingsActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getSettingsActionCollection(
+            final ClientProperties pClientProperties ) {
         // Forward this method to the File actions container.
-        return settingsActions.getSettingsActionCollection( pClientProperties,
-                                                            true );
+        return settingsActions.getSettingsActionCollection(
+                pClientProperties,
+                true );
     }
 
-    public Collection< Action > getSimulationActionCollection( final ClientProperties pClientProperties ) {
-        // Forward this method to the Simulation actions container.
-        return simulationActions.getSimulationActionCollection(
+    public Collection< Action > getPredictActionCollection(
+            final ClientProperties pClientProperties ) {
+        // Forward this method to the Predict actions container.
+        return predictActions.getPredictActionCollection(
                 pClientProperties );
     }
 
     public Collection< Action > getWindowSizeActionCollection() {
         // Forward this method to the Settings actions container.
-        return settingsActions.getWindowSizeActionCollection( true );
+        return settingsActions.getWindowSizeActionCollection(
+                true );
     }
 
     public boolean isUseAirAttenuation() {

@@ -30,24 +30,33 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.fxcontrols.action.SimulationActions;
+import com.mhschmieder.fxcontrols.action.PredictActions;
+import com.mhschmieder.fxcontrols.action.XAction;
 import com.mhschmieder.jcommons.util.ClientProperties;
 
+import javafx.collections.ObservableList;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.ToolBar;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 
 public class PredictToolBar extends ToolBar {
 
     // Declare tool bar buttons for shortcuts, etc.
     public PredictButtons predictButtons;
+    public Button resetButton;
 
     // Default constructor
-    public PredictToolBar( final ClientProperties pClientProperties,
-                           final SimulationActions simulationActions ) {
+    public PredictToolBar( final PredictActions predictActions,
+                           final XAction resetAction,
+                           final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initToolBar( pClientProperties, simulationActions );
+            initToolBar( pClientProperties, predictActions, resetAction );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -55,14 +64,37 @@ public class PredictToolBar extends ToolBar {
     }
 
     // Initialize the JavaFX components in this GUI sub-hierarchy.
-    private final void initToolBar( final ClientProperties pClientProperties,
-                                    final SimulationActions simulationActions ) {
+    private void initToolBar( final ClientProperties pClientProperties,
+                              final PredictActions predictActions,
+                              final XAction resetAction ) {
         // Make the JavaFX Nodes for the Tool Bar.
-        predictButtons = new PredictButtons( pClientProperties,
-                                             simulationActions );
+        predictButtons = new PredictButtons( pClientProperties, predictActions );
 
         // Add all the Nodes to the Tool Bar.
-        getItems().addAll( predictButtons.predictButton,
-                           predictButtons.clearButton );
+        final ObservableList< Node > toolbarNodes = getItems();
+        toolbarNodes.addAll( predictButtons.predictButton,
+                             predictButtons.clearButton );
+
+        // If provided, add a button for the Reset Action.
+        if ( resetAction != null ) {
+            addResetButton( resetAction, toolbarNodes, pClientProperties );
+        }
+    }
+
+    private void addResetButton( final XAction resetAction,
+                                 final ObservableList< Node > toolbarNodes,
+                                 final ClientProperties pClientProperties) {
+        // Make the Reset Button from the provided Reset Action.
+        resetButton = LabeledControlFactory.getResetButton(
+                pClientProperties,
+                resetAction );
+
+        // Add a spacer to separate logical groupings. This forces the Reset
+        //  Button to right-justify, even if the window width changes.
+        final Region spacer = new Region();
+        HBox.setHgrow( spacer, Priority.ALWAYS );
+
+        // Add the Reset Button to the existing Tool Bar via its node list.
+        toolbarNodes.addAll( spacer, resetButton );
     }
 }

@@ -33,28 +33,42 @@ package com.mhschmieder.fxcontrols.action;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 
 /**
- * This is a struct-like container for actions used by Measurement Units.
+ * This is a struct-like container for common actions for predictions.
+ * <p>
+ * NOTE: This class is not final, so that it can be derived for additions, such
+ *  as a Simulation Actions class that might add temporal actions such as
+ *  playback, pause, stop, restart when predicting as part of a simulation run.
  */
-public final class MeasurementUnitsActions {
+public class PredictActions {
 
-    public XAction resetAction;
+    public XAction predictAction;
+    public XAction clearAction;
 
-    public MeasurementUnitsActions( final ClientProperties pClientProperties ) {
-        resetAction = LabeledActionFactory.getResetAction( pClientProperties );
-
-        // The tool tip for "Reset" is unique per context so isn't in the
-        // locale-sensitive resources for the generic action lookup.
-        resetAction.setLongText( "Reset to Default Scientific Units" );
+    public PredictActions( final ClientProperties pClientProperties ) {
+        predictAction
+                = LabeledActionFactory.getPredictAction( pClientProperties );
+        clearAction = LabeledActionFactory.getClearAction( pClientProperties );
     }
 
-    public Collection< Action > getMeasurementUnitsActionCollection() {
-        final Collection< Action > measurementUnitsActionCollection
-                = Collections.singletonList( resetAction );
+    // NOTE: This method is not final, so that it can be derived for additions.
+    public Collection< Action > getPredictActionCollection(
+            final ClientProperties pClientProperties ) {
+        final Collection< Action > predictctionCollection = new ArrayList<>();
 
-        return measurementUnitsActionCollection;
+        predictctionCollection.add( predictAction );
+        predictctionCollection.add( clearAction );
+
+        // Disable the Predict action until there is valid criteria.
+        predictAction.setDisabled( true );
+
+        // Disable the Clear action until there is a valid prediction response
+        // from the server.
+        clearAction.setDisabled( true );
+
+        return predictctionCollection;
     }
 }

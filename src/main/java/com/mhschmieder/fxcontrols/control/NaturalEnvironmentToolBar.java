@@ -45,13 +45,15 @@ import javafx.scene.layout.Region;
  */
 public final class NaturalEnvironmentToolBar extends ToolBar {
 
-    public PredictButtons _predictButtons;
-    public CheckBox _useAirAttenuationCheckBox;
-    public Button _resetButton;
+    // Declare tool bar buttons for shortcuts, etc.
+    public PredictButtons predictButtons;
+    public CheckBox useAirAttenuationCheckBox;
+    public Button resetButton;
 
     // Default constructor
-    public NaturalEnvironmentToolBar( final ClientProperties pClientProperties,
-                                      final NaturalEnvironmentActions naturalEnvironmentActions ) {
+    public NaturalEnvironmentToolBar(
+            final NaturalEnvironmentActions naturalEnvironmentActions,
+            final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super();
 
@@ -63,21 +65,24 @@ public final class NaturalEnvironmentToolBar extends ToolBar {
         }
     }
 
-    private void initToolBar( final ClientProperties pClientProperties,
-                              final NaturalEnvironmentActions naturalEnvironmentActions ) {
+    private void initToolBar(
+            final ClientProperties pClientProperties,
+            final NaturalEnvironmentActions naturalEnvironmentActions ) {
         // Make the Nodes for the Tool Bar.
-        _predictButtons = new PredictButtons( pClientProperties,
-                                              naturalEnvironmentActions.simulationActions );
-        _useAirAttenuationCheckBox
+        predictButtons = new PredictButtons(
+                pClientProperties,
+                naturalEnvironmentActions.predictActions );
+        useAirAttenuationCheckBox
                 = LabeledControlFactory.getUseAirAttenuationCheckBox(
                 pClientProperties,
                 naturalEnvironmentActions.useAirAttenuationAction );
-        _resetButton = LabeledControlFactory.getResetButton( pClientProperties,
-                                                             naturalEnvironmentActions.resetAction );
+        resetButton = LabeledControlFactory.getResetButton(
+                pClientProperties,
+                naturalEnvironmentActions.resetAction );
 
         // Add some spacers to separate logical groupings.
         // NOTE: We also force the Reset button to right-justify, and to stay
-        // right-justified if the window width changes.
+        //  right-justified if the window width changes, by using a spacer.
         final int spacerWidth = 40;
         final Region spacer1 = new Region();
         final Region spacer2 = new Region();
@@ -85,11 +90,9 @@ public final class NaturalEnvironmentToolBar extends ToolBar {
         HBox.setHgrow( spacer1, Priority.ALWAYS );
 
         // Add all the Nodes to the Tool Bar.
-        getItems().addAll( _predictButtons.predictButton,
-                           _predictButtons.clearButton,
-                           spacer1,
-                           _useAirAttenuationCheckBox,
-                           spacer2,
-                           _resetButton );
+        getItems().addAll( predictButtons.predictButton,
+                           predictButtons.clearButton,
+                           spacer1, useAirAttenuationCheckBox,
+                           spacer2, resetButton );
     }
 }

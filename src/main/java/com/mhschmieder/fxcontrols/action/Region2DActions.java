@@ -41,27 +41,27 @@ import javafx.scene.paint.Color;
 /**
  * This is a struct-like container for actions used by Region2D.
  */
-public final class Region2DActions {
+public final class Region2DActions extends DefaultActions {
 
     public FileActions fileActions;
     public SettingsActions settingsActions;
-    public SimulationActions simulationActions;
+    public PredictActions predictActions;
 
-    public XAction resetAction;
-
-    public Region2DActions( final ClientProperties pClientProperties,
-                            final String propertiesCategory ) {
-        fileActions = new FileActions( pClientProperties );
-        settingsActions = new SettingsActions( pClientProperties );
-        simulationActions = new SimulationActions( pClientProperties );
-
-        resetAction = LabeledActionFactory.getResetAction( pClientProperties );
-
+    public Region2DActions( final String propertiesCategory,
+                            final ClientProperties pClientProperties ) {
         // The tool tip for "Reset" is unique per context so isn't in the
         // locale-sensitive resources for the generic action lookup.
-        final String toolTipText = "Reset " + propertiesCategory
+        final String tooltipText = "Reset " + propertiesCategory
                                    + " to Default Values";
-        resetAction.setLongText( toolTipText );
+
+        // Always call the superclass constructor first!
+        super( tooltipText, pClientProperties );
+
+        fileActions = new FileActions( pClientProperties );
+        settingsActions = new SettingsActions( pClientProperties );
+        predictActions = new PredictActions( pClientProperties );
+
+        resetAction = LabeledActionFactory.getResetAction( pClientProperties );
     }
 
     public Collection< Action > getBackgroundColorChoiceCollection() {
@@ -71,40 +71,44 @@ public final class Region2DActions {
 
     public Collection< Action > getExportActionCollection() {
         // Forward this method to the File actions container.
-        return fileActions.getExportActionCollection( true, false );
+        return fileActions.getExportActionCollection(
+                true, false );
     }
 
-    public Collection< Action > getFileActionCollection( final ClientProperties pClientProperties,
-                                                         final boolean vectorGraphicsSupported ) {
+    public Collection< Action > getFileActionCollection(
+            final ClientProperties pClientProperties,
+            final boolean vectorGraphicsSupported ) {
         // Forward this method to the File actions container.
-        return fileActions.getFileActionCollection( pClientProperties,
-                                                    vectorGraphicsSupported,
-                                                    false );
+        return fileActions.getFileActionCollection(
+                pClientProperties,
+                vectorGraphicsSupported,
+                false );
     }
 
-    public Collection< Action > getRegion2DMenuBarActionCollection( final ClientProperties pClientProperties,
-                                                                    final boolean vectorGraphicsSupported ) {
+    public Collection< Action > getRegion2DMenuBarActionCollection(
+            final ClientProperties pClientProperties,
+            final boolean vectorGraphicsSupported ) {
         final XActionGroup fileActionGroup
-                = LabeledActionFactory.getFileActionGroup( pClientProperties,
-                                                           fileActions,
-                                                           vectorGraphicsSupported,
-                                                           false );
+                = LabeledActionFactory.getFileActionGroup(
+                        pClientProperties,
+                        fileActions,
+                        vectorGraphicsSupported,
+                        false );
 
         final XActionGroup settingsActionGroup
-                =
-                LabeledActionFactory.getSettingsActionGroup( pClientProperties,
-                                                               settingsActions,
-                                                               true );
+                = LabeledActionFactory.getSettingsActionGroup(
+                        pClientProperties,
+                        settingsActions,
+                        true );
 
-        final XActionGroup simulationActionGroup
-                = LabeledActionFactory.getSimulationActionGroup(
-                pClientProperties,
-                simulationActions );
+        final XActionGroup predictActionGroup
+                = LabeledActionFactory.getPredictActionGroup(
+                pClientProperties, predictActions );
 
         final Collection< Action > region2DMenuBarActionCollection
                 = Arrays.asList( fileActionGroup,
                                  settingsActionGroup,
-                                 simulationActionGroup );
+                                 predictActionGroup );
 
         return region2DMenuBarActionCollection;
     }
@@ -114,15 +118,17 @@ public final class Region2DActions {
         return settingsActions.getSelectedBackgroundColorName();
     }
 
-    public Collection< Action > getSettingsActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getSettingsActionCollection(
+            final ClientProperties pClientProperties ) {
         // Forward this method to the File actions container.
         return settingsActions.getSettingsActionCollection( pClientProperties,
                                                             true );
     }
 
-    public Collection< Action > getSimulationActionCollection( final ClientProperties pClientProperties ) {
-        // Forward this method to the Simulation actions container.
-        return simulationActions.getSimulationActionCollection(
+    public Collection< Action > getPredictActionCollection(
+            final ClientProperties pClientProperties ) {
+        // Forward this method to the Predict actions container.
+        return predictActions.getPredictActionCollection(
                 pClientProperties );
     }
 

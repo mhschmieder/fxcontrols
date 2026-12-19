@@ -944,24 +944,20 @@ public class LabeledActionFactory {
                                         null );
     }
 
-    @SuppressWarnings( "nls" )
-    public static XActionGroup getSimulationActionGroup( final ClientProperties pClientProperties,
-                                                         final SimulationActions simulationActions ) {
-        final Collection< Action > simulationActionCollection
-                = simulationActions.getSimulationActionCollection(
+    public static XActionGroup getPredictActionGroup(
+            final ClientProperties pClientProperties,
+            final PredictActions predictActions ) {
+        final Collection< Action > predictActionCollection
+                = predictActions.getPredictActionCollection(
                 pClientProperties );
 
-        final XActionGroup simulationActionGroup
-                = ActionFactory.makeActionGroup( pClientProperties,
-                                                 simulationActionCollection,
-                                                 BUNDLE_NAME,
-                                                 "simulation",
-                                                 null );
-
-        return simulationActionGroup;
+        return ActionFactory.makeActionGroup( pClientProperties,
+                                              predictActionCollection,
+                                              BUNDLE_NAME,
+                                              "simulation",
+                                              null );
     }
 
-    @SuppressWarnings( "nls" )
     public static XAction getTestClearPreferencesAction( final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,

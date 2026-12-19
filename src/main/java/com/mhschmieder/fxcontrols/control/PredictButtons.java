@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.fxcontrols.action.SimulationActions;
+import com.mhschmieder.fxcontrols.action.PredictActions;
 import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.control.Button;
@@ -46,17 +46,17 @@ public class PredictButtons {
 
     // Default constructor
     public PredictButtons( final ClientProperties pClientProperties,
-                           final SimulationActions simulationActions ) {
+                           final PredictActions predictActions ) {
         clientProperties = pClientProperties;
 
-        if ( simulationActions != null ) {
+        if ( predictActions != null ) {
             // Make the Action Buttons.
             predictButton = LabeledControlFactory.getPredictButton(
                     clientProperties,
-                    simulationActions.predictAction );
+                    predictActions.predictAction );
             clearButton
                     = LabeledControlFactory.getClearButton( clientProperties,
-                                                            simulationActions.clearAction );
+                                                            predictActions.clearAction );
         }
         else {
             // Make the Action Buttons.

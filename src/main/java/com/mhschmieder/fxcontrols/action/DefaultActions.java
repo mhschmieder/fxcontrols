@@ -33,41 +33,28 @@ package com.mhschmieder.fxcontrols.action;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
-import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 
 /**
- * This is a struct-like container for common Tools actions.
- * <p>
- * NOTE: This class is not final, so that it can be derived for additions.
+ * This is a struct-like container for default actions shared by most action
+ * sets. It currently contains only a Reset Action, but it may eventually add
+ * conditional buttons that are common enough to want to avoid copy/paste code.
  */
-public class SimulationActions {
+public class DefaultActions {
 
-    public XAction predictAction;
-    public XAction clearAction;
+    public XAction resetAction;
 
-    public SimulationActions( final ClientProperties pClientProperties ) {
-        predictAction
-                = LabeledActionFactory.getPredictAction( pClientProperties );
-        clearAction = LabeledActionFactory.getClearAction( pClientProperties );
+    public DefaultActions( final String tooltipText,
+                           final ClientProperties pClientProperties ) {
+        resetAction = LabeledActionFactory.getResetAction( pClientProperties );
+
+        // The tool tip for "Reset" is unique per context so isn't in the
+        // locale-sensitive resources for the generic action lookup.
+        resetAction.setLongText( tooltipText );
     }
 
-    // NOTE: This method is not final, so that it can be derived for
-    //  additions.
-    public Collection< Action > getSimulationActionCollection( final ClientProperties pClientProperties ) {
-        final Collection< Action > simulationActionCollection
-                = new ArrayList<>();
-
-        simulationActionCollection.add( predictAction );
-        simulationActionCollection.add( clearAction );
-
-        // Disable the Predict action until there is valid criteria.
-        predictAction.setDisabled( true );
-
-        // Disable the Clear action until there is a valid prediction response
-        // from the server.
-        clearAction.setDisabled( true );
-
-        return simulationActionCollection;
+    public Collection< Action > getDefaultActionCollection() {
+        return Collections.singletonList( resetAction );
     }
 }

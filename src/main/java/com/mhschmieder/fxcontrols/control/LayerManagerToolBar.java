@@ -42,7 +42,7 @@ import javafx.scene.layout.Region;
 
 public final class LayerManagerToolBar extends ToolBar {
 
-    // Declare all of the Tool Bar Nodes.
+    // Declare all the Tool Bar Nodes.
     public PredictButtons _predictButtons;
     public LayerActionButtons _layerActionButtons;
 
@@ -64,12 +64,12 @@ public final class LayerManagerToolBar extends ToolBar {
                               final LayerManagerActions layerManagerActions ) {
         // Make the Nodes for the Tool Bar.
         _predictButtons = new PredictButtons( pClientProperties,
-                                              layerManagerActions.simulationActions );
+                                              layerManagerActions.predictActions );
         _layerActionButtons = new LayerActionButtons();
 
         // Add some spacers to separate logical groupings.
         // NOTE: We force the Layer Control Buttons to right-justify, and to
-        // stay right-justified if the window width changes.
+        //  stay right-justified if the window width changes, by using a spacer.
         final Region spacer = new Region();
         HBox.setHgrow( spacer, Priority.ALWAYS );
 

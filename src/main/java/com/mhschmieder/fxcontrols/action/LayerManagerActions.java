@@ -45,12 +45,12 @@ public final class LayerManagerActions {
 
     public FileActions fileActions;
     public SettingsActions settingsActions;
-    public SimulationActions simulationActions;
+    public PredictActions predictActions;
 
     public LayerManagerActions( final ClientProperties pClientProperties ) {
         fileActions = new FileActions( pClientProperties );
         settingsActions = new SettingsActions( pClientProperties );
-        simulationActions = new SimulationActions( pClientProperties );
+        predictActions = new PredictActions( pClientProperties );
     }
 
     public Collection< Action > getBackgroundColorChoiceCollection() {
@@ -83,14 +83,13 @@ public final class LayerManagerActions {
                                                                settingsActions,
                                                                true );
 
-        final XActionGroup simulationActionGroup
-                = LabeledActionFactory.getSimulationActionGroup(
-                pClientProperties,
-                simulationActions );
+        final XActionGroup predictActionGroup
+                = LabeledActionFactory.getPredictActionGroup(
+                pClientProperties, predictActions );
 
         return Arrays.asList( fileActionGroup,
                               settingsActionGroup,
-                              simulationActionGroup );
+                              predictActionGroup );
     }
 
     public String getSelectedBackgroundColorName() {
@@ -104,9 +103,10 @@ public final class LayerManagerActions {
                                                             true );
     }
 
-    public Collection< Action > getSimulationActionCollection( final ClientProperties pClientProperties ) {
-        // Forward this method to the Simulation actions container.
-        return simulationActions.getSimulationActionCollection(
+    public Collection< Action > getPredictActionCollection(
+            final ClientProperties pClientProperties ) {
+        // Forward this method to the Predict actions container.
+        return predictActions.getPredictActionCollection(
                 pClientProperties );
     }
 
