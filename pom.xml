@@ -5,7 +5,7 @@
     <parent>
         <artifactId>jxlab</artifactId>
         <groupId>com.mhschmieder</groupId>
-        <version>1.0.0</version>
+        <version>1.0.1</version>
     </parent>
 
     <modelVersion>4.0.0</modelVersion>
@@ -59,7 +59,7 @@
         <dependency>
             <groupId>org.controlsfx</groupId>
             <artifactId>controlsfx</artifactId>
-            <version>11.2.5</version>
+            <version>11.2.7</version>
         </dependency>
         <dependency>
             <groupId>com.mhschmieder</groupId>
@@ -69,12 +69,12 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
-            <version>25.0.4</version>
+            <version>25.0.5.1</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
-            <version>25.0.4</version>
+            <version>25.0.5.1</version>
         </dependency>
         <dependency>
             <groupId>com.mhschmieder</groupId>
