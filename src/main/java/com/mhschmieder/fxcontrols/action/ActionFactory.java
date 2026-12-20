@@ -124,7 +124,7 @@ public final class ActionFactory {
         // Set the action's associated graphic, with or without an icon
         // reference, using direct loading as we trust the icon dimensions.
         if ( ( jarRelativeIconFilename != null )
-             && !jarRelativeIconFilename.trim().isEmpty() ) {
+             && !jarRelativeIconFilename.isBlank() ) {
             final ImageView actionGraphic = ImageUtilities.createIcon(
                     jarRelativeIconFilename );
             action.setGraphic( actionGraphic );
@@ -144,7 +144,7 @@ public final class ActionFactory {
                 itemName,
                 true );
 
-        if ( ( menuItemLabel != null ) && !menuItemLabel.trim().isEmpty() ) {
+        if ( ( menuItemLabel != null ) && !menuItemLabel.isBlank() ) {
             // Set the standard action label, with the adjusted mnemonic.
             action.setText( menuItemLabel );
 
@@ -176,13 +176,13 @@ public final class ActionFactory {
         }
 
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         // If an accelerator is assigned, get it from a resource bundle.
         final KeyCombination acceleratorKeyCombination
-                = makeAcceleratorKeyCombination( clientProperties,
+                = makeAcceleratorKeyCombination( clientProperties.systemType,
                                                  groupName,
                                                  itemName,
                                                  resourceBundle );
@@ -192,16 +192,15 @@ public final class ActionFactory {
     }
 
     // If an accelerator is assigned, get it from a resource bundle.
-    @SuppressWarnings( "nls" )
-    public static KeyCombination makeAcceleratorKeyCombination( final ClientProperties clientProperties,
-                                                                final String groupName,
-                                                                final String itemName,
-                                                                final ResourceBundle resourceBundle ) {
+    public static KeyCombination makeAcceleratorKeyCombination(
+            final SystemType systemType,
+            final String groupName,
+            final String itemName,
+            final ResourceBundle resourceBundle ) {
         // There must always be both a group name and an item name for each
         // action, in order to find its accelerator from the resource bundle.
-        if ( ( groupName == null ) || groupName.isEmpty() || ( itemName
-                                                               == null )
-             || itemName.isEmpty() ) {
+        if ( ( groupName == null ) || groupName.isEmpty()
+             || ( itemName == null ) || itemName.isEmpty() ) {
             return null;
         }
 
@@ -210,23 +209,28 @@ public final class ActionFactory {
 
         // Generate the resource lookup key for the action accelerator.
         final String resourceKey = actionName + ".accelerator" + (
-                clientProperties.systemType == SystemType.MACOS
+                systemType == SystemType.MACOS
                 ? ".mac"
                 : "" );
 
         try {
             // NOTE: Not all actions have Accelerators, so we have to check
-            // first to see if one is present, to avoid unnecessary exceptions.
+            //  first to see if one is present, to avoid unnecessary exceptions.
             if ( !resourceBundle.containsKey( resourceKey ) ) {
                 return null;
             }
 
             String acceleratorText = resourceBundle.getString( resourceKey );
-            acceleratorText = acceleratorText.replace( "alt", "Alt" );
-            acceleratorText = acceleratorText.replace( "control", "Ctrl" );
-            acceleratorText = acceleratorText.replace( "meta", "Meta" );
-            acceleratorText = acceleratorText.replace( "shift", "Shift" );
-            acceleratorText = acceleratorText.replace( " ", "+" );
+            acceleratorText = acceleratorText.replace(
+                    "alt", "Alt" );
+            acceleratorText = acceleratorText.replace(
+                    "control", "Ctrl" );
+            acceleratorText = acceleratorText.replace(
+                    "meta", "Meta" );
+            acceleratorText = acceleratorText.replace(
+                    "shift", "Shift" );
+            acceleratorText = acceleratorText.replace(
+                    " ", "+" );
 
             return KeyCombination.keyCombination( acceleratorText );
         }
@@ -251,8 +255,8 @@ public final class ActionFactory {
         }
 
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         // If long text is assigned, get it from a resource bundle.

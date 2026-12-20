@@ -35,37 +35,38 @@ import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
-import javafx.scene.control.ToolBar;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 
-public final class LayerManagerToolBar extends ToolBar {
+public final class LayerPropertiesToolBar extends PredictToolBar {
 
     // Declare all the Tool Bar Nodes.
-    public PredictButtons _predictButtons;
-    public LayerActionButtons _layerActionButtons;
+    public LayerPropertiesButtons layerPropertiesButtons;
 
-    // Default constructor
-    public LayerManagerToolBar( final ClientProperties pClientProperties,
-                                final LayerManagerActions layerManagerActions ) {
+    // Default constructor.
+    public LayerPropertiesToolBar( final LayerManagerActions layerManagerActions,
+                                   final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
-        super();
+        super( layerManagerActions.predictActions,
+               false,
+               null,
+               pClientProperties );
 
         try {
-            initToolBar( pClientProperties, layerManagerActions );
+            initToolBar( layerManagerActions, pClientProperties );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initToolBar( final ClientProperties pClientProperties,
-                              final LayerManagerActions layerManagerActions ) {
+    // Initialize the JavaFX components in this GUI sub-hierarchy.
+    private void initToolBar( final LayerManagerActions layerManagerActions,
+                              final ClientProperties pClientProperties ) {
         // Make the Nodes for the Tool Bar.
-        _predictButtons = new PredictButtons( pClientProperties,
-                                              layerManagerActions.predictActions );
-        _layerActionButtons = new LayerActionButtons();
+        layerPropertiesButtons = new LayerPropertiesButtons(
+                layerManagerActions.layerPropertiesActions );
 
         // Add some spacers to separate logical groupings.
         // NOTE: We force the Layer Control Buttons to right-justify, and to
@@ -74,16 +75,15 @@ public final class LayerManagerToolBar extends ToolBar {
         HBox.setHgrow( spacer, Priority.ALWAYS );
 
         // Add all the Nodes to the Tool Bar.
-        final ObservableList< Node > nodes = getItems();
-        nodes.addAll( _predictButtons.predictButton,
-                      _predictButtons.clearButton,
-                      spacer,
-                      _layerActionButtons._createButton,
-                      _layerActionButtons._deleteButton );
+        // NOTE: At this point, the parent class has made and added its buttons.
+        final ObservableList< Node > toolbarNodes = getItems();
+        toolbarNodes.addAll( spacer,
+                             layerPropertiesButtons.layerCreateButton,
+                             layerPropertiesButtons.layerDeleteButton );
     }
 
     public void setLayerDeleteEnabled( final boolean layerDeleteEnabled ) {
         // Forward this method to the Layer Control Button Group.
-        _layerActionButtons.setLayerDeleteEnabled( layerDeleteEnabled );
+        layerPropertiesButtons.setLayerDeleteEnabled( layerDeleteEnabled );
     }
 }

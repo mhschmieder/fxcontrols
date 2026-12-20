@@ -66,16 +66,17 @@ public final class MenuUtilities {
         }
 
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         // If an accelerator is assigned, get it from a resource bundle.
         final KeyCombination acceleratorKeyCombination
-                = ActionFactory.makeAcceleratorKeyCombination( clientProperties,
-                                                               menuName,
-                                                               itemName,
-                                                               resourceBundle );
+                = ActionFactory.makeAcceleratorKeyCombination(
+                        clientProperties.systemType,
+                        menuName,
+                        itemName,
+                        resourceBundle );
         if ( acceleratorKeyCombination != null ) {
             menuItem.setAccelerator( acceleratorKeyCombination );
         }

@@ -39,18 +39,20 @@ import java.util.Collection;
 import javafx.scene.paint.Color;
 
 /**
- * This is a struct-like container for actions used by the Layer Managemr.
+ * This is a struct-like container for actions used by the Layer Manager.
  */
 public final class LayerManagerActions {
 
     public FileActions fileActions;
     public SettingsActions settingsActions;
     public PredictActions predictActions;
+    public LayerPropertiesActions layerPropertiesActions;
 
     public LayerManagerActions( final ClientProperties pClientProperties ) {
         fileActions = new FileActions( pClientProperties );
         settingsActions = new SettingsActions( pClientProperties );
         predictActions = new PredictActions( pClientProperties );
+        layerPropertiesActions = new LayerPropertiesActions( pClientProperties );
     }
 
     public Collection< Action > getBackgroundColorChoiceCollection() {
@@ -60,28 +62,38 @@ public final class LayerManagerActions {
 
     public Collection< Action > getExportActionCollection() {
         // Forward this method to the File actions container.
-        return fileActions.getExportActionCollection( true, false );
+        return fileActions.getExportActionCollection(
+                true, false );
     }
 
-    public Collection< Action > getFileActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getFileActionCollection(
+            final ClientProperties pClientProperties ) {
         // Forward this method to the File actions container.
         return fileActions.getFileActionCollection( pClientProperties,
                                                     true,
                                                     false );
     }
 
-    public Collection< Action > getLayerManagerMenuBarActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getLayerPropertiesActionCollection(
+            final ClientProperties pClientProperties ) {
+        return layerPropertiesActions.getLayerPropertiesActionCollection(
+                pClientProperties );
+    }
+
+    public Collection< Action > getLayerManagerMenuBarActionCollection(
+            final ClientProperties pClientProperties ) {
         final XActionGroup fileActionGroup
-                = LabeledActionFactory.getFileActionGroup( pClientProperties,
-                                                           fileActions,
-                                                           true,
-                                                           false );
+                = LabeledActionFactory.getFileActionGroup(
+                        pClientProperties,
+                        fileActions,
+                        true,
+                        false );
 
         final XActionGroup settingsActionGroup
-                =
-                LabeledActionFactory.getSettingsActionGroup( pClientProperties,
-                                                               settingsActions,
-                                                               true );
+                = LabeledActionFactory.getSettingsActionGroup(
+                        pClientProperties,
+                        settingsActions,
+                        true );
 
         final XActionGroup predictActionGroup
                 = LabeledActionFactory.getPredictActionGroup(

@@ -37,7 +37,7 @@ import javafx.scene.control.Button;
 
 public class PredictButtons {
 
-    // Declare all of the prediction related action buttons.
+    // Declare all the prediction related action buttons.
     public Button predictButton;
     public Button clearButton;
 
@@ -45,18 +45,16 @@ public class PredictButtons {
     protected ClientProperties clientProperties;
 
     // Default constructor
-    public PredictButtons( final ClientProperties pClientProperties,
-                           final PredictActions predictActions ) {
+    public PredictButtons( final PredictActions predictActions,
+                           final ClientProperties pClientProperties ) {
         clientProperties = pClientProperties;
 
         if ( predictActions != null ) {
             // Make the Action Buttons.
             predictButton = LabeledControlFactory.getPredictButton(
-                    clientProperties,
                     predictActions.predictAction );
-            clearButton
-                    = LabeledControlFactory.getClearButton( clientProperties,
-                                                            predictActions.clearAction );
+            clearButton = LabeledControlFactory.getClearButton(
+                    predictActions.clearAction );
         }
         else {
             // Make the Action Buttons.

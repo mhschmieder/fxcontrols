@@ -30,21 +30,26 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
+import com.mhschmieder.fxcontrols.action.LayerPropertiesActions;
+
 import javafx.scene.control.Button;
 
-public final class LayerActionButtons {
+public final class LayerPropertiesButtons {
 
-    // Declare all of the Layer Action Buttons.
-    public Button _createButton;
-    public Button _deleteButton;
+    // Declare all the Layer Properties Buttons.
+    public Button layerCreateButton;
+    public Button layerDeleteButton;
 
-    public LayerActionButtons() {
+    public LayerPropertiesButtons(
+            final LayerPropertiesActions layerPropertiesActions ) {
         // Make the Action Buttons.
-        _createButton = LabeledControlFactory.getCreateLayerButton();
-        _deleteButton = LabeledControlFactory.getDeleteLayerButton();
+        layerCreateButton = LabeledControlFactory.getLayerCreateButton(
+                layerPropertiesActions.layerCreateAction );
+        layerDeleteButton = LabeledControlFactory.getLayerDeleteButton(
+                layerPropertiesActions.layerDeleteAction );
     }
 
     public void setLayerDeleteEnabled( final boolean layerDeleteEnabled ) {
-        _deleteButton.setDisable( !layerDeleteEnabled );
+        layerDeleteButton.setDisable( !layerDeleteEnabled );
     }
 }

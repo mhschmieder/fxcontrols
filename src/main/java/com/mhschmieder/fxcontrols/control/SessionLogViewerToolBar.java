@@ -30,6 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
+import com.mhschmieder.fxcontrols.action.SessionLogActions;
 import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.control.ToolBar;
@@ -37,30 +38,32 @@ import javafx.scene.layout.Region;
 
 public final class SessionLogViewerToolBar extends ToolBar {
 
-    // Declare all of the Tool Bar components.
-    public FileActionButtons _fileActionButtons;
-    public TextFormattingButtons _textFormattingButtons;
-    public SessionLogNewUpdateButtons _sessionLogNewUpdateButtons;
+    // Declare all the Tool Bar components.
+    public FileActionButtons fileActionButtons;
+    public TextFormattingButtons textFormattingButtons;
+    public SessionLogButtons sessionLogButtons;
 
     // Default constructor
-    public SessionLogViewerToolBar( final ClientProperties pClientProperties ) {
+    public SessionLogViewerToolBar( final SessionLogActions sessionLogActions,
+                                    final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initToolBar( pClientProperties );
+            initToolBar( sessionLogActions,
+                         pClientProperties );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initToolBar( final ClientProperties pClientProperties ) {
+    private void initToolBar( final SessionLogActions sessionLogActions,
+                              final ClientProperties pClientProperties ) {
         // Make the Nodes for the Tool Bar.
-        _fileActionButtons = new FileActionButtons( pClientProperties );
-        _textFormattingButtons = new TextFormattingButtons();
-        _sessionLogNewUpdateButtons = new SessionLogNewUpdateButtons(
-                pClientProperties );
+        fileActionButtons = new FileActionButtons( pClientProperties );
+        textFormattingButtons = new TextFormattingButtons();
+        sessionLogButtons = new SessionLogButtons( sessionLogActions );
 
         // Add some spacers to separate logical groupings.
         final int spacerWidth = 40;
@@ -70,13 +73,13 @@ public final class SessionLogViewerToolBar extends ToolBar {
         spacer2.setPrefWidth( spacerWidth );
 
         // Add all the Nodes to the Tool Bar.
-        getItems().addAll( _fileActionButtons._fileExportSessionLogButton,
-                           _fileActionButtons._filePageSetupButton,
-                           _fileActionButtons._filePrintButton,
+        getItems().addAll( fileActionButtons._fileExportSessionLogButton,
+                           fileActionButtons._filePageSetupButton,
+                           fileActionButtons._filePrintButton,
                            spacer1,
-                           _textFormattingButtons._wrapTextButton,
+                           textFormattingButtons._wrapTextButton,
                            spacer2,
-                           _sessionLogNewUpdateButtons._newSessionLogButton,
-                           _sessionLogNewUpdateButtons._updateSessionLogButton );
+                           sessionLogButtons.sessionLogNewButton,
+                           sessionLogButtons.sessionLogUpdateButton );
     }
 }

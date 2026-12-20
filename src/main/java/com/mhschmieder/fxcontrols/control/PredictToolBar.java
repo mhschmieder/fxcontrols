@@ -44,11 +44,11 @@ import javafx.scene.layout.Region;
 
 public class PredictToolBar extends ToolBar {
 
-    // Declare tool bar buttons for shortcuts, etc.
+    // Declare all the Tool Bar Nodes.
     public PredictButtons predictButtons;
     public Button resetButton;
 
-    // Default constructor
+    // Default constructor.
     public PredictToolBar( final PredictActions predictActions,
                            final boolean hasOptionalCheckBox,
                            final XAction resetAction,
@@ -57,10 +57,10 @@ public class PredictToolBar extends ToolBar {
         super();
 
         try {
-            initToolBar( pClientProperties,
-                         hasOptionalCheckBox,
+            initToolBar( hasOptionalCheckBox,
                          predictActions,
-                         resetAction );
+                         resetAction,
+                         pClientProperties );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -68,12 +68,13 @@ public class PredictToolBar extends ToolBar {
     }
 
     // Initialize the JavaFX components in this GUI sub-hierarchy.
-    private void initToolBar( final ClientProperties pClientProperties,
-                              final boolean hasOptionalCheckBox,
+    private void initToolBar( final boolean hasOptionalCheckBox,
                               final PredictActions predictActions,
-                              final XAction resetAction ) {
-        // Make the JavaFX Nodes for the Tool Bar.
-        predictButtons = new PredictButtons( pClientProperties, predictActions );
+                              final XAction resetAction,
+                              final ClientProperties pClientProperties ) {
+        // Make the Nodes for the Tool Bar.
+        predictButtons = new PredictButtons( predictActions,
+                                             pClientProperties );
 
         // Add all the Nodes to the Tool Bar.
         final ObservableList< Node > toolbarNodes = getItems();

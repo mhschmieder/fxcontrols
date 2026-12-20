@@ -199,8 +199,8 @@ public class ControlUtilities {
                                                  final String itemName,
                                                  final boolean replaceMnemonic ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         // Get the control label from the resource bundle, if applicable.
@@ -404,8 +404,9 @@ public class ControlUtilities {
      */
     public static Button getIconButton( final XAction action,
                                         final String cssStyleClass ) {
-        final Button button = ActionUtils.createButton( action,
-                                                        ActionUtils.ActionTextBehavior.HIDE );
+        final Button button = ActionUtils.createButton(
+                action,
+                ActionUtils.ActionTextBehavior.HIDE );
 
         // Set the CSS Style ID in place of direct setting of colors.
         setButtonProperties( button, cssStyleClass );
@@ -766,8 +767,8 @@ public class ControlUtilities {
                                       final String groupName,
                                       final String itemName ) {
         final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                clientProperties,
                 bundleName,
+                clientProperties.locale,
                 false );
 
         final String tooltipText = ButtonUtilities.getButtonToolTipText(

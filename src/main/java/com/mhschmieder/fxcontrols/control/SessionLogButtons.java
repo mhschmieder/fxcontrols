@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.fxcontrols.action.SessionLogActions;
 
 import javafx.scene.control.Button;
 
@@ -38,19 +38,18 @@ import javafx.scene.control.Button;
  * This is a container for related buttons that restart or update a Session Log
  * or other pertinent functionality.
  */
-public class SessionLogNewUpdateButtons {
+public class SessionLogButtons {
 
     // Declare JavaFX image buttons for New and Update related actions.
-    public Button _newSessionLogButton;
-    public Button _updateSessionLogButton;
+    public Button sessionLogNewButton;
+    public Button sessionLogUpdateButton;
 
     // Default constructor
-    public SessionLogNewUpdateButtons( final ClientProperties pClientProperties ) {
+    public SessionLogButtons( final SessionLogActions sessionLogActions ) {
         // Make the JavaFX image buttons.
-        _newSessionLogButton = LabeledControlFactory.getSessionLogNewButton(
-                pClientProperties );
-        _updateSessionLogButton
-                = LabeledControlFactory.getSessionLogUpdateButton(
-                pClientProperties );
+        sessionLogNewButton = ControlUtilities.getIconButton(
+                sessionLogActions.sessionLogNewAction );
+        sessionLogUpdateButton = ControlUtilities.getIconButton(
+                sessionLogActions.sessionLogUpdateAction );
     }
 }

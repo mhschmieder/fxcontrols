@@ -42,8 +42,7 @@ public class LabeledActionFactory {
     public static final String BUNDLE_NAME = "properties.ActionLabels";
 
     /**
-     * The default constructor is disabled, as this is a static utilities
-     * class.
+     * The default constructor is disabled, as this is a static utilities class.
      */
     private LabeledActionFactory() {
     }
@@ -228,7 +227,8 @@ public class LabeledActionFactory {
                                          + "/EditRedo16.png" );
     }
 
-    public static XAction getEditCutAction( final ClientProperties pClientProperties ) {
+    public static XAction getEditCutAction(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,
                                          "edit",
@@ -236,7 +236,8 @@ public class LabeledActionFactory {
                                          "/icons/oxygenIcons/EditCut16.png" );
     }
 
-    public static XAction getEditCopyAction( final ClientProperties pClientProperties ) {
+    public static XAction getEditCopyAction(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,
                                          "edit",
@@ -252,7 +253,8 @@ public class LabeledActionFactory {
                                          "/icons/oxygenIcons/EditPaste16.png" );
     }
 
-    public static XAction getEditCancelPasteAction( final ClientProperties pClientProperties ) {
+    public static XAction getEditCancelPasteAction(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,
                                          "edit",
@@ -260,7 +262,8 @@ public class LabeledActionFactory {
                                          "/icons/ahaSoft/Cancel16.png" );
     }
 
-    public static XAction getEditDeleteAction( final ClientProperties pClientProperties ) {
+    public static XAction getEditDeleteAction(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,
                                          "edit",
@@ -269,7 +272,8 @@ public class LabeledActionFactory {
                                          + ".png" );
     }
 
-    public static XAction getEditClearImportedGraphicsAction( final ClientProperties pClientProperties ) {
+    public static XAction getEditClearImportedGraphicsAction(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,
                                          "edit",
@@ -286,7 +290,8 @@ public class LabeledActionFactory {
                                          + "/EditSelectAll16.png" );
     }
 
-    public static XAction getEditDeselectAction( final ClientProperties pClientProperties ) {
+    public static XAction getEditDeselectAction(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,
                                          "edit",
@@ -294,7 +299,8 @@ public class LabeledActionFactory {
                                          null );
     }
 
-    public static XAction getEditReselectAction( final ClientProperties pClientProperties ) {
+    public static XAction getEditReselectAction(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,
                                          "edit",
@@ -302,7 +308,8 @@ public class LabeledActionFactory {
                                          null );
     }
 
-    public static XAction getEditPropertiesAction( final ClientProperties pClientProperties ) {
+    public static XAction getEditPropertiesAction(
+            final ClientProperties pClientProperties ) {
         // Hide if disabled, as otherwise users will see a generic Edit
         // Properties menu item, which can confuse even if disabled, as
         // generally this action will be modified for specific domain objects.
@@ -314,7 +321,8 @@ public class LabeledActionFactory {
                                          true );
     }
 
-    public static XAction makeAnimateChartUpdatesCheck( final ClientProperties pClientProperties ) {
+    public static XAction makeAnimateChartUpdatesCheck(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeCheck( pClientProperties,
                                         BUNDLE_NAME,
                                         "view",
@@ -323,7 +331,8 @@ public class LabeledActionFactory {
                                         true );
     }
 
-    public static XAction getResetAction( final ClientProperties pClientProperties ) {
+    public static XAction getResetAction(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeAction( pClientProperties,
                                          BUNDLE_NAME,
                                          "settings",
@@ -331,8 +340,9 @@ public class LabeledActionFactory {
                                          null );
     }
 
-    public static XActionGroup getBackgroundColorChoiceGroup( final ClientProperties pClientProperties,
-                                                              final BackgroundColorChoices backgroundColorChoices ) {
+    public static XActionGroup getBackgroundColorChoiceGroup(
+            final ClientProperties pClientProperties,
+            final BackgroundColorChoices backgroundColorChoices ) {
         final Collection< Action > backgroundColorChoiceCollection
                 = backgroundColorChoices.getBackgroundColorChoiceCollection();
 
@@ -344,7 +354,8 @@ public class LabeledActionFactory {
                                               + "/Colour16.png" );
     }
 
-    public static XAction getBackgroundColorBlackChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorBlackChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -352,7 +363,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/Black16.png" );
     }
 
-    public static XAction getBackgroundColorNightChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorNightChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -360,7 +372,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/Night16.png" );
     }
 
-    public static XAction getBackgroundColorDarkCharcoalChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorDarkCharcoalChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -369,7 +382,8 @@ public class LabeledActionFactory {
                                          + ".png" );
     }
 
-    public static XAction getBackgroundColorDavysGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorDavysGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -377,7 +391,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/DavysGray16.png" );
     }
 
-    public static XAction getBackgroundColorDimGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorDimGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -385,7 +400,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/DimGray16.png" );
     }
 
-    public static XAction getBackgroundColorSpanishGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorSpanishGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -394,7 +410,8 @@ public class LabeledActionFactory {
                                          + ".png" );
     }
 
-    public static XAction getBackgroundColorDarkGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorDarkGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -402,7 +419,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/DarkGray16.png" );
     }
 
-    public static XAction getBackgroundColorMediumGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorMediumGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -411,7 +429,8 @@ public class LabeledActionFactory {
                                          + ".png" );
     }
 
-    public static XAction getBackgroundColorLightGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorLightGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -419,7 +438,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/LightGray16.png" );
     }
 
-    public static XAction getBackgroundColorGainsboroChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorGainsboroChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -427,7 +447,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/Gainsboro16.png" );
     }
 
-    public static XAction getBackgroundColorDayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorDayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -435,7 +456,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/Day16.png" );
     }
 
-    public static XAction getBackgroundColorWhiteSmokeChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorWhiteSmokeChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -444,7 +466,8 @@ public class LabeledActionFactory {
                                          + ".png" );
     }
 
-    public static XAction getBackgroundColorWhiteChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorWhiteChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -452,7 +475,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/White16.png" );
     }
 
-    public static XAction getBackgroundColorDarkBlueGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorDarkBlueGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -461,7 +485,8 @@ public class LabeledActionFactory {
                                          + ".png" );
     }
 
-    public static XAction getBackgroundColorBlueGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorBlueGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -469,7 +494,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/BlueGray16.png" );
     }
 
-    public static XAction getBackgroundColorLightBlueGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorLightBlueGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -478,7 +504,8 @@ public class LabeledActionFactory {
                                          + ".png" );
     }
 
-    public static XAction getBackgroundColorDarkSlateGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorDarkSlateGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -487,7 +514,8 @@ public class LabeledActionFactory {
                                          + ".png" );
     }
 
-    public static XAction getBackgroundColorSlateGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorSlateGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -495,7 +523,8 @@ public class LabeledActionFactory {
                                          "/icons/mhschmieder/SlateGray16.png" );
     }
 
-    public static XAction getBackgroundColorLightSlateGrayChoice( final ClientProperties pClientProperties ) {
+    public static XAction getBackgroundColorLightSlateGrayChoice(
+            final ClientProperties pClientProperties ) {
         return ActionFactory.makeChoice( pClientProperties,
                                          BUNDLE_NAME,
                                          "backgroundColor",
@@ -592,20 +621,64 @@ public class LabeledActionFactory {
                                          null );
     }
 
-    public static XAction getPredictAction( final ClientProperties pClientProperties ) {
-        return ActionFactory.makeAction( pClientProperties,
-                                         BUNDLE_NAME,
-                                         "simulation",
-                                         "predict",
-                                         "/icons/glyphish/Calculator16.png" );
+    public static XAction getPredictAction(
+            final ClientProperties pClientProperties ) {
+        return ActionFactory.makeAction(
+                pClientProperties,
+                BUNDLE_NAME,
+                "simulation",
+                "predict",
+                "/icons/glyphish/Calculator16.png" );
     }
 
-    public static XAction getClearAction( final ClientProperties pClientProperties ) {
-        return ActionFactory.makeAction( pClientProperties,
-                                         BUNDLE_NAME,
-                                         "simulation",
-                                         "clear",
-                                         "/icons/ahaSoft/Clear16.png" );
+    public static XAction getClearAction(
+            final ClientProperties pClientProperties ) {
+        return ActionFactory.makeAction(
+                pClientProperties,
+                BUNDLE_NAME,
+                "simulation",
+                "clear",
+                "/icons/ahaSoft/Clear16.png" );
+    }
+
+    public static XAction getSessionLogNewAction(
+            final ClientProperties pClientProperties ) {
+        return ActionFactory.makeAction(
+                pClientProperties,
+                BUNDLE_NAME,
+                "sessionLog",
+                "new",
+                "/icons/deviantArt/dAKirby309/windows8MetroInvert/PowerRestartInvert16.png" );
+    }
+
+    public static XAction getSessionLogUpdateAction(
+            final ClientProperties pClientProperties ) {
+        return ActionFactory.makeAction(
+                pClientProperties,
+                BUNDLE_NAME,
+                "sessionLog",
+                "update",
+                "/icons/deviantArt/shlyapnikova/miniIconSet/Update16.png" );
+    }
+
+    public static XAction getLayerCreateAction(
+            final ClientProperties pClientProperties ) {
+        return ActionFactory.makeAction(
+                pClientProperties,
+                BUNDLE_NAME,
+                "layer",
+                "create",
+                null );
+    }
+
+    public static XAction getLayerDeleteAction(
+            final ClientProperties pClientProperties ) {
+        return ActionFactory.makeAction(
+                pClientProperties,
+                BUNDLE_NAME,
+                "layer",
+                "delete",
+                null );
     }
 
     public static XAction getCsvViewerAction( final ClientProperties pClientProperties ) {

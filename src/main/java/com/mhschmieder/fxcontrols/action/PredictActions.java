@@ -57,10 +57,11 @@ public class PredictActions {
     // NOTE: This method is not final, so that it can be derived for additions.
     public Collection< Action > getPredictActionCollection(
             final ClientProperties pClientProperties ) {
-        final Collection< Action > predictctionCollection = new ArrayList<>();
+        final Collection< Action > predictCollection
+                = new ArrayList<>( 2 );
 
-        predictctionCollection.add( predictAction );
-        predictctionCollection.add( clearAction );
+        predictCollection.add( predictAction );
+        predictCollection.add( clearAction );
 
         // Disable the Predict action until there is valid criteria.
         predictAction.setDisabled( true );
@@ -69,6 +70,6 @@ public class PredictActions {
         // from the server.
         clearAction.setDisabled( true );
 
-        return predictctionCollection;
+        return predictCollection;
     }
 }
