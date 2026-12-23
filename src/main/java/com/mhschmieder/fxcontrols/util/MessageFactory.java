@@ -33,11 +33,13 @@ package com.mhschmieder.fxcontrols.util;
 
 import com.mhschmieder.jcommons.io.FileAction;
 import com.mhschmieder.jcommons.io.FileMode;
+import com.mhschmieder.jcommons.lang.StringConstants;
 import com.mhschmieder.jcommons.security.LoginType;
 
 import java.io.File;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.util.Locale;
 
 /**
  * {@code MessageFactory} is a factory class for methods related to general
@@ -122,7 +124,7 @@ public class MessageFactory {
 
     public static String getFilePromptMessage( final String promptMessageBody,
                                                final File file ) {
-        final String fileName = file.getName();
+        final String fileName = ( file == null ) ? "Unnamed" : file.getName();
         return "File: " + '"' + fileName + '"' + ' ' + promptMessageBody;
     }
 
@@ -259,7 +261,7 @@ public class MessageFactory {
             case RUN_BATCH -> actionClause = "running a batch directory";
             case CLOSE -> actionClause = "closing the window";
             case EXIT -> actionClause = "exiting the application";
-            default -> {}
+            case null, default -> {}
         }
 
         return actionClause;
@@ -441,12 +443,40 @@ public class MessageFactory {
     }
 
     public static String getSaveFileChangesMessage( final File file ) {
-        final String promptMessageBody = " has been modified."
-                                         + " Save changes?";
-        final String saveFileChangesMessage = getFilePromptMessage(
-                promptMessageBody,
-                file );
-        return saveFileChangesMessage;
+        return getSaveFileChangesMessage( file,
+                                          "Settings or Objects",
+                                          "",
+                                          null );
+    }
+
+    public static String getSaveFileChangesMessage( final File file,
+                                                    final String changeCategory,
+                                                    final String fileCategory,
+                                                    final FileAction fileAction ) {
+        final String fileCategoryLowercase = fileCategory.isBlank()
+                                             ? "file"
+                                             : fileCategory.toLowerCase(
+                                                     Locale.US );
+        final String actionClause = getFileSavePostActionClause( fileAction );
+
+        final StringBuilder promptMessageBody = new StringBuilder();
+        promptMessageBody.append( " has been modified." );
+        promptMessageBody.append( StringConstants.LF );
+        promptMessageBody.append( changeCategory );
+        promptMessageBody.append( " changed since the " );
+        promptMessageBody.append( fileCategoryLowercase );
+        promptMessageBody.append( " was last saved." );
+        promptMessageBody.append( StringConstants.LF );
+        promptMessageBody.append(  "Save " );
+        promptMessageBody.append( fileCategoryLowercase );
+        promptMessageBody.append( " changes" );
+        if ( !actionClause.isEmpty() ) {
+            promptMessageBody.append( " before " );
+            promptMessageBody.append( actionClause );
+        }
+        promptMessageBody.append( '?' );
+
+        return getFilePromptMessage( promptMessageBody.toString(), file );
     }
 
     public static String getSecurityManagedFileMessage( final File file,
