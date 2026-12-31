@@ -33,10 +33,11 @@ package com.mhschmieder.fxcontrols.util;
 import com.mhschmieder.jcommons.lang.Abbreviated;
 import com.mhschmieder.jcommons.lang.Labeled;
 import com.mhschmieder.jphysics.measure.UnitConverter;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
 
 import java.util.Objects;
+
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 
 /**
  * Describes the canonical and displayed units for a numeric value without
