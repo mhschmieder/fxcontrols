@@ -32,7 +32,7 @@ package com.mhschmieder.fxcontrols.model;
 
 import com.mhschmieder.fxgraphics.beans.BeanFactory;
 import com.mhschmieder.jgraphics.image.DataSmoothing;
-import com.mhschmieder.jmath.geometry.euclidean.LightSourceDirection;
+import com.mhschmieder.jgraphics.render.LightSourceDirection;
 
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.DoubleProperty;
