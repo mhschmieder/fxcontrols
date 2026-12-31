@@ -47,17 +47,17 @@ import javafx.scene.paint.Color;
 public final class LayerPropertiesManagement {
 
     // Declare default values for all the Layer Properties.
-    public static final String LAYER_NAME_DEFAULT = "Layer";    //$NON-NLS-1$
+    public static final String LAYER_NAME_DEFAULT = "Layer";
     public static final boolean LAYER_STATUS_DEFAULT = false;
     public static final boolean LAYER_DISPLAY_DEFAULT = true;
     public static final boolean LAYER_LOCK_DEFAULT = false;
     public static final Color LAYER_COLOR_DEFAULT = Color.BLACK;
 
     // Declare a temporary Layer name, for features such as Cut/Copy/paste.
-    public static final String TEMP_LAYER_NAME = "temp";     //$NON-NLS-1$
+    public static final String TEMP_LAYER_NAME = "temp";
 
     // Declare the "various" Layer Name (invariant).
-    public static final String VARIOUS_LAYER_NAME = "various";  //$NON-NLS-1$
+    public static final String VARIOUS_LAYER_NAME = "various";
 
     // Declare the name of the Default Layer (invariant).
     public static final String DEFAULT_LAYER_NAME = "Layer 0";  //$NON-NLS-1$

@@ -37,8 +37,11 @@ import com.mhschmieder.fxcontrols.control.cell.LayerNameTableCell;
 import com.mhschmieder.fxcontrols.control.cell.LayerStatusTableCell;
 import com.mhschmieder.fxcontrols.model.LayerProperties;
 import com.mhschmieder.fxcontrols.util.LayerPropertiesManagement;
+import com.mhschmieder.jcommons.lang.LabeledObjectManagement;
+import com.mhschmieder.jcommons.text.NumberFormatUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -53,23 +56,7 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
     // Declare the enforced default row/index of 0 for the Default Layer.
     public static final int ROW_DEFAULT_LAYER
             = LayerPropertiesManagement.DEFAULT_LAYER_INDEX;
-    // Declare preferred widths for each column.
-    // NOTE: These numbers must add up to the assumed table width of 440.
-    protected static final int[] _columnWidth = {
-            240, // COLUMN_LAYER_NAME
-            120, // COLUMN_COLOR
-            60, // COLUMN_STATUS
-            60, // COLUMN_DISPLAY
-            80 // COLUMN_LOCK
-    };
-    // Declare the array of column property names to be used for data binding.
-    protected static final String[] _columnPropertyName = {
-            "layerName", // COLUMN_LAYER_NAME
-            "layerColor", // COLUMN_COLOR
-            "layerActive", // COLUMN_STATUS
-            "layerVisible", // COLUMN_DISPLAY
-            "layerLocked" // COLUMN_LOCK
-    };
+
     // Do not allow the user to sort by other than Layer Name.
     // NOTE: This has been reverted to disallowed due to our check for
     //  delete-enabled being by row number vs. by Layer Name, so sorting the
@@ -77,25 +64,7 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
     //  either exclude that Layer from sorting, or write special logic to detect
     //  the Default Layer by name vs. by row number.
     private static final boolean SORTABLE_DEFAULT = true;
-    // Declare the table column header names.
-    private static final String COLUMN_HEADER_LAYER_NAME = "LAYER NAME";
-    //$NON-NLS-1$
-    private static final String COLUMN_HEADER_COLOR = "COLOR";
-    //$NON-NLS-1$
-    //$NON-NLS-1$
-    private static final String COLUMN_HEADER_STATUS = "STATUS";
-    //$NON-NLS-1$
-    private static final String COLUMN_HEADER_DISPLAY = "DISPLAY";
-    //$NON-NLS-1$
-    private static final String COLUMN_HEADER_LOCK = "LOCK";
-    // Declare the array of column names to be displayed in the table header.
-    public static final String[] _columnName = {
-            COLUMN_HEADER_LAYER_NAME,
-            COLUMN_HEADER_COLOR,
-            COLUMN_HEADER_STATUS,
-            COLUMN_HEADER_DISPLAY,
-            COLUMN_HEADER_LOCK
-    };
+
     // Declare static constants to use for symbolically referencing table column
     // indices, to ensure no errors, and ease of extensibility.
     private static final int COLUMN_FIRST = 0;
@@ -107,8 +76,48 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
     private static final int COLUMN_LAST = COLUMN_LOCK;
     protected static final int NUMBER_OF_COLUMNS =
             ( COLUMN_LAST - COLUMN_FIRST ) + 1;
+
+    // Declare the table column header names.
+    private static final String COLUMN_HEADER_LAYER_NAME = "LAYER NAME";
+    private static final String COLUMN_HEADER_COLOR = "COLOR";
+    private static final String COLUMN_HEADER_STATUS = "STATUS";
+    private static final String COLUMN_HEADER_DISPLAY = "DISPLAY";
+    private static final String COLUMN_HEADER_LOCK = "LOCK";
+
+    // Declare the array of column names to be displayed in the table header.
+    public static final String[] COLUMN_NAMES = {
+            COLUMN_HEADER_LAYER_NAME,
+            COLUMN_HEADER_COLOR,
+            COLUMN_HEADER_STATUS,
+            COLUMN_HEADER_DISPLAY,
+            COLUMN_HEADER_LOCK
+    };
+
+    // Declare preferred widths for each column.
+    // NOTE: These numbers must add up to the assumed table width of 440.
+    protected static final int[] COLUMN_WIDTHS = {
+            240, // COLUMN_LAYER_NAME
+            120, // COLUMN_COLOR
+            60, // COLUMN_STATUS
+            60, // COLUMN_DISPLAY
+            80 // COLUMN_LOCK
+    };
+
+    // Declare the array of column property names to be used for data binding.
+    protected static final String[] COLUMN_PROPERTY_NAMES = {
+            "layerName", // COLUMN_LAYER_NAME
+            "layerColor", // COLUMN_COLOR
+            "layerActive", // COLUMN_STATUS
+            "layerVisible", // COLUMN_DISPLAY
+            "layerLocked" // COLUMN_LOCK
+    };
+
+    // Number format cache used for locale-specific number formatting of
+    // uniquefier appendices.
+    public NumberFormat uniquefierNumberFormat;
+
     // Cache the Layer Collection reference.
-    private ObservableList< LayerProperties > _layerCollection;
+    private ObservableList< LayerProperties > layerCollection;
 
     public LayerPropertiesTable( final ClientProperties pClientProperties ) {
         // Always call the superclass constructor first!
@@ -122,7 +131,11 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
         }
     }
 
-    private final void initTable( final ClientProperties pClientProperties ) {
+    private void initTable( final ClientProperties pClientProperties ) {
+        uniquefierNumberFormat
+                = NumberFormatUtilities.getUniquefierNumberFormat(
+                pClientProperties.locale );
+
         // This is an editable table, in terms of selectivity but not typing.
         setTableEditable( true );
 
@@ -138,67 +151,73 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
 
         int columnIndex = COLUMN_LAYER_NAME;
         final TableColumn< LayerProperties, String > layerNameColumn
-                =
-                TableColumnFactory.makeTableColumnForString( _columnName[ columnIndex ],
-                                                               _columnWidth[ columnIndex ],
-                                                               _columnPropertyName[ columnIndex ],
-                                                               SORTABLE_DEFAULT );
+                = TableColumnFactory.makeTableColumnForString(
+                        COLUMN_NAMES[ columnIndex ],
+                        COLUMN_WIDTHS[ columnIndex ],
+                        COLUMN_PROPERTY_NAMES[ columnIndex ],
+                        SORTABLE_DEFAULT );
         tableColumnCollection.add( layerNameColumn );
 
-        layerNameColumn.setCellFactory( column -> {
-            final List< Integer > uneditableRows = new ArrayList<>( 1 );
-            uneditableRows.add( Integer.valueOf( ROW_DEFAULT_LAYER ) );
-
-            return new LayerNameTableCell( uneditableRows,
-                                           false,
-                                           pClientProperties );
-        } );
+        layerNameColumn.setCellFactory(
+                column -> {
+                    final List< Integer > uneditableRows
+                            = new ArrayList<>( 1 );
+                    uneditableRows.add( Integer.valueOf( ROW_DEFAULT_LAYER ) );
+                    return new LayerNameTableCell( uneditableRows,
+                                                   false,
+                                                   pClientProperties );
+                } );
 
         columnIndex = COLUMN_COLOR;
         final TableColumn< LayerProperties, Color > layerColorColumn
-                =
-                TableColumnFactory.makeTableColumnForColor( _columnName[ columnIndex ],
-                                                              _columnWidth[ columnIndex ],
-                                                              _columnPropertyName[ columnIndex ],
-                                                              SORTABLE_DEFAULT );
+                = TableColumnFactory.makeTableColumnForColor(
+                        COLUMN_NAMES[ columnIndex ],
+                        COLUMN_WIDTHS[ columnIndex ],
+                        COLUMN_PROPERTY_NAMES[ columnIndex ],
+                        SORTABLE_DEFAULT );
         tableColumnCollection.add( layerColorColumn );
 
-        // TODO: Make a factory method, or at least a constant for the tool
-        //  tip.
+        // TODO: Make a factory method, or at least a constant for the tool tip.
         layerColorColumn.setCellFactory( LayerColorTableCell::new );
 
         columnIndex = COLUMN_STATUS;
         final TableColumn< LayerProperties, Boolean > layerStatusColumn
-                =
-                TableColumnFactory.makeTableColumnForBoolean( _columnName[ columnIndex ],
-                                                                _columnWidth[ columnIndex ],
-                                                                _columnPropertyName[ columnIndex ],
-                                                                SORTABLE_DEFAULT );
+                = TableColumnFactory.makeTableColumnForBoolean(
+                        COLUMN_NAMES[ columnIndex ],
+                        COLUMN_WIDTHS[ columnIndex ],
+                        COLUMN_PROPERTY_NAMES[ columnIndex ],
+                        SORTABLE_DEFAULT );
         tableColumnCollection.add( layerStatusColumn );
 
-        layerStatusColumn.setCellFactory( column -> new LayerStatusTableCell() );
+        layerStatusColumn.setCellFactory(
+                column ->
+                        new LayerStatusTableCell() );
 
         columnIndex = COLUMN_DISPLAY;
         final TableColumn< LayerProperties, Boolean > layerDisplayColumn
-                =
-                TableColumnFactory.makeTableColumnForBoolean( _columnName[ columnIndex ],
-                                                                _columnWidth[ columnIndex ],
-                                                                _columnPropertyName[ columnIndex ],
-                                                                SORTABLE_DEFAULT );
+                = TableColumnFactory.makeTableColumnForBoolean(
+                        COLUMN_NAMES[ columnIndex ],
+                        COLUMN_WIDTHS[ columnIndex ],
+                        COLUMN_PROPERTY_NAMES[ columnIndex ],
+                        SORTABLE_DEFAULT );
         tableColumnCollection.add( layerDisplayColumn );
 
-        layerDisplayColumn.setCellFactory( column -> new LayerDisplayTableCell() );
+        layerDisplayColumn.setCellFactory(
+                column ->
+                        new LayerDisplayTableCell() );
 
         columnIndex = COLUMN_LOCK;
         final TableColumn< LayerProperties, Boolean > layerLockColumn
-                =
-                TableColumnFactory.makeTableColumnForBoolean( _columnName[ columnIndex ],
-                                                                _columnWidth[ columnIndex ],
-                                                                _columnPropertyName[ columnIndex ],
-                                                                SORTABLE_DEFAULT );
+                = TableColumnFactory.makeTableColumnForBoolean(
+                        COLUMN_NAMES[ columnIndex ],
+                        COLUMN_WIDTHS[ columnIndex ],
+                        COLUMN_PROPERTY_NAMES[ columnIndex ],
+                        SORTABLE_DEFAULT );
         tableColumnCollection.add( layerLockColumn );
 
-        layerLockColumn.setCellFactory( column -> new LayerLockTableCell() );
+        layerLockColumn.setCellFactory(
+                column ->
+                        new LayerLockTableCell() );
 
         columns.addAll( 0, tableColumnCollection );
 
@@ -273,7 +292,7 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
 
         // Now, make sure the Layer at the selected row isn't locked.
         final LayerProperties layerToDelete
-                = LayerPropertiesManagement.getLayer( _layerCollection,
+                = LayerPropertiesManagement.getLayer( layerCollection,
                                                       deleteIndex );
         return ( layerToDelete != null ) && !layerToDelete.isLayerLocked();
     }
@@ -309,7 +328,7 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
 
         // Insert a new cloned Layer into the Layer Collection.
         final LayerProperties layer = LayerPropertiesManagement.addLayerClone(
-                _layerCollection,
+                layerCollection,
                 insertIndex );
 
         // Make sure we catch failed inserts, to avoid null pointers later on.
@@ -318,7 +337,7 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
         }
 
         // Find the new reference index for the newly added item, post-sort.
-        final int referenceIndex = _layerCollection.indexOf( layer );
+        final int referenceIndex = layerCollection.indexOf( layer );
 
         // Return the newly added item as the reference index for the next
         // action, adjusted for the post-insert sort order.
@@ -345,6 +364,29 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
         return referenceIndex;
     }
 
+    public String getNewLayerNameDefault() {
+    return LabeledObjectManagement.getNewLabelDefault(
+            layerCollection,
+            LayerPropertiesManagement.LAYER_NAME_DEFAULT,
+            " ",
+            true );
+    }
+
+    public final String getUniqueLayerName( final String layerNameCandidate ) {
+        final String layerNameDefault = getNewLayerNameDefault();
+        return LabeledObjectManagement.getUniqueLabel(
+                layerCollection,
+                layerNameCandidate,
+                layerNameDefault,
+                uniquefierNumberFormat );
+    }
+
+    public boolean isLayerNameUnique( final String layerNameCandidate ) {
+        return LabeledObjectManagement.isLabelUnique(
+                layerCollection,
+                layerNameCandidate );
+    }
+
     // Reset all fields to the default values.
     public final void reset() {
         // TODO: Reset the Layer Properties as well.
@@ -352,9 +394,10 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
         //  forward this to the main application to sync it and reassign layers.
     }
 
-    public final void setLayerCollection( final ObservableList< LayerProperties > pLayerCollection ) {
+    public final void setLayerCollection(
+            final ObservableList< LayerProperties > pLayerCollection ) {
         // Cache a local copy of the Layer Collection, to act on directly.
-        _layerCollection = pLayerCollection;
+        layerCollection = pLayerCollection;
 
         // Replace the table's entire item list with the new collection.
         updateLayerCollection();
@@ -362,6 +405,6 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
 
     public final void updateLayerCollection() {
         // Update the table's entire item list from the cached collection.
-        setItems( _layerCollection );
+        setItems( layerCollection );
     }
 }
