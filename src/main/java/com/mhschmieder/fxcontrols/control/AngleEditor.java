@@ -31,7 +31,7 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jmath.util.AngleManagement;
+import com.mhschmieder.jmath.util.AngleAdjust;
 
 public class AngleEditor extends DoubleEditor {
 
@@ -105,9 +105,9 @@ public class AngleEditor extends DoubleEditor {
         // maximum so that we don't accidentally clamp, but still clamp if the
         // allowed range itself is less than a full period.
         final double unwrappedAngleDegrees
-                = AngleManagement.unwrapAngleRangeDegrees( unclampedValue,
-                                                           _minimumValue,
-                                                           _maximumValue );
+                = AngleAdjust.unwrapAngleRangeDegrees( unclampedValue,
+                                                       _minimumValue,
+                                                       _maximumValue );
 
         return unwrappedAngleDegrees;
     }

@@ -31,7 +31,7 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jmath.util.AngleManagement;
+import com.mhschmieder.jmath.util.AngleAdjust;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 
 import javafx.geometry.Orientation;
@@ -126,8 +126,8 @@ public final class AngleSlider extends NumberSlider {
         // Unwrap the angle based on period, using the established minimum and
         // maximum so that we don't accidentally clamp, but still clamp if the
         // allowed range itself is less than a full period.
-        return AngleManagement.unwrapAngleRangeDegrees( unclampedValue,
-                                                        getMin(),
-                                                        getMax() );
+        return AngleAdjust.unwrapAngleRangeDegrees( unclampedValue,
+                                                    getMin(),
+                                                    getMax() );
     }
 }
