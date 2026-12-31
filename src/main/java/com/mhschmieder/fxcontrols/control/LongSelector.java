@@ -32,7 +32,6 @@ package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.text.NumberFormatUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.collections.FXCollections;
 import javafx.scene.input.KeyEvent;
@@ -93,7 +92,7 @@ public class LongSelector extends NumberSelector {
         // Put together the monotonically increasing list of choices.
         // NOTE: Static arrays can't be allocated with sizes that fit in long
         //  vs. int, so we use int here, but we should switch to a collection.
-        final int numberOfChoices = ( int ) FastMath.floor(
+        final int numberOfChoices = ( int ) StrictMath.floor(
                 ( ( maximumValue - minimumValue ) + 1 ) / increment );
         final String[] longValues = new String[ numberOfChoices ];
 
@@ -106,7 +105,7 @@ public class LongSelector extends NumberSelector {
 
         // Ensure that most items are visible before scrolling, but also make
         // sure the overall list doesn't get unwieldy.
-        setVisibleRowCount( FastMath.min( numberOfChoices, 25 ) );
+        setVisibleRowCount( StrictMath.min( numberOfChoices, 25 ) );
 
         // Set the non-editable list of supported integer values.
         setItems( FXCollections.observableArrayList( longValues ) );

@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.util;
 
 import com.mhschmieder.jcommons.time.TimeUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.util.StringConverter;
 
@@ -41,7 +40,7 @@ public class DoubleFormattedTimeStringConverter
     @Override
     public String toString( final Double object ) {
         // Convert the seconds total to "HHH:MM:SS" format.
-        final long totalSeconds = ( long ) FastMath.floor( object );
+        final long totalSeconds = ( long ) StrictMath.floor( object );
         return TimeUtilities.secondsToFormattedHoursMinutesSeconds( totalSeconds );
     }
 

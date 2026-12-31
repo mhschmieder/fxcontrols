@@ -373,7 +373,7 @@ public final class IntegerSpinnerStringConverter
     }
 
     public int getClampedValue( final int unclampedValue ) {
-        return Math.clamp( unclampedValue,
+        return StrictMath.clamp( unclampedValue,
                            _minimumNumericValue,
                            _maximumNumericValue );
     }

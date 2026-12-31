@@ -31,8 +31,7 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jmath.MathUtilities;
-import org.apache.commons.math3.util.FastMath;
+import com.mhschmieder.jmath.util.AngleManager;
 
 public class AngleEditor extends DoubleEditor {
 
@@ -93,7 +92,7 @@ public class AngleEditor extends DoubleEditor {
     public double getClampedValue( final double unclampedValue ) {
         // If the allowed angle range is a full period or more (360+ degrees),
         // then unwrap the angle. Otherwise, apply standard min/max clamping.
-        final double clampedValue = ( FastMath.abs(
+        final double clampedValue = ( StrictMath.abs(
                 _maximumValue - _minimumValue ) >= 360.0d )
                                     ? getUnwrappedAngleDegrees( unclampedValue )
                                     : super.getClampedValue( unclampedValue );
@@ -106,9 +105,9 @@ public class AngleEditor extends DoubleEditor {
         // maximum so that we don't accidentally clamp, but still clamp if the
         // allowed range itself is less than a full period.
         final double unwrappedAngleDegrees
-                = MathUtilities.unwrapAngleRangeDegrees( unclampedValue,
-                                                         _minimumValue,
-                                                         _maximumValue );
+                = AngleManager.unwrapAngleRangeDegrees( unclampedValue,
+                                                        _minimumValue,
+                                                        _maximumValue );
 
         return unwrappedAngleDegrees;
     }

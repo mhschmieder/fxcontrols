@@ -45,7 +45,6 @@ import com.mhschmieder.fxgraphics.paint.ColorConstants;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcontrols.control.ButtonUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 import java.util.ResourceBundle;
 
@@ -1161,8 +1160,8 @@ public final class LabeledControlFactory {
                                               final Side pAxisSide ) {
         // Make sure the outer ticks are whole numbers or else all tick labels
         // get too long to avoid overlap (and also are less usable).
-        final double axisMin = FastMath.floor( pLowerBound );
-        final double axisMax = FastMath.ceil( pUpperBound );
+        final double axisMin = StrictMath.floor( pLowerBound );
+        final double axisMax = StrictMath.ceil( pUpperBound );
 
         final NumberAxis unitlessAxis = new NumberAxis( pAxisLabel,
                                                         axisMin,

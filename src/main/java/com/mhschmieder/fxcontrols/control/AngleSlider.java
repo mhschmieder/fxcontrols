@@ -31,9 +31,8 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jmath.MathUtilities;
+import com.mhschmieder.jmath.util.AngleManager;
 import com.mhschmieder.jphysics.measure.AngleUnit;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.geometry.Orientation;
 
@@ -53,9 +52,9 @@ public final class AngleSlider extends NumberSlider {
     // though we could make the arrow key increments a user preference.
     public static final double BLOCK_INCREMENT_DEGREES = 0.5d;
 
-    public AngleSlider( final ClientProperties clientProperties,
+    public AngleSlider( final ClientProperties pClientProperties,
                         final boolean useContextMenu ) {
-        this( clientProperties,
+        this( pClientProperties,
               MINIMUM_ANGLE_DEGREES_DEFAULT,
               MAXIMUM_ANGLE_DEGREES_DEFAULT,
               INITIAL_ANGLE_DEGREES_DEFAULT,
@@ -65,7 +64,7 @@ public final class AngleSlider extends NumberSlider {
               useContextMenu );
     }
 
-    public AngleSlider( final ClientProperties clientProperties,
+    public AngleSlider( final ClientProperties pClientProperties,
                         final double minimumAngleDegrees,
                         final double maximumAngleDegrees,
                         final double initialAngleDegrees,
@@ -74,7 +73,7 @@ public final class AngleSlider extends NumberSlider {
                         final double blockIncrementDegrees,
                         final boolean useContextMenu ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
+        super( pClientProperties,
                minimumAngleDegrees,
                maximumAngleDegrees,
                initialAngleDegrees,
@@ -118,17 +117,17 @@ public final class AngleSlider extends NumberSlider {
     public double getClampedValue( final double unclampedValue ) {
         // If the allowed angle range is a full period or more (360+ degrees),
         // then unwrap the angle. Otherwise, apply standard min/max clamping.
-        return ( FastMath.abs( getMax() - getMin() ) >= 360.0d )
+        return ( StrictMath.abs( getMax() - getMin() ) >= 360.0d )
                ? getUnwrappedAngleDegrees( unclampedValue )
-               : Math.clamp( unclampedValue, getMin(), getMax() );
+               : StrictMath.clamp( unclampedValue, getMin(), getMax() );
     }
 
     public double getUnwrappedAngleDegrees( final double unclampedValue ) {
         // Unwrap the angle based on period, using the established minimum and
         // maximum so that we don't accidentally clamp, but still clamp if the
         // allowed range itself is less than a full period.
-        return MathUtilities.unwrapAngleRangeDegrees( unclampedValue,
-                                                      getMin(),
-                                                      getMax() );
+        return AngleManager.unwrapAngleRangeDegrees( unclampedValue,
+                                                     getMin(),
+                                                     getMax() );
     }
 }

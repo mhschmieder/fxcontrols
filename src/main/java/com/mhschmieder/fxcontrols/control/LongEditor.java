@@ -241,7 +241,7 @@ public class LongEditor extends NumberEditor {
     }
 
     public long getClampedValue( final long unclampedValue ) {
-        return Math.clamp( unclampedValue, _minimumValue, _maximumValue );
+        return StrictMath.clamp( unclampedValue, _minimumValue, _maximumValue );
     }
 
     public final long getValue() {

@@ -35,7 +35,6 @@ import com.mhschmieder.jphysics.acoustics.CenterFrequencies;
 import com.mhschmieder.jphysics.acoustics.FrequencyRange;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 import com.mhschmieder.jphysics.acoustics.RelativeBandwidth;
-import org.apache.commons.math3.util.FastMath;
 
 import java.util.Set;
 import java.util.TreeSet;
@@ -149,7 +148,7 @@ public final class CenterFrequencySelector extends DoubleSelector {
                 narrowBand = true;
 
                 final int octaveDivider = relativeBandwidth.toOctaveDivider();
-                final int startIndexAt10Hz = 10 * ( int ) FastMath.ceil(
+                final int startIndexAt10Hz = 10 * ( int ) StrictMath.ceil(
                         octaveDivider / 3.0d );
 
                 final int octaveOffsetFrom10Hz
@@ -219,7 +218,7 @@ public final class CenterFrequencySelector extends DoubleSelector {
         double currentFrequencyDifference = Double.MAX_VALUE;
         for ( final Double nominalCenterFrequency : centerFrequencies ) {
             if ( centerFrequencyInRange ) {
-                currentFrequencyDifference = FastMath.abs(
+                currentFrequencyDifference = StrictMath.abs(
                         nominalCenterFrequency - centerFrequency );
                 if ( currentFrequencyDifference
                      < previousFrequencyDifference ) {

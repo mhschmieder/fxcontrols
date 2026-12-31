@@ -33,8 +33,7 @@ package com.mhschmieder.fxcontrols.control.cell;
 import com.mhschmieder.fxcontrols.control.ControlFactory;
 import com.mhschmieder.fxcontrols.control.FrequencyEditor;
 import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jmath.MathUtilities;
-import org.apache.commons.math3.util.FastMath;
+import com.mhschmieder.jmath.util.XPrecision;
 
 import java.util.List;
 
@@ -131,8 +130,8 @@ public class FrequencyEditorTableCell< RT, VT >
     public double adjustPrecision( final double doubleValue ) {
         final double precisionAdjustedValue = ( doubleValue
                                                 >= precisionCutoffFrequencyHz )
-                                              ? FastMath.round( doubleValue )
-                                              : MathUtilities.roundDecimal(
+                                              ? StrictMath.round( doubleValue )
+                                              : XPrecision.roundDecimal(
                                                       doubleValue,
                                                       numberOfDecimalPlaces );
         return precisionAdjustedValue;

@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.util;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.text.NumberFormat;
 
 import javafx.util.StringConverter;
@@ -102,8 +100,8 @@ public class DoubleConverter extends StringConverter< Number > {
 
             // If limits were established, enforce them. Always check though, to
             // avoid overflow and underflow conditions.
-            editedValue = FastMath.max( editedValue, _minimumValue );
-            editedValue = FastMath.min( editedValue, _maximumValue );
+            editedValue = StrictMath.max( editedValue, _minimumValue );
+            editedValue = StrictMath.min( editedValue, _maximumValue );
 
             return editedValue;
         }

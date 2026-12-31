@@ -32,7 +32,6 @@ package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.paint.ForegroundManager;
-import org.apache.commons.math3.util.FastMath;
 
 import java.util.Comparator;
 
@@ -274,7 +273,7 @@ public class XTableView< TD > extends TableView< TD > implements
             // the default selection to be the last valid row index.
             if ( autoSelectionEnabled ) {
                 final int maximumRowIndex = getLastRowIndex();
-                selectionIndex = FastMath.max( selectionIndex,
+                selectionIndex = StrictMath.max( selectionIndex,
                                                maximumRowIndex );
             }
         }
@@ -328,7 +327,7 @@ public class XTableView< TD > extends TableView< TD > implements
         final int adjustedRowIndex = ( ( rowIndex < 0 ) || ( rowIndex
                                                              > lastRowIndex ) )
                                      ? lastRowIndex
-                                     : FastMath.min( rowIndex, lastRowIndex );
+                                     : StrictMath.min( rowIndex, lastRowIndex );
         if ( adjustedRowIndex >= 0 ) {
             final TableViewSelectionModel< TD > selectionModel
                     = getSelectionModel();

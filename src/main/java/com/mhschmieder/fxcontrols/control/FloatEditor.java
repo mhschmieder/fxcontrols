@@ -277,7 +277,7 @@ public class FloatEditor extends NumberEditor {
     }
 
     public float getClampedValue( final float unclampedValue ) {
-        return Math.clamp( unclampedValue, _minimumValue, _maximumValue );
+        return StrictMath.clamp( unclampedValue, _minimumValue, _maximumValue );
     }
 
     public final float getValue() {

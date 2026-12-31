@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
-import org.apache.commons.math3.util.FastMath;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -142,7 +141,7 @@ public class XComboBox< T > extends ComboBox< T > {
 
         // Ensure that the desired number of rows are visible before scrolling,
         // but also make sure the overall list doesn't get unwieldy.
-        setVisibleRowCount( FastMath.min( visibleRowCount, 25 ) );
+        setVisibleRowCount( StrictMath.min( visibleRowCount, 25 ) );
 
         // If provided, set the default value as the initial choice.
         if ( defaultValue != null ) {

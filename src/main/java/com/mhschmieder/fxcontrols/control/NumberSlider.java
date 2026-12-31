@@ -32,7 +32,6 @@ package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
-import org.apache.commons.math3.util.FastMath;
 
 import java.text.NumberFormat;
 
@@ -225,7 +224,7 @@ public class NumberSlider extends Slider {
                                          final double minorTickSpacing ) {
         // NOTE: The tick count is for how many are between major ticks.
         final int minorTickCount =
-                ( int ) FastMath.round( majorTickSpacing / minorTickSpacing )
+                ( int ) StrictMath.round( majorTickSpacing / minorTickSpacing )
                 - 1;
 
         setMajorTickUnit( majorTickSpacing );
@@ -251,7 +250,7 @@ public class NumberSlider extends Slider {
 
         // Try for slightly coarser resolution (pixels), to improve performance.
         final double scrollDeltaY = event.getDeltaY();
-        if ( FastMath.abs( scrollDeltaY ) < 3.0d ) {
+        if ( StrictMath.abs( scrollDeltaY ) < 3.0d ) {
             return;
         }
 

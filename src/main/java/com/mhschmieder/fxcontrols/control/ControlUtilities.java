@@ -37,7 +37,6 @@ import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcontrols.control.ButtonUtilities;
-import org.apache.commons.math3.util.FastMath;
 import org.controlsfx.control.RangeSlider;
 import org.controlsfx.control.SegmentedButton;
 import org.controlsfx.control.action.Action;
@@ -846,7 +845,7 @@ public class ControlUtilities {
                                                          highValue );
 
         rangeSlider.setMajorTickUnit( majorTickUnit );
-        rangeSlider.setMinorTickCount( ( int ) FastMath.floor(
+        rangeSlider.setMinorTickCount( ( int ) StrictMath.floor(
                 majorTickUnit / blockIncrement ) );
         rangeSlider.setBlockIncrement( blockIncrement );
 

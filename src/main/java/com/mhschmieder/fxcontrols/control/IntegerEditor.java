@@ -240,7 +240,7 @@ public class IntegerEditor extends NumberEditor {
     }
 
     public int getClampedValue( final int unclampedValue ) {
-        return Math.clamp( unclampedValue, _minimumValue, _maximumValue );
+        return StrictMath.clamp( unclampedValue, _minimumValue, _maximumValue );
     }
 
     public final int getValue() {
