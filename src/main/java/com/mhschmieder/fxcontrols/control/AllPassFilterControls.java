@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.ToggleButton;
 
 public final class AllPassFilterControls {
@@ -50,16 +48,14 @@ public final class AllPassFilterControls {
     public FrequencyEditor _frequencyEditor;
     public DoubleEditor _bandwidthEditor;
 
-    public AllPassFilterControls( final ClientProperties clientProperties,
-                                  final int filterNumber,
+    public AllPassFilterControls( final int filterNumber,
                                   final boolean useDefaultFrequencies ) {
         _filterToggleButton = LabeledControlFactory.getSingleFilterToggleButton(
                 filterNumber,
                 true,
                 false );
 
-        _frequencyEditor = ControlFactory.getFrequencyEditor( clientProperties,
-                                                              "All Pass "
+        _frequencyEditor = ControlFactory.getFrequencyEditor( "All Pass "
                                                               + "Filter "
                                                               + "Center "
                                                               + "Frequency",
@@ -76,8 +72,8 @@ public final class AllPassFilterControls {
                                                               2 );
         _frequencyEditor.setValueIncrement( 0.1d );
 
-        _bandwidthEditor = ControlFactory.getBandwidthEditor( clientProperties,
-                                                              BANDWIDTH_MINIMUM_Q,
+        _bandwidthEditor = ControlFactory.getBandwidthEditor(
+                BANDWIDTH_MINIMUM_Q,
                                                               BANDWIDTH_MAXIMUM_Q,
                                                               1.0d );
     }

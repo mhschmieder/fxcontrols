@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.text.ParseException;
 
 import javafx.application.Platform;
@@ -60,26 +58,22 @@ public class IntegerEditor extends NumberEditor {
     // The amount to increment or decrement by, using the arrow keys.
     protected int _valueIncrement;
 
-    public IntegerEditor( final ClientProperties pClientProperties,
-                          final String initialText,
+    public IntegerEditor( final String initialText,
                           final String tooltipText,
                           final boolean applyToolkitCss ) {
-        this( pClientProperties,
-              initialText,
+        this( initialText,
               tooltipText,
               applyToolkitCss,
               -Integer.MAX_VALUE,
               Integer.MAX_VALUE );
     }
 
-    public IntegerEditor( final ClientProperties pClientProperties,
-                          final String initialText,
+    public IntegerEditor( final String initialText,
                           final String tooltipText,
                           final boolean applyToolkitCss,
                           final int minimumValue,
                           final int maximumValue ) {
-        this( pClientProperties,
-              initialText,
+        this( initialText,
               tooltipText,
               applyToolkitCss,
               minimumValue,
@@ -88,8 +82,7 @@ public class IntegerEditor extends NumberEditor {
               0 );
     }
 
-    public IntegerEditor( final ClientProperties pClientProperties,
-                          final String initialText,
+    public IntegerEditor( final String initialText,
                           final String tooltipText,
                           final boolean applyToolkitCss,
                           final int minimumValue,
@@ -97,7 +90,7 @@ public class IntegerEditor extends NumberEditor {
                           final int defaultValue,
                           final int valueIncrement ) {
         // Always call the superclass constructor first!
-        super( pClientProperties, initialText, tooltipText, applyToolkitCss );
+        super( initialText, tooltipText, applyToolkitCss );
 
         _defaultValue = defaultValue;
 

@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.ArrayList;
@@ -42,17 +41,14 @@ public class LayerPropertiesActions {
     public XAction layerCreateAction;
     public XAction layerDeleteAction;
 
-    public LayerPropertiesActions( final ClientProperties pClientProperties ) {
+    public LayerPropertiesActions( ) {
         layerCreateAction
-                = LabeledActionFactory.getLayerCreateAction(
-                        pClientProperties );
+                = LabeledActionFactory.getLayerCreateAction();
         layerDeleteAction
-                = LabeledActionFactory.getLayerDeleteAction(
-                        pClientProperties );
+                = LabeledActionFactory.getLayerDeleteAction();
     }
 
-    public Collection< Action > getLayerPropertiesActionCollection(
-            final ClientProperties pClientProperties ) {
+    public Collection< Action > getLayerPropertiesActionCollection() {
         final Collection< Action > layerPropertiesCollection
                 = new ArrayList<>( 2 );
 

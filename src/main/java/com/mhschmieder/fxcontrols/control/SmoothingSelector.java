@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.acoustics.Smoothing;
 
 /**
@@ -38,10 +37,9 @@ import com.mhschmieder.jphysics.acoustics.Smoothing;
  */
 public final class SmoothingSelector extends XComboBox< Smoothing > {
 
-    public SmoothingSelector( final ClientProperties pClientProperties,
-                              final boolean pToolbarContext ) {
+    public SmoothingSelector( final boolean pToolbarContext ) {
         // Always call the superclass constructor first!
-        super( pClientProperties, "Frequency Response Smoothing", //$NON-NLS-1$
+        super( "Frequency Response Smoothing",
                pToolbarContext, false, false, Smoothing.values() );
     }
 

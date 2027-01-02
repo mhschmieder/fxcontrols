@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 import org.controlsfx.control.action.ActionUtils;
 
@@ -53,20 +52,17 @@ public class EditActions {
     public XAction _deleteAction;
 
     // Default constructor
-    public EditActions( final ClientProperties pClientProperties ) {
+    public EditActions( ) {
         _undoAction
-                = LabeledActionFactory.getEditUndoAction( pClientProperties );
+                = LabeledActionFactory.getEditUndoAction();
         _redoAction
-                = LabeledActionFactory.getEditRedoAction( pClientProperties );
-        _cutAction = LabeledActionFactory.getEditCutAction( pClientProperties );
+                = LabeledActionFactory.getEditRedoAction();
+        _cutAction = LabeledActionFactory.getEditCutAction();
         _copyAction
-                = LabeledActionFactory.getEditCopyAction( pClientProperties );
-        _pasteAction = LabeledActionFactory.getEditPasteAction(
-                pClientProperties );
-        _cancelPasteAction = LabeledActionFactory.getEditCancelPasteAction(
-                pClientProperties );
-        _deleteAction = LabeledActionFactory.getEditDeleteAction(
-                pClientProperties );
+                = LabeledActionFactory.getEditCopyAction();
+        _pasteAction = LabeledActionFactory.getEditPasteAction();
+        _cancelPasteAction = LabeledActionFactory.getEditCancelPasteAction();
+        _deleteAction = LabeledActionFactory.getEditDeleteAction();
 
         // NOTE: Undo and Redo are disabled until there is useful context.
         _undoAction.setDisabled( true );
@@ -82,7 +78,7 @@ public class EditActions {
 
     // NOTE: This method is not final, so that it can be derived for
     // additions.
-    public Collection< Action > getEditActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getEditActionCollection() {
         final Collection< Action > editActionCollection = new ArrayList<>();
 
         editActionCollection.add( _undoAction );

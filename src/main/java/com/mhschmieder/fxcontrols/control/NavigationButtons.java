@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.Button;
 
 public class NavigationButtons {
@@ -41,11 +39,9 @@ public class NavigationButtons {
     public Button _forwardButton;
 
     // Default constructor
-    public NavigationButtons( final ClientProperties pClientProperties ) {
+    public NavigationButtons( ) {
         // Make the JavaFX image buttons.
-        _backButton = LabeledControlFactory.getNavigateBackButton(
-                pClientProperties );
-        _forwardButton = LabeledControlFactory.getNavigateForwardButton(
-                pClientProperties );
+        _backButton = LabeledControlFactory.getNavigateBackButton();
+        _forwardButton = LabeledControlFactory.getNavigateForwardButton();
     }
 }

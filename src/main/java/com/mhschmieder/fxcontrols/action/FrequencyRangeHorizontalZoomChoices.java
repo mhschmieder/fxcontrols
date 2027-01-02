@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.Arrays;
@@ -63,25 +62,19 @@ public final class FrequencyRangeHorizontalZoomChoices {
 
     // Default constructor
     @SuppressWarnings( "nls" )
-    public FrequencyRangeHorizontalZoomChoices( final ClientProperties clientProperties ) {
+    public FrequencyRangeHorizontalZoomChoices() {
         _zoomFullRangeChoice
-                = LabeledActionFactory.getZoomFullFrequencyRangeChoice(
-                clientProperties );
+                = LabeledActionFactory.getZoomFullFrequencyRangeChoice();
         _zoomLowFreqChoice
-                = LabeledActionFactory.getZoomLowFrequencyRangeChoice(
-                clientProperties );
+                = LabeledActionFactory.getZoomLowFrequencyRangeChoice();
         _zoomLowMidFreqChoice
-                = LabeledActionFactory.getZoomLowMidFrequencyRangeChoice(
-                clientProperties );
+                = LabeledActionFactory.getZoomLowMidFrequencyRangeChoice();
         _zoomMidFreqChoice
-                = LabeledActionFactory.getZoomMidFrequencyRangeChoice(
-                clientProperties );
+                = LabeledActionFactory.getZoomMidFrequencyRangeChoice();
         _zoomMidHighFreqChoice
-                = LabeledActionFactory.getZoomMidHighFrequencyRangeChoice(
-                clientProperties );
+                = LabeledActionFactory.getZoomMidHighFrequencyRangeChoice();
         _zoomHighFreqChoice
-                = LabeledActionFactory.getZoomHighFrequencyRangeChoice(
-                clientProperties );
+                = LabeledActionFactory.getZoomHighFrequencyRangeChoice();
 
         final Collection< Action > frequencyRangeHorizontalZoomChoiceCollection
                 = Arrays.asList( _zoomFullRangeChoice,
@@ -92,8 +85,8 @@ public final class FrequencyRangeHorizontalZoomChoices {
                                  _zoomHighFreqChoice );
 
         _frequencyRangeHorizontalZoomChoiceGroup
-                = ActionFactory.makeChoiceGroup( clientProperties,
-                                                 frequencyRangeHorizontalZoomChoiceCollection,
+                = ActionFactory.makeChoiceGroup(
+                frequencyRangeHorizontalZoomChoiceCollection,
                                                  LabeledActionFactory.BUNDLE_NAME,
                                                  "horizontalZoom",
                                                  "/icons/ahaSoft/LeftRight16"

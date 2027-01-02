@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.Arrays;
@@ -58,25 +57,25 @@ public final class FrequencyAmplitudeVerticalZoomChoices {
 
     // Default constructor
     @SuppressWarnings( "nls" )
-    public FrequencyAmplitudeVerticalZoomChoices( final ClientProperties clientProperties ) {
+    public FrequencyAmplitudeVerticalZoomChoices( ) {
         _div1dbChoice
-                = LabeledActionFactory.getDiv1DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv1DbChoice();
         _div2dbChoice
-                = LabeledActionFactory.getDiv2DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv2DbChoice();
         _div3dbChoice
-                = LabeledActionFactory.getDiv3DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv3DbChoice();
         _div6dbChoice
-                = LabeledActionFactory.getDiv6DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv6DbChoice();
         _div10dbChoice
-                = LabeledActionFactory.getDiv10DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv10DbChoice();
         _div12dbChoice
-                = LabeledActionFactory.getDiv12DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv12DbChoice();
         _div15dbChoice
-                = LabeledActionFactory.getDiv15DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv15DbChoice();
         _div20dbChoice
-                = LabeledActionFactory.getDiv20DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv20DbChoice();
         _div30dbChoice
-                = LabeledActionFactory.getDiv30DbChoice( clientProperties );
+                = LabeledActionFactory.getDiv30DbChoice();
 
         final Collection< Action >
                 frequencyAmplitudeVerticalZoomChoiceCollection = Arrays.asList(
@@ -91,8 +90,8 @@ public final class FrequencyAmplitudeVerticalZoomChoices {
                 _div30dbChoice );
 
         _frequencyAmplitudeVerticalZoomChoiceGroup
-                = ActionFactory.makeChoiceGroup( clientProperties,
-                                                 frequencyAmplitudeVerticalZoomChoiceCollection,
+                = ActionFactory.makeChoiceGroup(
+                frequencyAmplitudeVerticalZoomChoiceCollection,
                                                  LabeledActionFactory.BUNDLE_NAME,
                                                  "verticalZoom",
                                                  "/icons/ahaSoft/UpDown16.png",

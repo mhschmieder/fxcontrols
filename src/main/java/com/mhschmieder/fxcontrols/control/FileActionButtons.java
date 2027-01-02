@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.Button;
 
 public class FileActionButtons {
@@ -46,24 +44,18 @@ public class FileActionButtons {
     public Button _filePrintButton;
 
     // Default constructor
-    public FileActionButtons( final ClientProperties pClientProperties ) {
+    public FileActionButtons( ) {
         // Make the image-based buttons.
         _fileOpenButton
-                = LabeledControlFactory.getOpenButton( pClientProperties );
-        _fileSaveAsButton = LabeledControlFactory.getSaveAsButton(
-                pClientProperties );
+                = LabeledControlFactory.getOpenButton();
+        _fileSaveAsButton = LabeledControlFactory.getSaveAsButton();
         _fileImportTableDataButton
-                = LabeledControlFactory.getImportTableDataButton(
-                pClientProperties );
+                = LabeledControlFactory.getImportTableDataButton();
         _fileImportVectorGraphicsButton
-                = LabeledControlFactory.getImportVectorGraphicsButton(
-                pClientProperties );
+                = LabeledControlFactory.getImportVectorGraphicsButton();
         _fileExportSessionLogButton
-                = LabeledControlFactory.getExportSessionLogButton(
-                pClientProperties );
-        _filePageSetupButton = LabeledControlFactory.getPageSetupButton(
-                pClientProperties );
-        _filePrintButton = LabeledControlFactory.getPrintButton(
-                pClientProperties );
+                = LabeledControlFactory.getExportSessionLogButton();
+        _filePageSetupButton = LabeledControlFactory.getPageSetupButton();
+        _filePrintButton = LabeledControlFactory.getPrintButton();
     }
 }

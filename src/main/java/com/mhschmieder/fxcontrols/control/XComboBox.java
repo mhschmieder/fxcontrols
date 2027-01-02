@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.ComboBox;
@@ -55,37 +53,28 @@ import javafx.scene.control.Tooltip;
  */
 public class XComboBox< T > extends ComboBox< T > {
 
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
-
     // Cache a backup list to replace after auto-complete.
     // protected ObservableList< String > _backupList;
     // We need to know at all times whether we are marked as Searchable.
     protected boolean _searchable;
 
-    public XComboBox( final ClientProperties pClientProperties,
-                      final String tooltipText,
+    public XComboBox( final String tooltipText,
                       final boolean applyToolkitCss,
                       final boolean editable,
                       final boolean searchable ) {
-        this( pClientProperties,
-              tooltipText,
+        this( tooltipText,
               applyToolkitCss,
               editable,
               searchable,
               FXCollections.observableArrayList() );
     }
 
-    public XComboBox( final ClientProperties pClientProperties,
-                      final String tooltipText,
+    public XComboBox( final String tooltipText,
                       final boolean applyToolkitCss,
                       final boolean editable,
                       final boolean searchable,
                       final ObservableList< T > items ) {
-        this( pClientProperties,
-              tooltipText,
+        this( tooltipText,
               applyToolkitCss,
               editable,
               searchable,
@@ -96,8 +85,7 @@ public class XComboBox< T > extends ComboBox< T > {
               items );
     }
 
-    public XComboBox( final ClientProperties pClientProperties,
-                      final String tooltipText,
+    public XComboBox( final String tooltipText,
                       final boolean applyToolkitCss,
                       final boolean editable,
                       final boolean searchable,
@@ -106,8 +94,6 @@ public class XComboBox< T > extends ComboBox< T > {
                       final ObservableList< T > items ) {
         // Always call the superclass constructor first!
         super( items );
-
-        clientProperties = pClientProperties;
 
         _searchable = searchable;
 
@@ -278,14 +264,12 @@ public class XComboBox< T > extends ComboBox< T > {
     }
     */
 
-    public XComboBox( final ClientProperties pClientProperties,
-                      final String tooltipText,
+    public XComboBox( final String tooltipText,
                       final boolean applyToolkitCss,
                       final boolean editable,
                       final boolean searchable,
                       final T[] items ) {
-        this( pClientProperties,
-              tooltipText,
+        this( tooltipText,
               applyToolkitCss,
               editable,
               searchable,

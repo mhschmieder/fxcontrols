@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.lang.StringUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 public final class GainEditor extends DoubleEditor {
 
@@ -41,8 +40,7 @@ public final class GainEditor extends DoubleEditor {
     // Cache the preference for defaulting to negative gain.
     private final boolean defaultToNegativeGain;
 
-    public GainEditor( final ClientProperties pClientProperties,
-                       final String initialText,
+    public GainEditor( final String initialText,
                        final String tooltipText,
                        final double gainMinimumDb,
                        final double gainMaximumDb,
@@ -51,8 +49,7 @@ public final class GainEditor extends DoubleEditor {
         // Always call the superclass constructor first!
         // NOTE: We use up to one decimal place of precision for displaying
         // gain, and up to four decimal places for parsing gain.
-        super( pClientProperties,
-               initialText,
+        super( initialText,
                tooltipText,
                true,
                0,

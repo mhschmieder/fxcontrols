@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.Region;
 
@@ -42,22 +40,22 @@ public final class DataTableViewerToolBar extends ToolBar {
     public NavigationButtons _navigationButtons;
 
     // Default constructor
-    public DataTableViewerToolBar( final ClientProperties clientProperties ) {
+    public DataTableViewerToolBar() {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initToolBar( clientProperties );
+            initToolBar();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initToolBar( final ClientProperties clientProperties ) {
+    private void initToolBar() {
         // Make the Nodes for the tool bar.
-        _fileActionButtons = new FileActionButtons( clientProperties );
-        _navigationButtons = new NavigationButtons( clientProperties );
+        _fileActionButtons = new FileActionButtons();
+        _navigationButtons = new NavigationButtons();
 
         // Add some spacers to separate logical groupings.
         final int spacerWidth = 40;

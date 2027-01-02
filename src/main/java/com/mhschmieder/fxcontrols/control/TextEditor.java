@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -52,19 +50,19 @@ public class TextEditor extends XTextField {
     // NOTE: This field has to follow JavaFX Property Beans conventions.
     private final StringProperty value;
 
-    @SuppressWarnings( "nls" )
-    public TextEditor( final boolean applyToolkitCss,
-                       final ClientProperties pClientProperties ) {
-        this( "", null, applyToolkitCss, true, pClientProperties );
+    public TextEditor( final boolean applyToolkitCss ) {
+        this( "",
+              null,
+              applyToolkitCss,
+              true );
     }
 
     public TextEditor( final String pInitialText,
                        final String pTooltipText,
                        final boolean applyToolkitCss,
-                       final boolean pBlankTextAllowed,
-                       final ClientProperties pClientProperties ) {
+                       final boolean pBlankTextAllowed ) {
         // Always call the superclass constructor first!
-        super( pInitialText, pTooltipText, applyToolkitCss, pClientProperties );
+        super( pInitialText, pTooltipText, applyToolkitCss );
 
         _blankTextAllowed = pBlankTextAllowed;
 
@@ -78,13 +76,13 @@ public class TextEditor extends XTextField {
         }
     }
 
-    private final void initEditor() {
+    private void initEditor() {
         // Use a TextFormatter to wrap and bind the provided string format.
         // TODO: Complete this new approach and then remove setOnAction().
-        // final TextFormatter< String > formatter = new TextFormatter<>( new
-        // FormatStringConverter<>( numberFormat ) );
-        // formatter.valueProperty().bindBidirectional( value );
-        // setTextFormatter( formatter );
+        //final TextFormatter< String > formatter = new TextFormatter<>( new
+        //FormatStringConverter<>( numberFormat ) );
+        //formatter.valueProperty().bindBidirectional( value );
+        //setTextFormatter( formatter );
 
         // Validate committed input (via ENTER) and adjust to allowed values.
         setOnAction( evt -> {
@@ -106,8 +104,10 @@ public class TextEditor extends XTextField {
         } );
 
         // When focus is lost, commit the changes; otherwise update the text.
-        focusedProperty().addListener( ( observableValue, wasFocused,
-                                         isNowFocused ) -> {
+        focusedProperty().addListener( (
+                observableValue,
+                wasFocused,
+                isNowFocused ) -> {
             if ( isNowFocused ) {
                 // Update the displayed text to match the cached value.
                 updateText();
@@ -123,9 +123,12 @@ public class TextEditor extends XTextField {
 
         // Make sure the value property is clamped to allowed values, then
         // update the text field to be in sync with the adjusted value.
-        valueProperty().addListener( ( observableValue, oldValue, newValue ) -> {
+        valueProperty().addListener( (
+                observableValue,
+                oldValue,
+                newValue ) -> {
             if ( newValue == null ) {
-                setText( "" ); //$NON-NLS-1$
+                setText( "" );
             }
             else {
                 // Update the displayed text to match the cached value.
@@ -139,17 +142,15 @@ public class TextEditor extends XTextField {
         setOnKeyPressed( keyEvent -> {
             final KeyCode keyCode = keyEvent.getCode();
             switch ( keyCode ) {
-                case ENTER:
-                    // NOTE: Nothing to do, as ENTER is best handled via
-                    // onAction.
-                    break;
-                case ESCAPE:
+                // NOTE: Nothing to do, as ENTER is best handled via onAction.
+                case ENTER -> {}
+                case ESCAPE -> {
                     // Revert to the most recent committed value.
                     cancelEdit();
 
                     // Post-process after caching the reverted value, due to
-                    // order
-                    // dependency of the text adjustments in various callbacks.
+                    // order dependency of the text adjustments in various
+                    // callbacks.
                     Platform.runLater( () -> {
                         // Update the displayed text to match the reverted
                         // value.
@@ -158,19 +159,13 @@ public class TextEditor extends XTextField {
                         // Reselect the reformatted text, to mimic Focus Gained.
                         selectAll();
                     } );
-
-                    break;
-                case TAB:
-                    // NOTE: Nothing to do, as Text Input Controls commit
-                    // edits and
-                    // then release focus when the TAB key is pressed, so the
-                    // Focus
-                    // Lost handler is where value restrictions should be
-                    // applied.
-                    break;
-                // $CASES-OMITTED$
-                default:
-                    break;
+                }
+                // NOTE: Nothing to do for TAB, as Text Input Controls commit
+                //  edits and then release focus when the TAB key is pressed, so
+                //  the Focus Lost handler is where value restrictions should be
+                //  applied.
+                case TAB -> {}
+                default -> {}
             }
         } );
     }
@@ -237,30 +232,25 @@ public class TextEditor extends XTextField {
     }
 
     public TextEditor( final String initialText,
-                       final boolean applyToolkitCss,
-                       final ClientProperties pClientProperties ) {
-        this( initialText, null, applyToolkitCss, pClientProperties );
+                       final boolean applyToolkitCss ) {
+        this( initialText, null, applyToolkitCss );
     }
 
     public TextEditor( final String initialText,
                        final String tooltipText,
-                       final boolean applyToolkitCss,
-                       final ClientProperties pClientProperties ) {
+                       final boolean applyToolkitCss ) {
         this( initialText,
               tooltipText,
               applyToolkitCss,
-              false,
-              pClientProperties );
+              false );
     }
 
     public TextEditor( final String initialText,
                        final boolean applyToolkitCss,
-                       final boolean pBlankTextAllowed,
-                       final ClientProperties pClientProperties ) {
+                       final boolean pBlankTextAllowed ) {
         this( initialText,
               null,
               applyToolkitCss,
-              pBlankTextAllowed,
-              pClientProperties );
+              pBlankTextAllowed );
     }
 }

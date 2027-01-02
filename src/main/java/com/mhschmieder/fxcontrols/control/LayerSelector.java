@@ -33,7 +33,6 @@ package com.mhschmieder.fxcontrols.control;
 import com.mhschmieder.fxcontrols.util.LayerPropertiesManagement;
 import com.mhschmieder.fxgraphics.layers.Layer;
 import com.mhschmieder.fxgraphics.layers.LayerManagement;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -54,12 +53,10 @@ public class LayerSelector extends TextSelector {
     // Keep track of whether this instance supports multi-edit ("various").
     protected boolean _supportMultiEdit;
 
-    public LayerSelector( final ClientProperties pClientProperties,
-                          final boolean applyToolkitCss,
+    public LayerSelector( final boolean applyToolkitCss,
                           final boolean supportMultiEdit ) {
         // Always call the superclass constructor first!
-        super( pClientProperties,
-               "Layer",
+        super( "Layer",
                applyToolkitCss,
                false,
                false,

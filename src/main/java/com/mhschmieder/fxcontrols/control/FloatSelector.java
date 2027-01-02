@@ -30,8 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 
 import javafx.collections.FXCollections;
 import javafx.scene.input.KeyEvent;
@@ -42,12 +41,10 @@ import javafx.scene.input.KeyEvent;
  */
 public class FloatSelector extends NumberSelector {
 
-    public FloatSelector( final ClientProperties clientProperties,
-                          final int minFractionDigitsFormat,
+    public FloatSelector( final int minFractionDigitsFormat,
                           final int maxFractionDigitsFormat,
                           final int minFractionDigitsParse,
                           final int maxFractionDigitsParse,
-                          final boolean useLocale,
                           final String tooltipText,
                           final boolean applyToolkitCss,
                           final boolean editable,
@@ -55,12 +52,10 @@ public class FloatSelector extends NumberSelector {
                           final float minimumValue,
                           final float maximumValue,
                           final float increment ) {
-        this( clientProperties,
-              minFractionDigitsFormat,
+        this( minFractionDigitsFormat,
               maxFractionDigitsFormat,
               minFractionDigitsParse,
               maxFractionDigitsParse,
-              useLocale,
               tooltipText,
               applyToolkitCss,
               editable,
@@ -74,33 +69,28 @@ public class FloatSelector extends NumberSelector {
         }
     }
 
-    public FloatSelector( final ClientProperties clientProperties,
-                          final int minFractionDigitsFormat,
+    public FloatSelector( final int minFractionDigitsFormat,
                           final int maxFractionDigitsFormat,
                           final int minFractionDigitsParse,
                           final int maxFractionDigitsParse,
-                          final boolean useLocale,
                           final String tooltipText,
                           final boolean applyToolkitCss,
                           final boolean editable,
                           final boolean searchable ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
-               minFractionDigitsFormat,
+        super( minFractionDigitsFormat,
                maxFractionDigitsFormat,
                minFractionDigitsParse,
                maxFractionDigitsParse,
-               useLocale,
                tooltipText,
                applyToolkitCss,
                editable,
                searchable );
     }
 
-    @SuppressWarnings( "nls" )
-    private final void initComboBox( final float minimumValue,
-                                     final float maximumValue,
-                                     final float increment ) {
+    private void initComboBox( final float minimumValue,
+                               final float maximumValue,
+                               final float increment ) {
         // Put together the monotonically increasing list of choices.
         final int numberOfChoices = ( int ) StrictMath.floor(
                 ( ( maximumValue - minimumValue ) + 1 ) / increment );
@@ -108,8 +98,8 @@ public class FloatSelector extends NumberSelector {
 
         float floatValue = minimumValue;
         for ( int i = 0; i < numberOfChoices; i++ ) {
-            floatValues[ i ] = NumberFormatUtilities.formatFloat( floatValue,
-                                                                  _numberFormat );
+            floatValues[ i ] = NumberFormatting.formatFloat( floatValue,
+                                                             _numberFormat );
             floatValue += increment;
         }
 
@@ -137,14 +127,14 @@ public class FloatSelector extends NumberSelector {
 
     public final double getSingleValue() {
         final String formattedValue = getValue();
-        final float floatValue = NumberFormatUtilities.parseFloat(
+        final float floatValue = NumberFormatting.parseFloat(
                 formattedValue,
                 _numberFormat );
         return floatValue;
     }
 
     public final void setDoubleValue( final float FloatSelector ) {
-        final String formattedValue = NumberFormatUtilities.formatFloat(
+        final String formattedValue = NumberFormatting.formatFloat(
                 FloatSelector,
                 _numberFormat );
         setValue( formattedValue );

@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.acoustics.FrequencyRange;
 import com.mhschmieder.jphysics.acoustics.RelativeBandwidth;
 
@@ -105,12 +104,10 @@ public class OctaveRangeSelector extends TextSelector {
     // applications as well as entertainment oriented sound effects.
     protected final boolean _useExtendedRange;
 
-    public OctaveRangeSelector( final ClientProperties pClientProperties,
-                                final boolean applyToolkitCss,
+    public OctaveRangeSelector( final boolean applyToolkitCss,
                                 final boolean useExtendedRange ) {
         // Always call the superclass constructor first!
-        super( pClientProperties,
-               "Octave Range", //$NON-NLS-1$
+        super( "Octave Range",
                applyToolkitCss,
                false,
                false,

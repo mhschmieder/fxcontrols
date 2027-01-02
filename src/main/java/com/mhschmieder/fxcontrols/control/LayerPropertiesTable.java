@@ -38,8 +38,7 @@ import com.mhschmieder.fxcontrols.control.cell.LayerStatusTableCell;
 import com.mhschmieder.fxcontrols.model.LayerProperties;
 import com.mhschmieder.fxcontrols.util.LayerPropertiesManagement;
 import com.mhschmieder.jcommons.lang.LabeledObjectManagement;
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -119,22 +118,21 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
     // Cache the Layer Collection reference.
     private ObservableList< LayerProperties > layerCollection;
 
-    public LayerPropertiesTable( final ClientProperties pClientProperties ) {
+    public LayerPropertiesTable() {
         // Always call the superclass constructor first!
         super( false );
 
         try {
-            initTable( pClientProperties );
+            initTable();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initTable( final ClientProperties pClientProperties ) {
+    private void initTable() {
         uniquefierNumberFormat
-                = NumberFormatUtilities.getUniquefierNumberFormat(
-                pClientProperties.locale );
+                = NumberFormatting.getUniquefierNumberFormat();
 
         // This is an editable table, in terms of selectivity but not typing.
         setTableEditable( true );
@@ -164,8 +162,7 @@ public class LayerPropertiesTable extends DynamicXTableView< LayerProperties > {
                             = new ArrayList<>( 1 );
                     uneditableRows.add( Integer.valueOf( ROW_DEFAULT_LAYER ) );
                     return new LayerNameTableCell( uneditableRows,
-                                                   false,
-                                                   pClientProperties );
+                                                   false );
                 } );
 
         columnIndex = COLUMN_COLOR;

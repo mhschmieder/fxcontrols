@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.MassConversion;
 import com.mhschmieder.jphysics.measure.MassUnit;
 
@@ -41,13 +40,12 @@ public class MassEditor extends DoubleEditor {
 
     // ////////////////////////////////////////////////////////////////////////
     // Constructors and Initialization
-    public MassEditor( final ClientProperties pClientProperties,
-                       final String initialText,
+    public MassEditor( final String initialText,
                        final String tooltipText ) {
         // Always call the superclass constructor first!
         // NOTE: We use up to two decimal place of precision for displaying
         //  Mass, and ten decimal places for parsing Mass.
-        super( pClientProperties, initialText, tooltipText, true, 0, 2, 0, 10, 0.0d, 1e10 );
+        super( initialText, tooltipText, true, 0, 2, 0, 10, 0.0d, 1e10 );
 
         setValue( 0.0d );
 

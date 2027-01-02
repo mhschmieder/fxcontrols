@@ -69,27 +69,20 @@ public class FileActions {
     /**
      * This is the default constructor, when no customization is required and
      * project actions are not supported. Retained for backward compatibility.
-     *
-     * @param pClientProperties The Client Properties, including Client Type and
-     *                          OS Name
      */
-    public FileActions( final ClientProperties pClientProperties ) {
-        this( pClientProperties, false );
+    public FileActions() {
+        this( false );
     }
 
     /**
      * This is the default constructor, when no customization is required, but
      * with additional information about whether project actions are supported.
      *
-     * @param pClientProperties        The Client Properties, including Client
-     *                                 Type and OS Name
      * @param pProjectActionsSupported {@code true} if project actions are
      *                                 supported
      */
-    public FileActions( final ClientProperties pClientProperties,
-                        final boolean pProjectActionsSupported ) {
-        this( pClientProperties,
-              pProjectActionsSupported,
+    public FileActions( final boolean pProjectActionsSupported ) {
+        this( pProjectActionsSupported,
               PROJECT_CATEGORY_DEFAULT );
     }
 
@@ -100,22 +93,18 @@ public class FileActions {
      * NOTE: If the custom project category is left null or blank, we use the
      * default project category of "Project" in all the menu item labels.
      *
-     * @param pClientProperties        The Client Properties, including Client
-     *                                 Type and OS Name
      * @param pProjectActionsSupported {@code true} if project actions are
      *                                 supported
      * @param projectCategory          Optional custom category to use in place
      *                                 of default "Project"
      */
-    public FileActions( final ClientProperties pClientProperties,
-                        final boolean pProjectActionsSupported,
+    public FileActions( final boolean pProjectActionsSupported,
                         final String projectCategory ) {
-        this( pClientProperties,
-              pProjectActionsSupported,
+        this( pProjectActionsSupported,
               projectCategory,
-              new LoadActions( pClientProperties ),
-              new ImportActions( pClientProperties ),
-              new ExportActions( pClientProperties ) );
+              new LoadActions(),
+              new ImportActions(),
+              new ExportActions() );
     }
 
     /**
@@ -128,8 +117,6 @@ public class FileActions {
      * NOTE: If the custom project category is left null or blank, we use the
      * default project category of "Project" in all the menu item labels.
      *
-     * @param pClientProperties        The Client Properties, including Client
-     *                                 Type and OS Name
      * @param pProjectActionsSupported {@code true} if project actions are
      *                                 supported
      * @param projectCategory          Optional custom category to use in place
@@ -144,42 +131,34 @@ public class FileActions {
      *                                 container that derives from the basic
      *                                 functionality and adds more capabilities
      */
-    public FileActions( final ClientProperties pClientProperties,
-                        final boolean pProjectActionsSupported,
+    public FileActions( final boolean pProjectActionsSupported,
                         final String projectCategory,
                         final LoadActions loadActions,
                         final ImportActions importActions,
                         final ExportActions exportActions ) {
         _projectActionsSupported = pProjectActionsSupported;
 
-        _newProjectAction = LabeledActionFactory.getFileNewProjectAction(
-                pClientProperties );
-        _openProjectAction = LabeledActionFactory.getFileOpenProjectAction(
-                pClientProperties );
+        _newProjectAction = LabeledActionFactory.getFileNewProjectAction();
+        _openProjectAction = LabeledActionFactory.getFileOpenProjectAction();
         _loadActions = loadActions;
 
-        _closeWindowAction = LabeledActionFactory.getCloseWindowAction(
-                pClientProperties );
+        _closeWindowAction = LabeledActionFactory.getCloseWindowAction();
 
-        _saveProjectAction = LabeledActionFactory.getFileSaveProjectAction(
-                pClientProperties );
-        _saveProjectAsAction = LabeledActionFactory.getFileSaveProjectAsAction(
-                pClientProperties );
+        _saveProjectAction = LabeledActionFactory.getFileSaveProjectAction();
+        _saveProjectAsAction = LabeledActionFactory.getFileSaveProjectAsAction();
 
         _importActions = importActions;
         _exportActions = exportActions;
 
-        _pageSetupAction = LabeledActionFactory.getPageSetupAction(
-                pClientProperties );
-        _printAction = LabeledActionFactory.getPrintAction( pClientProperties );
+        _pageSetupAction = LabeledActionFactory.getPageSetupAction();
+        _printAction = LabeledActionFactory.getPrintAction();
 
         _projectPropertiesAction
-                = LabeledActionFactory.getFileProjectPropertiesAction(
-                pClientProperties );
+                = LabeledActionFactory.getFileProjectPropertiesAction();
 
-        _mruFileActions = new MruFileActions( pClientProperties );
+        _mruFileActions = new MruFileActions();
 
-        _exitAction = LabeledActionFactory.getExitAction( pClientProperties );
+        _exitAction = LabeledActionFactory.getExitAction();
 
         // If project actions are support and the project category is provided
         // and is different from the default category of "Project", modify
@@ -219,8 +198,6 @@ public class FileActions {
      * Actions and to allow for method override in helper methods and thus avoid
      * potential code divergence.
      *
-     * @param pClientProperties        The Client Properties, including Client
-     *                                 Type and OS Name
      * @param pProjectActionsSupported {@code true} if project actions are
      *                                 supported
      * @param loadActions              A pre-constructed custom Load Actions
@@ -233,13 +210,11 @@ public class FileActions {
      *                                 container that derives from the basic
      *                                 functionality and adds more capabilities
      */
-    public FileActions( final ClientProperties pClientProperties,
-                        final boolean pProjectActionsSupported,
+    public FileActions( final boolean pProjectActionsSupported,
                         final LoadActions loadActions,
                         final ImportActions importActions,
                         final ExportActions exportActions ) {
-        this( pClientProperties,
-              pProjectActionsSupported,
+        this( pProjectActionsSupported,
               PROJECT_CATEGORY_DEFAULT,
               loadActions,
               importActions,
@@ -251,9 +226,10 @@ public class FileActions {
         return _loadActions.getLoadActionCollection();
     }
 
-    public final Collection< Action > getImportActionCollection( final boolean imageGraphicsSupported,
-                                                                 final boolean vectorGraphicsSupported,
-                                                                 final boolean cadGraphicsSupported ) {
+    public final Collection< Action > getImportActionCollection(
+            final boolean imageGraphicsSupported,
+            final boolean vectorGraphicsSupported,
+            final boolean cadGraphicsSupported ) {
         // Forward this method to the Import actions container.
         return _importActions.getImportActionCollection( imageGraphicsSupported,
                                                          vectorGraphicsSupported,
@@ -270,11 +246,10 @@ public class FileActions {
     // NOTE: This is an under-specified version for backward-compatibility
     //  with legacy downstream calls (so that code doesn't have to be modified)
     //  and as a catch-all when import actions are not supported at all.
-    public Collection< Action > getFileActionCollection( final ClientProperties pClientProperties,
-                                                         final boolean vectorGraphicsExportSupported,
-                                                         final boolean renderedGraphicsExportSupported ) {
-        return getFileActionCollection( pClientProperties,
-                                        true,
+    public Collection< Action > getFileActionCollection(
+            final boolean vectorGraphicsExportSupported,
+            final boolean renderedGraphicsExportSupported ) {
+        return getFileActionCollection( true,
                                         false,
                                         false,
                                         false,
@@ -284,30 +259,25 @@ public class FileActions {
 
     // NOTE: This method is not final, so that it can be derived for
     // additions.
-    public Collection< Action > getFileActionCollection( final ClientProperties pClientProperties,
-                                                         final boolean supportCloseWindow,
+    public Collection< Action > getFileActionCollection( final boolean supportCloseWindow,
                                                          final boolean imageGraphicsImportSupported,
                                                          final boolean vectorGraphicsImportSupported,
                                                          final boolean cadGraphicsImportSupported,
                                                          final boolean vectorGraphicsExportSupported,
                                                          final boolean renderedGraphicsExportSupported ) {
         final XActionGroup loadActionGroup
-                = LabeledActionFactory.getLoadActionGroup( pClientProperties,
-                                                           _loadActions );
+                = LabeledActionFactory.getLoadActionGroup( _loadActions );
         final XActionGroup importActionGroup
-                = LabeledActionFactory.getImportActionGroup( pClientProperties,
-                                                             _importActions,
+                = LabeledActionFactory.getImportActionGroup( _importActions,
                                                              imageGraphicsImportSupported,
                                                              vectorGraphicsImportSupported,
                                                              cadGraphicsImportSupported );
         final XActionGroup exportActionGroup
-                = LabeledActionFactory.getExportActionGroup( pClientProperties,
-                                                             _exportActions,
+                = LabeledActionFactory.getExportActionGroup( _exportActions,
                                                              vectorGraphicsExportSupported,
                                                              renderedGraphicsExportSupported );
 
-        return getFileActionCollection( pClientProperties,
-                                        supportCloseWindow,
+        return getFileActionCollection( supportCloseWindow,
                                         loadActionGroup,
                                         importActionGroup,
                                         exportActionGroup );
@@ -315,11 +285,11 @@ public class FileActions {
 
     // NOTE: This method is not final, so that it can be derived for
     // additions.
-    public Collection< Action > getFileActionCollection( final ClientProperties pClientProperties,
-                                                         final boolean supportCloseWindow,
-                                                         final XActionGroup loadActionGroup,
-                                                         final XActionGroup importActionGroup,
-                                                         final XActionGroup exportActionGroup ) {
+    public Collection< Action > getFileActionCollection(
+            final boolean supportCloseWindow,
+            final XActionGroup loadActionGroup,
+            final XActionGroup importActionGroup,
+            final XActionGroup exportActionGroup ) {
         final Collection< Action > fileActionCollection = new ArrayList<>();
 
         if ( _projectActionsSupported ) {
@@ -368,7 +338,7 @@ public class FileActions {
         //  If we also include one with the File Menu, then the menu shortcut
         //  gets triggered twice, which causes the File Save confirmation dialog
         //  to pop up a second time -- especially if the user canceled the exit.
-        if ( pClientProperties.systemType != SystemType.MACOS ) {
+        if ( ClientProperties.getSystemType() == SystemType.MACOS ) {
             fileActionCollection.add( ActionUtils.ACTION_SEPARATOR );
             fileActionCollection.add( _exitAction );
         }

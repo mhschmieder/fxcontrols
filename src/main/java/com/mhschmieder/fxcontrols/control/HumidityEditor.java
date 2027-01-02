@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 public final class HumidityEditor extends DoubleEditor {
 
     // Declare value increment/decrement amount for up and down arrow keys.
@@ -40,8 +38,7 @@ public final class HumidityEditor extends DoubleEditor {
     // also add supporting methods for unit conversion and display?
     public static final double VALUE_INCREMENT_PERCENT = 10.0d;
 
-    public HumidityEditor( final ClientProperties pClientProperties,
-                           final String initialText,
+    public HumidityEditor( final String initialText,
                            final String tooltipText,
                            final double humidityMinimum,
                            final double humidityMaximum,
@@ -49,8 +46,7 @@ public final class HumidityEditor extends DoubleEditor {
         // Always call the superclass constructor first!
         // NOTE: We use up to two decimal places of precision for displaying
         // humidity, and four decimal places for parsing humidity.
-        super( pClientProperties,
-               initialText,
+        super( initialText,
                tooltipText,
                true,
                0,

@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jmath.util.AngleAdjust;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 
@@ -52,10 +51,8 @@ public final class AngleSlider extends NumberSlider {
     // though we could make the arrow key increments a user preference.
     public static final double BLOCK_INCREMENT_DEGREES = 0.5d;
 
-    public AngleSlider( final ClientProperties pClientProperties,
-                        final boolean useContextMenu ) {
-        this( pClientProperties,
-              MINIMUM_ANGLE_DEGREES_DEFAULT,
+    public AngleSlider( final boolean useContextMenu ) {
+        this( MINIMUM_ANGLE_DEGREES_DEFAULT,
               MAXIMUM_ANGLE_DEGREES_DEFAULT,
               INITIAL_ANGLE_DEGREES_DEFAULT,
               MAJOR_TICK_SPACING_DEGREES,
@@ -64,8 +61,7 @@ public final class AngleSlider extends NumberSlider {
               useContextMenu );
     }
 
-    public AngleSlider( final ClientProperties pClientProperties,
-                        final double minimumAngleDegrees,
+    public AngleSlider( final double minimumAngleDegrees,
                         final double maximumAngleDegrees,
                         final double initialAngleDegrees,
                         final double majorTickSpacingDegrees,
@@ -73,8 +69,7 @@ public final class AngleSlider extends NumberSlider {
                         final double blockIncrementDegrees,
                         final boolean useContextMenu ) {
         // Always call the superclass constructor first!
-        super( pClientProperties,
-               minimumAngleDegrees,
+        super( minimumAngleDegrees,
                maximumAngleDegrees,
                initialAngleDegrees,
                majorTickSpacingDegrees,

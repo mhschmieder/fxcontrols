@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.ArrayList;
@@ -45,16 +44,13 @@ public final class WindowSizeActions {
     public XAction _windowSizeDefaultSizeAction;
     public XAction _windowSizeMaximumSizeAction;
 
-    public WindowSizeActions( final ClientProperties pClientProperties ) {
+    public WindowSizeActions( ) {
         _windowSizePreferredSizeAction
-                = LabeledActionFactory.makeWindowSizePreferredSizeAction(
-                pClientProperties );
+                = LabeledActionFactory.makeWindowSizePreferredSizeAction();
         _windowSizeDefaultSizeAction
-                = LabeledActionFactory.makeWindowSizeDefaultSizeAction(
-                pClientProperties );
+                = LabeledActionFactory.makeWindowSizeDefaultSizeAction();
         _windowSizeMaximumSizeAction
-                = LabeledActionFactory.makeWindowSizeMaximumSizeAction(
-                pClientProperties );
+                = LabeledActionFactory.makeWindowSizeMaximumSizeAction();
     }
 
     public Collection< Action > getWindowSizeActionCollection( final boolean maximumSizeSupported ) {

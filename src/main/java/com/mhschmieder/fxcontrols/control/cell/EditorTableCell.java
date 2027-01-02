@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control.cell;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,18 +49,13 @@ public abstract class EditorTableCell< RT, VT > extends XTableCell< RT, VT > {
     // Flag to note whether blank text is allowed or not.
     protected boolean blankTextAllowed;
 
-    // Cache the Client Properties as they may be needed after initialization.
-    protected ClientProperties clientProperties;
-
     protected EditorTableCell( final List< Integer > pUneditableRows,
-                               final boolean pBlankTextAllowed,
-                               final ClientProperties pClientProperties ) {
+                               final boolean pBlankTextAllowed ) {
         // Always call the superclass constructor first!
         super();
 
         uneditableRows = pUneditableRows;
         blankTextAllowed = pBlankTextAllowed;
-        clientProperties = pClientProperties;
 
         // Make a custom Text Field control to be used for actual editing.
         textField = makeTextField();
@@ -103,7 +96,10 @@ public abstract class EditorTableCell< RT, VT > extends XTableCell< RT, VT > {
         //  workaround, but strangely this doesn't happen if moving focus within
         //  the same row.
         textField.focusedProperty()
-                 .addListener( ( observableValue, wasFocused, isNowFocused ) -> {
+                 .addListener( (
+                         observableValue,
+                         wasFocused,
+                         isNowFocused ) -> {
                      if ( isNowFocused ) {
                          // Update the displayed text to match the last
                          // cached value.
@@ -172,7 +168,10 @@ public abstract class EditorTableCell< RT, VT > extends XTableCell< RT, VT > {
 
         // Make sure the item property is clamped to allowed values, then
         // update the text field to be in sync with the adjusted value.
-        itemProperty().addListener( ( observableValue, oldValue, newValue ) -> {
+        itemProperty().addListener( (
+                observableValue,
+                oldValue,
+                newValue ) -> {
             if ( newValue == null ) {
                 setText( "" );
             }
@@ -237,7 +236,6 @@ public abstract class EditorTableCell< RT, VT > extends XTableCell< RT, VT > {
     }
 
     // TODO: Replace this with a JavaFX StringConverter initialization.
-    @SuppressWarnings( "nls" )
     protected String getString() {
         final VT storedValue = getItem();
         if ( storedValue == null ) {

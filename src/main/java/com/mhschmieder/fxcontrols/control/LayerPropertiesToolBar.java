@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxcontrols.action.LayerManagerActions;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
@@ -45,16 +44,14 @@ public final class LayerPropertiesToolBar extends PredictToolBar {
     public LayerPropertiesButtons layerPropertiesButtons;
 
     // Default constructor.
-    public LayerPropertiesToolBar( final LayerManagerActions layerManagerActions,
-                                   final ClientProperties pClientProperties ) {
+    public LayerPropertiesToolBar( final LayerManagerActions layerManagerActions ) {
         // Always call the superclass constructor first!
         super( layerManagerActions.predictActions,
                false,
-               null,
-               pClientProperties );
+               null );
 
         try {
-            initToolBar( layerManagerActions, pClientProperties );
+            initToolBar( layerManagerActions );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -62,8 +59,7 @@ public final class LayerPropertiesToolBar extends PredictToolBar {
     }
 
     // Initialize the JavaFX components in this GUI sub-hierarchy.
-    private void initToolBar( final LayerManagerActions layerManagerActions,
-                              final ClientProperties pClientProperties ) {
+    private void initToolBar( final LayerManagerActions layerManagerActions ) {
         // Make the Nodes for the Tool Bar.
         layerPropertiesButtons = new LayerPropertiesButtons(
                 layerManagerActions.layerPropertiesActions );

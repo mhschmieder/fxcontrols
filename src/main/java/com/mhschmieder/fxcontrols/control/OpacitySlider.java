@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.geometry.Orientation;
 
 /**
@@ -50,9 +48,8 @@ public final class OpacitySlider extends NumberSlider {
     // Declare block increment/decrement amount for left and right arrows.
     private static final double BLOCK_INCREMENT_PERCENT = 2.0d;
 
-    public OpacitySlider( final ClientProperties pClientProperties ) {
-        this( pClientProperties,
-              DEFAULT_MINIMUM_OPACITY_PERCENT,
+    public OpacitySlider() {
+        this( DEFAULT_MINIMUM_OPACITY_PERCENT,
               DEFAULT_MAXIMUM_OPACITY_PERCENT,
               DEFAULT_INITIAL_OPACITY_PERCENT,
               MAJOR_TICK_SPACING_PERCENT,
@@ -60,16 +57,14 @@ public final class OpacitySlider extends NumberSlider {
               BLOCK_INCREMENT_PERCENT );
     }
 
-    public OpacitySlider( final ClientProperties pClientProperties,
-                          final double minimumOpacity,
+    public OpacitySlider( final double minimumOpacity,
                           final double maximumOpacity,
                           final double initialOpacity,
                           final double majorTickSpacingPercent,
                           final double minorTickSpacingPercent,
                           final double blockIncrementPercent ) {
         // Always call the superclass constructor first!
-        super( pClientProperties,
-               minimumOpacity,
+        super( minimumOpacity,
                maximumOpacity,
                initialOpacity,
                majorTickSpacingPercent,

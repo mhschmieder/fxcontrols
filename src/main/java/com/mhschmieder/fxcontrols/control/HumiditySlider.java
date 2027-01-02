@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.HumidityUnit;
 
 import javafx.geometry.Orientation;
@@ -49,9 +48,8 @@ public final class HumiditySlider extends NumberSlider {
     // Declare block increment/decrement amount for left and right arrows.
     private static final double BLOCK_INCREMENT_PERCENT = 0.5d;
 
-    public HumiditySlider( final ClientProperties clientProperties ) {
-        this( clientProperties,
-              MINIMUM_RELATIVE_HUMIDITY_DEFAULT,
+    public HumiditySlider() {
+        this( MINIMUM_RELATIVE_HUMIDITY_DEFAULT,
               MAXIMUM_RELATIVE_HUMIDITY_DEFAULT,
               INITIAL_RELATIVE_HUMIDITY_DEFAULT,
               MAJOR_TICK_SPACING_PERCENT,
@@ -59,16 +57,14 @@ public final class HumiditySlider extends NumberSlider {
               BLOCK_INCREMENT_PERCENT );
     }
 
-    public HumiditySlider( final ClientProperties clientProperties,
-                           final double minimumRelativeHumidity,
+    public HumiditySlider( final double minimumRelativeHumidity,
                            final double maximumRelativeHumidity,
                            final double initialRelativeHumidity,
                            final double majorTickSpacingPercent,
                            final double minorTickSpacingPercent,
                            final double blockIncrementPercent ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
-               minimumRelativeHumidity,
+        super( minimumRelativeHumidity,
                maximumRelativeHumidity,
                initialRelativeHumidity,
                majorTickSpacingPercent,

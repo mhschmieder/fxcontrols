@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.lang.Labeled;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.time.Month;
 import java.time.format.TextStyle;
@@ -66,19 +65,16 @@ public class ListViewUtilities {
      *
      * @param <T>               the object or enum that provides the Combo Box's
      *                          choices
-     * @param pClientProperties client properties for OS, Locale, etc.
      * @param supportedValues   a list of supported values for the List View
      * @param tooltipText       the tooltip to show when hovering on the Combo
      *                          Box
      * @param defaultValue      initial default value to set, to avoid nulls
      * @return a Combo Box that hosts a curated list of labels from an enum
      */
-    public static < T extends Labeled< ? > > XComboBox< T > makeLabeledSelector( final ClientProperties pClientProperties,
-                                                                                 final T[] supportedValues,
+    public static < T extends Labeled< ? > > XComboBox< T > makeLabeledSelector( final T[] supportedValues,
                                                                                  final String tooltipText,
                                                                                  final T defaultValue ) {
-        return makeLabeledSelector( pClientProperties,
-                                    supportedValues,
+        return makeLabeledSelector( supportedValues,
                                     tooltipText,
                                     true,
                                     defaultValue );
@@ -99,7 +95,6 @@ public class ListViewUtilities {
      *
      * @param <T>               the object or enum that provides the Combo Box's
      *                          choices
-     * @param pClientProperties client properties for OS, Locale, etc.
      * @param supportedValues   a list of supported values for the List View
      * @param tooltipText       the tooltip to show when hovering on the Combo
      *                          Box
@@ -108,8 +103,7 @@ public class ListViewUtilities {
      * @param defaultValue      initial default value to set, to avoid nulls
      * @return a Combo Box that hosts a curated list of labels from an enum
      */
-    public static < T extends Labeled< ? > > XComboBox< T > makeLabeledSelector( final ClientProperties pClientProperties,
-                                                                                 final T[] supportedValues,
+    public static < T extends Labeled< ? > > XComboBox< T > makeLabeledSelector( final T[] supportedValues,
                                                                                  final String tooltipText,
                                                                                  final boolean applyToolkitCss,
                                                                                  final T defaultValue ) {
@@ -146,8 +140,7 @@ public class ListViewUtilities {
         };
 
         // Make the Combo Box using the supported Labeled values as objects.
-        final XComboBox< T > selector = new XComboBox<>( pClientProperties,
-                                                         tooltipText,
+        final XComboBox< T > selector = new XComboBox<>( tooltipText,
                                                          true,
                                                          false,
                                                          false,
@@ -192,15 +185,13 @@ public class ListViewUtilities {
      * This method is almost identical to the one above, but as Month doesn't
      * implement Labeled, it needs its own implementation method.
      *
-     * @param pClientProperties client properties for OS, Locale, etc.
      * @param supportedValues   a list of supported values for the List View
      * @param tooltipText       the tooltip to show when hovering on the Combo
      *                          Box
      * @param defaultValue      initial default value to set, to avoid nulls
      * @return a Combo Box that hosts a curated list of months from the enum
      */
-    public static XComboBox< Month > makeMonthSelector( final ClientProperties pClientProperties,
-                                                        final Month[] supportedValues,
+    public static XComboBox< Month > makeMonthSelector( final Month[] supportedValues,
                                                         final String tooltipText,
                                                         final Month defaultValue ) {
         // Make the callback for the ListCells to grab the custom enum label.
@@ -232,8 +223,7 @@ public class ListViewUtilities {
         };
 
         // Make the Combo Box using the supported Month values as objects.
-        final XComboBox< Month > selector = new XComboBox<>( pClientProperties,
-                                                             tooltipText,
+        final XComboBox< Month > selector = new XComboBox<>( tooltipText,
                                                              true,
                                                              false,
                                                              false,

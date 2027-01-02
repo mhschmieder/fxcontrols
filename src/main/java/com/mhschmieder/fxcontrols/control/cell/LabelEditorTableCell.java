@@ -30,8 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control.cell;
 
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 
 import java.text.NumberFormat;
 import java.util.List;
@@ -50,32 +49,28 @@ public class LabelEditorTableCell< RT, VT >
     // uniquefier appendices.
     public NumberFormat uniquefierNumberFormat;
 
-    public LabelEditorTableCell( final boolean pBlankTextAllowed,
-                                 final ClientProperties pClientProperties ) {
-        this( null, pBlankTextAllowed, pClientProperties );
+    public LabelEditorTableCell( final boolean pBlankTextAllowed ) {
+        this( null, pBlankTextAllowed );
     }
 
-    @SuppressWarnings( "nls" )
     public LabelEditorTableCell( final List< Integer > pUneditableRows,
-                                 final boolean pBlankTextAllowed,
-                                 final ClientProperties pClientProperties ) {
+                                 final boolean pBlankTextAllowed ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pBlankTextAllowed, pClientProperties );
+        super( pUneditableRows, pBlankTextAllowed );
 
         cachedValue = new SimpleStringProperty( "" );
 
         try {
-            initTableCell( pClientProperties );
+            initTableCell();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private final void initTableCell( final ClientProperties pClientProperties ) {
+    private void initTableCell() {
         uniquefierNumberFormat
-                = NumberFormatUtilities.getUniquefierNumberFormat(
-                pClientProperties.locale );
+                = NumberFormatting.getUniquefierNumberFormat();
     }
 
     @Override

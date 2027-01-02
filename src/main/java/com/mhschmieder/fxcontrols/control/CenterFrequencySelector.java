@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.acoustics.CenterFrequencies;
 import com.mhschmieder.jphysics.acoustics.FrequencyRange;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
@@ -47,18 +46,15 @@ public final class CenterFrequencySelector extends DoubleSelector {
     private final int _startIndexForOneOctave;
     private final int _startIndexForThirdOctave;
 
-    public CenterFrequencySelector( final ClientProperties pClientProperties,
-                                    final boolean applyToolkitCss,
+    public CenterFrequencySelector( final boolean applyToolkitCss,
                                     final int startIndexForOneOctave,
                                     final int startIndexForThirdOctave ) {
         // Always call the superclass constructor first!
-        super( pClientProperties,
-               0,
+        super( 0,
                3,
                0,
                3,
-               true,
-               "Center Frequency", //$NON-NLS-1$ ,
+               "Center Frequency",
                applyToolkitCss,
                false,
                false );

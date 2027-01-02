@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jmath.util.XPrecision;
 
 public final class FrequencyEditor extends DoubleEditor {
@@ -56,14 +55,12 @@ public final class FrequencyEditor extends DoubleEditor {
      */
     private int numberOfDecimalPlaces;
 
-    public FrequencyEditor( final ClientProperties pClientProperties,
-                            final String initialText,
+    public FrequencyEditor( final String initialText,
                             final String tooltipText,
                             final double frequencyMinimumHz,
                             final double frequencyMaximumHz,
                             final double frequencyInitialHz ) {
-        this( pClientProperties,
-              initialText,
+        this( initialText,
               tooltipText,
               frequencyMinimumHz,
               frequencyMaximumHz,
@@ -72,8 +69,7 @@ public final class FrequencyEditor extends DoubleEditor {
               NUMBER_OF_DECIMAL_PLACES_DEFAULT );
     }
 
-    public FrequencyEditor( final ClientProperties pClientProperties,
-                            final String initialText,
+    public FrequencyEditor( final String initialText,
                             final String tooltipText,
                             final double frequencyMinimumHz,
                             final double frequencyMaximumHz,
@@ -83,8 +79,7 @@ public final class FrequencyEditor extends DoubleEditor {
         // Always call the superclass constructor first!
         // NOTE: We use up to one decimal place of precision for displaying
         //  frequency, and four decimal places for parsing frequency.
-        super( pClientProperties,
-               initialText,
+        super( initialText,
                tooltipText,
                true,
                0,

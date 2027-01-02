@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.ArrayList;
@@ -49,21 +48,16 @@ public class ImportActions {
     public XAction _importVectorGraphicsAction;
     public XAction _importCadGraphicsAction;
 
-    public ImportActions( final ClientProperties clientProperties ) {
+    public ImportActions( ) {
         _importSpreadsheetDataAction
-                = LabeledActionFactory.getImportSpreadsheetDataAction(
-                clientProperties );
-        _importTableDataAction = LabeledActionFactory.getImportTableDataAction(
-                clientProperties );
+                = LabeledActionFactory.getImportSpreadsheetDataAction();
+        _importTableDataAction = LabeledActionFactory.getImportTableDataAction();
         _importRasterGraphicsAction
-                = LabeledActionFactory.getImportRasterGraphicsAction(
-                clientProperties );
+                = LabeledActionFactory.getImportRasterGraphicsAction();
         _importVectorGraphicsAction
-                = LabeledActionFactory.getImportVectorGraphicsAction(
-                clientProperties );
+                = LabeledActionFactory.getImportVectorGraphicsAction();
         _importCadGraphicsAction
-                = LabeledActionFactory.getImportCadGraphicsAction(
-                clientProperties );
+                = LabeledActionFactory.getImportCadGraphicsAction();
     }
 
     // NOTE: This method is not final, so that it can be derived for

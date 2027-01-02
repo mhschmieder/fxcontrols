@@ -32,7 +32,6 @@ package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.ListViewUtilities;
 import com.mhschmieder.fxcontrols.control.XComboBox;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jmath.logic.ComparisonOperator;
 
 import javafx.scene.control.ContentDisplay;
@@ -52,13 +51,12 @@ public class ComparisonOperatorCell< T >
     private XComboBox< ComparisonOperator > comboBox;
 
     public ComparisonOperatorCell( final TableColumn< T, ComparisonOperator > column,
-                                   final String tooltipText,
-                                   final ClientProperties clientProperties ) {
+                                   final String tooltipText ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initTableCell( column, tooltipText, clientProperties );
+            initTableCell( column, tooltipText );
         }
         catch ( final Exception e ) {
             // TODO: Move beyond Java 8 so that we can use the modern Logger
@@ -71,10 +69,8 @@ public class ComparisonOperatorCell< T >
     }
 
     private void initTableCell( final TableColumn< T, ComparisonOperator > column,
-                                final String tooltipText,
-                                final ClientProperties clientProperties ) {
-        comboBox = ListViewUtilities.makeLabeledSelector( clientProperties,
-                                                          ComparisonOperator.values(),
+                                final String tooltipText ) {
+        comboBox = ListViewUtilities.makeLabeledSelector( ComparisonOperator.values(),
                                                           tooltipText,
                                                           ComparisonOperator.defaultValue() );
 

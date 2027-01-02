@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.acoustics.FrequencyRange;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 import com.mhschmieder.jphysics.acoustics.RelativeBandwidth;
@@ -49,7 +48,6 @@ public final class FrequencyRangeControls {
 
     // Default constructor
     public FrequencyRangeControls( final NumberFormat numberFormat,
-                                   final ClientProperties pClientProperties,
                                    final boolean applyToolkitCss,
                                    final boolean useExtendedRange,
                                    final int startIndexForOneOctave,
@@ -66,16 +64,12 @@ public final class FrequencyRangeControls {
         }; //,
         //RelativeBandwidth.FORTYEIGHTH_OCTAVE };
         _relativeBandwidthSelector = ListViewUtilities.makeLabeledSelector(
-                pClientProperties,
                 supportedValues,
                 "Relative Bandwidth",
                 RelativeBandwidth.defaultValue() );
-        _octaveRangeSelector = new OctaveRangeSelector( pClientProperties,
-                                                        applyToolkitCss,
+        _octaveRangeSelector = new OctaveRangeSelector( applyToolkitCss,
                                                         useExtendedRange );
-        _centerFrequencySelector = new CenterFrequencySelector(
-                pClientProperties,
-                applyToolkitCss,
+        _centerFrequencySelector = new CenterFrequencySelector( applyToolkitCss,
                 startIndexForOneOctave,
                 startIndexForThirdOctave );
     }

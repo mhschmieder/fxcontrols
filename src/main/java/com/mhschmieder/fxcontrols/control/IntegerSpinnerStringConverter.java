@@ -30,12 +30,11 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 import com.mhschmieder.jcommons.text.TextUtilities;
 
 import java.text.NumberFormat;
 import java.text.ParseException;
-import java.util.Locale;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -273,7 +272,7 @@ public final class IntegerSpinnerStringConverter
     }
 
     /**
-     * Creates an  for the specified {@link Spinner}.
+     * Creates an integer string converter for the specified {@link Spinner}.
      * <p>
      * Uses the {@link TextField} and minimum and maximum values of the
      * specified {@link Spinner} for construction, and also sets the new on its
@@ -291,28 +290,26 @@ public final class IntegerSpinnerStringConverter
      * @param measurementUnitString   The string representation of the
      *                                Measurement Unit to tag onto the numbers
      *                                after they've been edited and committed
-     * @param locale                  The locale to use for number formatting
-     * @return The new
+     * @return an integer string converter for the provided spinner
      * @throws NullPointerException If {@code spinner} is {@code null}
      */
-    public static IntegerSpinnerStringConverter createFor( final Spinner< Integer > integerSpinner,
-                                                           final String valueDescriptor,
-                                                           final int defaultNumericValue,
-                                                           final double maximumSpinnerWidth,
-                                                           final boolean wrapAround,
-                                                           final String numericFormatterPattern,
-                                                           final String measurementUnitString,
-                                                           final Locale locale ) {
+    public static IntegerSpinnerStringConverter createFor(
+            final Spinner< Integer > integerSpinner,
+            final String valueDescriptor,
+            final int defaultNumericValue,
+            final double maximumSpinnerWidth,
+            final boolean wrapAround,
+            final String numericFormatterPattern,
+            final String measurementUnitString ) {
         // Use a decimal formatter that defaults to integers when possible.
         final NumberFormat numberFormat
-                = NumberFormatUtilities.getUnitDecoratedDecimalFormat(
+                = NumberFormatting.getUnitDecoratedDecimalFormat(
                 numericFormatterPattern,
-                measurementUnitString,
-                locale );
+                measurementUnitString );
 
         final SpinnerValueFactory.IntegerSpinnerValueFactory spinnerValueFactory
-                =
-                ( SpinnerValueFactory.IntegerSpinnerValueFactory ) integerSpinner.getValueFactory();
+                = ( SpinnerValueFactory.IntegerSpinnerValueFactory )
+                          integerSpinner.getValueFactory();
 
         // NOTE: Java 21 throws an exception for "already bound property"
         //  if you set the tool tip on the editor rather than on the spinner.

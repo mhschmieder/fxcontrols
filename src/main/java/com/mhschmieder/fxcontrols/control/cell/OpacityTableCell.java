@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.ControlFactory;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -40,23 +39,21 @@ import javafx.scene.control.TextField;
 public class OpacityTableCell< TD >
         extends DoubleEditorTableCell< TD, Double > {
 
-    public OpacityTableCell( final boolean pAllowedToBeBlank,
-                             final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pClientProperties );
+    public OpacityTableCell( final boolean pAllowedToBeBlank ) {
+        this( null, pAllowedToBeBlank );
     }
 
     public OpacityTableCell( final List< Integer > pUneditableRows,
-                             final boolean pAllowedToBeBlank,
-                             final ClientProperties pClientProperties ) {
+                             final boolean pAllowedToBeBlank ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         setMeasurementUnit( "" );
     }
 
     @Override
     protected TextField makeTextField() {
-        return ControlFactory.makeOpacityEditor( clientProperties );
+        return ControlFactory.makeOpacityEditor();
     }
 
     @Override

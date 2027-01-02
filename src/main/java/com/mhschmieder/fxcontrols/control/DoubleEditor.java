@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.text.ParseException;
 
 import javafx.application.Platform;
@@ -47,25 +45,27 @@ public class DoubleEditor extends NumberEditor {
     // Cache the raw numeric representation of the data value.
     // NOTE: This field has to follow JavaFX Property Beans conventions.
     private final DoubleProperty value;
+
     // Cache the minimum allowed data value (negative).
     protected double _minimumValue;
+
     // Cache the maximum allowed data value (positive).
     protected double _maximumValue;
+
     // Cache the default data value, to use when backing out edits.
     protected double _defaultValue;
+
     // The amount to increment or decrement by, using the arrow keys.
     protected double _valueIncrement;
 
-    public DoubleEditor( final ClientProperties pClientProperties,
-                         final String initialText,
+    public DoubleEditor( final String initialText,
                          final String tooltipText,
                          final boolean applyToolkitCss,
                          final int minFractionDigitsFormat,
                          final int maxFractionDigitsFormat,
                          final int minFractionDigitsParse,
                          final int maxFractionDigitsParse ) {
-        this( pClientProperties,
-              initialText,
+        this( initialText,
               tooltipText,
               applyToolkitCss,
               minFractionDigitsFormat,
@@ -76,8 +76,7 @@ public class DoubleEditor extends NumberEditor {
               Double.MAX_VALUE );
     }
 
-    public DoubleEditor( final ClientProperties pClientProperties,
-                         final String initialText,
+    public DoubleEditor( final String initialText,
                          final String tooltipText,
                          final boolean applyToolkitCss,
                          final int minFractionDigitsFormat,
@@ -86,8 +85,7 @@ public class DoubleEditor extends NumberEditor {
                          final int maxFractionDigitsParse,
                          final double minimumValue,
                          final double maximumValue ) {
-        this( pClientProperties,
-              initialText,
+        this( initialText,
               tooltipText,
               applyToolkitCss,
               minFractionDigitsFormat,
@@ -100,8 +98,7 @@ public class DoubleEditor extends NumberEditor {
               0.0d );
     }
 
-    public DoubleEditor( final ClientProperties pClientProperties,
-                         final String initialText,
+    public DoubleEditor( final String initialText,
                          final String tooltipText,
                          final boolean applyToolkitCss,
                          final int minFractionDigitsFormat,
@@ -113,7 +110,7 @@ public class DoubleEditor extends NumberEditor {
                          final double defaultValue,
                          final double valueIncrement ) {
         // Always call the superclass constructor first!
-        super( pClientProperties, initialText, tooltipText, applyToolkitCss );
+        super( initialText, tooltipText, applyToolkitCss );
 
         _defaultValue = defaultValue;
 

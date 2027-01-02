@@ -31,8 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxcontrols.action.ActionFactory;
-import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
 
 import java.util.Collection;
 import java.util.ResourceBundle;
@@ -55,8 +53,7 @@ public final class MenuUtilities {
     }
 
     // If an accelerator is assigned, set it by platform.
-    public static void setMenuItemAccelerator( final ClientProperties clientProperties,
-                                               final MenuItem menuItem,
+    public static void setMenuItemAccelerator( final MenuItem menuItem,
                                                final String menuName,
                                                final String itemName,
                                                final String bundleName ) {
@@ -65,15 +62,12 @@ public final class MenuUtilities {
             return;
         }
 
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // If an accelerator is assigned, get it from a resource bundle.
         final KeyCombination acceleratorKeyCombination
                 = ActionFactory.makeAcceleratorKeyCombination(
-                        clientProperties.systemType,
                         menuName,
                         itemName,
                         resourceBundle );

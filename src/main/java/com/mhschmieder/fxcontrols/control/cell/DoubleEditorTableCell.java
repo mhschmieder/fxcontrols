@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.DoubleEditor;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -46,16 +45,14 @@ public class DoubleEditorTableCell< RT, VT >
     // NOTE: This field has to follow JavaFX Property Beans conventions.
     private final DoubleProperty cachedValue;
 
-    public DoubleEditorTableCell( final boolean pAllowedToBeBlank,
-                                  final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pClientProperties );
+    public DoubleEditorTableCell( final boolean pAllowedToBeBlank ) {
+        this( null, pAllowedToBeBlank );
     }
 
     public DoubleEditorTableCell( final List< Integer > pUneditableRows,
-                                  final boolean pAllowedToBeBlank,
-                                  final ClientProperties pClientProperties ) {
+                                  final boolean pAllowedToBeBlank ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         cachedValue = new SimpleDoubleProperty( 0.0d );
 
@@ -96,8 +93,7 @@ public class DoubleEditorTableCell< RT, VT >
 
     @Override
     protected TextField makeTextField() {
-        return new DoubleEditor( clientProperties,
-                                 "0",
+        return new DoubleEditor( "0",
                                  "",
                                  blankTextAllowed,
                                  0,

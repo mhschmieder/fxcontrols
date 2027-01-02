@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.Arrays;
@@ -48,11 +47,11 @@ public final class LayerManagerActions {
     public PredictActions predictActions;
     public LayerPropertiesActions layerPropertiesActions;
 
-    public LayerManagerActions( final ClientProperties pClientProperties ) {
-        fileActions = new FileActions( pClientProperties );
-        settingsActions = new SettingsActions( pClientProperties );
-        predictActions = new PredictActions( pClientProperties );
-        layerPropertiesActions = new LayerPropertiesActions( pClientProperties );
+    public LayerManagerActions( ) {
+        fileActions = new FileActions();
+        settingsActions = new SettingsActions();
+        predictActions = new PredictActions();
+        layerPropertiesActions = new LayerPropertiesActions();
     }
 
     public Collection< Action > getBackgroundColorChoiceCollection() {
@@ -67,37 +66,29 @@ public final class LayerManagerActions {
     }
 
     public Collection< Action > getFileActionCollection(
-            final ClientProperties pClientProperties ) {
+            ) {
         // Forward this method to the File actions container.
-        return fileActions.getFileActionCollection( pClientProperties,
-                                                    true,
+        return fileActions.getFileActionCollection( true,
                                                     false );
     }
 
     public Collection< Action > getLayerPropertiesActionCollection(
-            final ClientProperties pClientProperties ) {
-        return layerPropertiesActions.getLayerPropertiesActionCollection(
-                pClientProperties );
+            ) {
+        return layerPropertiesActions.getLayerPropertiesActionCollection();
     }
 
-    public Collection< Action > getLayerManagerMenuBarActionCollection(
-            final ClientProperties pClientProperties ) {
+    public Collection< Action > getLayerManagerMenuBarActionCollection() {
         final XActionGroup fileActionGroup
-                = LabeledActionFactory.getFileActionGroup(
-                        pClientProperties,
-                        fileActions,
+                = LabeledActionFactory.getFileActionGroup( fileActions,
                         true,
                         false );
 
         final XActionGroup settingsActionGroup
-                = LabeledActionFactory.getSettingsActionGroup(
-                        pClientProperties,
-                        settingsActions,
+                = LabeledActionFactory.getSettingsActionGroup( settingsActions,
                         true );
 
         final XActionGroup predictActionGroup
-                = LabeledActionFactory.getPredictActionGroup(
-                pClientProperties, predictActions );
+                = LabeledActionFactory.getPredictActionGroup( predictActions );
 
         return Arrays.asList( fileActionGroup,
                               settingsActionGroup,
@@ -109,17 +100,14 @@ public final class LayerManagerActions {
         return settingsActions.getSelectedBackgroundColorName();
     }
 
-    public Collection< Action > getSettingsActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getSettingsActionCollection() {
         // Forward this method to the File actions container.
-        return settingsActions.getSettingsActionCollection( pClientProperties,
-                                                            true );
+        return settingsActions.getSettingsActionCollection( true );
     }
 
-    public Collection< Action > getPredictActionCollection(
-            final ClientProperties pClientProperties ) {
+    public Collection< Action > getPredictActionCollection() {
         // Forward this method to the Predict actions container.
-        return predictActions.getPredictActionCollection(
-                pClientProperties );
+        return predictActions.getPredictActionCollection();
     }
 
     public Collection< Action > getWindowSizeActionCollection() {

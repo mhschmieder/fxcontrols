@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.ArrayList;
@@ -48,15 +47,14 @@ public class PredictActions {
     public XAction predictAction;
     public XAction clearAction;
 
-    public PredictActions( final ClientProperties pClientProperties ) {
+    public PredictActions( ) {
         predictAction
-                = LabeledActionFactory.getPredictAction( pClientProperties );
-        clearAction = LabeledActionFactory.getClearAction( pClientProperties );
+                = LabeledActionFactory.getPredictAction();
+        clearAction = LabeledActionFactory.getClearAction();
     }
 
     // NOTE: This method is not final, so that it can be derived for additions.
-    public Collection< Action > getPredictActionCollection(
-            final ClientProperties pClientProperties ) {
+    public Collection< Action > getPredictActionCollection() {
         final Collection< Action > predictCollection
                 = new ArrayList<>( 2 );
 

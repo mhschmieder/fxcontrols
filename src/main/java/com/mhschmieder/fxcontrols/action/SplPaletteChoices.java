@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.acoustics.SplPaletteResolution;
 import org.controlsfx.control.action.Action;
 
@@ -53,22 +52,17 @@ public final class SplPaletteChoices {
     public XAction _splPaletteColor3dbChoice;
 
     // Default constructor
-    public SplPaletteChoices( final ClientProperties clientProperties ) {
+    public SplPaletteChoices() {
         _splPaletteColors256Choice
-                = LabeledActionFactory.getSplPaletteColors256Choice(
-                clientProperties );
+                = LabeledActionFactory.getSplPaletteColors256Choice();
         _splPaletteColors64Choice
-                = LabeledActionFactory.getSplPaletteColors64Choice(
-                clientProperties );
+                = LabeledActionFactory.getSplPaletteColors64Choice();
         _splPaletteColor1dbChoice
-                = LabeledActionFactory.getSplPaletteColor1dbChoice(
-                clientProperties );
+                = LabeledActionFactory.getSplPaletteColor1dbChoice();
         _splPaletteColor2dbChoice
-                = LabeledActionFactory.getSplPaletteColor2dbChoice(
-                clientProperties );
+                = LabeledActionFactory.getSplPaletteColor2dbChoice();
         _splPaletteColor3dbChoice
-                = LabeledActionFactory.getSplPaletteColor3dbChoice(
-                clientProperties );
+                = LabeledActionFactory.getSplPaletteColor3dbChoice();
     }
 
     public Collection< Action > getSplPaletteChoiceCollection() {

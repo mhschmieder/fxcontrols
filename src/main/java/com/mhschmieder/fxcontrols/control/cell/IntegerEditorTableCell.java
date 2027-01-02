@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.IntegerEditor;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -46,16 +45,14 @@ public class IntegerEditorTableCell< RT, VT >
     // NOTE: This field has to follow JavaFX Property Beans conventions.
     private final IntegerProperty cachedValue;
 
-    public IntegerEditorTableCell( final boolean pAllowedToBeBlank,
-                                   final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pClientProperties );
+    public IntegerEditorTableCell( final boolean pAllowedToBeBlank ) {
+        this( null, pAllowedToBeBlank );
     }
 
     public IntegerEditorTableCell( final List< Integer > pUneditableRows,
-                                   final boolean pAllowedToBeBlank,
-                                   final ClientProperties pClientProperties ) {
+                                   final boolean pAllowedToBeBlank ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         cachedValue = new SimpleIntegerProperty( 0 );
 
@@ -94,7 +91,7 @@ public class IntegerEditorTableCell< RT, VT >
 
     @Override
     protected TextField makeTextField() {
-        return new IntegerEditor( clientProperties, "0", "", blankTextAllowed );
+        return new IntegerEditor( "0", "", blankTextAllowed );
     }
 
     @Override

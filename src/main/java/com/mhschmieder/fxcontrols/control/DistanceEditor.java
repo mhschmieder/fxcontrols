@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DistanceConversion;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 
@@ -44,13 +43,18 @@ public class DistanceEditor extends DoubleEditor {
     // Store the Distance Unit so we'll know when we need to convert.
     private DistanceUnit distanceUnit;
 
-    public DistanceEditor( final ClientProperties pClientProperties,
-                           final String initialText,
+    public DistanceEditor( final String initialText,
                            final String tooltipText ) {
         // Always call the superclass constructor first!
         // NOTE: We use up to two decimal place of precision for displaying
-        // distance, and ten decimal places for parsing Distance.
-        super( pClientProperties, initialText, tooltipText, true, 0, 2, 0, 10 );
+        //  distance, and ten decimal places for parsing Distance.
+        super( initialText,
+               tooltipText,
+               true,
+               0,
+               2,
+               0,
+               10 );
 
         try {
             initEditor();
@@ -60,7 +64,7 @@ public class DistanceEditor extends DoubleEditor {
         }
     }
 
-    private final void initEditor() {
+    private void initEditor() {
         // Default the Distance Unit to Meters.
         distanceUnit = DistanceUnit.METERS;
 

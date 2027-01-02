@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.ArrayList;
@@ -48,10 +47,10 @@ public class SettingsActions {
     public BackgroundColorChoices _backgroundColorChoices;
     public WindowSizeActions _windowSizeActions;
 
-    public SettingsActions( final ClientProperties pClientProperties ) {
+    public SettingsActions() {
         _backgroundColorChoices
-                = new BackgroundColorChoices( pClientProperties );
-        _windowSizeActions = new WindowSizeActions( pClientProperties );
+                = new BackgroundColorChoices();
+        _windowSizeActions = new WindowSizeActions();
     }
 
     public final Collection< Action > getBackgroundColorChoiceCollection() {
@@ -71,16 +70,14 @@ public class SettingsActions {
 
     // NOTE: This method is not final, so that it can be derived for
     //  additions.
-    public Collection< Action > getSettingsActionCollection( final ClientProperties pClientProperties,
-                                                             final boolean maximumSizeSupported ) {
+    public Collection< Action > getSettingsActionCollection(
+            final boolean maximumSizeSupported ) {
         final XActionGroup backgroundColorChoiceGroup
                 = LabeledActionFactory.getBackgroundColorChoiceGroup(
-                pClientProperties,
                 _backgroundColorChoices );
 
         final XActionGroup windowSizeActionGroup
                 = LabeledActionFactory.makeWindowSizeActionGroup(
-                pClientProperties,
                 _windowSizeActions,
                 maximumSizeSupported );
 

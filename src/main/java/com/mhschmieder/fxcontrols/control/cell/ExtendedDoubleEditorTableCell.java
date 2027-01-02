@@ -33,7 +33,6 @@ package com.mhschmieder.fxcontrols.control.cell;
 import com.mhschmieder.fxcontrols.control.NumberEditor;
 import com.mhschmieder.jcommons.lang.Abbreviated;
 import com.mhschmieder.jcommons.lang.Labeled;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -75,17 +74,15 @@ public abstract class ExtendedDoubleEditorTableCell< RT, ET extends Enum< ET > &
     protected ObjectProperty< ET > displayUnit;
 
     protected ExtendedDoubleEditorTableCell( final boolean pAllowedToBeBlank,
-                                             final ET pDataModelUnit,
-                                             final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pDataModelUnit, pClientProperties );
+                                             final ET pDataModelUnit ) {
+        this( null, pAllowedToBeBlank, pDataModelUnit );
     }
 
     protected ExtendedDoubleEditorTableCell( final List< Integer > pUneditableRows,
                                              final boolean pAllowedToBeBlank,
-                                             final ET pDataModelUnit,
-                                             final ClientProperties pClientProperties ) {
+                                             final ET pDataModelUnit ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         dataModelUnit = pDataModelUnit;
         displayUnit = new SimpleObjectProperty<>( dataModelUnit );

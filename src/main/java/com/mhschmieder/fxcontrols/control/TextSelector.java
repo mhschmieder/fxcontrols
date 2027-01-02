@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -44,14 +42,12 @@ public class TextSelector extends XComboBox< String > {
     // This is the constructor to use when we don't know the initial drop-list
     // right away, or when it is too awkward to construct or reference inside a
     // constructor hierarchy (super() or this() has to be the first call).
-    public TextSelector( final ClientProperties pClientProperties,
-                         final String tooltipText,
+    public TextSelector( final String tooltipText,
                          final boolean applyToolkitCss,
                          final boolean editable,
                          final boolean searchable,
                          final int visibleRowCount ) {
-        this( pClientProperties,
-              tooltipText,
+        this( tooltipText,
               applyToolkitCss,
               editable,
               searchable,
@@ -62,8 +58,7 @@ public class TextSelector extends XComboBox< String > {
 
     // This is the constructor to call when we know the initial drop-list.
     // For this version, we expect an already-constructed observable list.
-    public TextSelector( final ClientProperties pClientProperties,
-                         final String tooltipText,
+    public TextSelector( final String tooltipText,
                          final boolean applyToolkitCss,
                          final boolean editable,
                          final boolean searchable,
@@ -71,8 +66,7 @@ public class TextSelector extends XComboBox< String > {
                          final String defaultValue,
                          final ObservableList< String > valuesList ) {
         // Always call the superclass constructor first!
-        super( pClientProperties,
-               tooltipText,
+        super( tooltipText,
                applyToolkitCss,
                editable,
                searchable,
@@ -83,8 +77,7 @@ public class TextSelector extends XComboBox< String > {
 
     // This is the constructor to call when we know the initial drop-list.
     // For this version, we expect a static array of list values.
-    public TextSelector( final ClientProperties pClientProperties,
-                         final String tooltipText,
+    public TextSelector( final String tooltipText,
                          final boolean applyToolkitCss,
                          final boolean editable,
                          final boolean searchable,
@@ -92,8 +85,7 @@ public class TextSelector extends XComboBox< String > {
                          final String defaultValue,
                          final String[] textValues ) {
         // By default, make sure the list displays all items without scrolling.
-        this( pClientProperties,
-              tooltipText,
+        this( tooltipText,
               applyToolkitCss,
               editable,
               searchable,

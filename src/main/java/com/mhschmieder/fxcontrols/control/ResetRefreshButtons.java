@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.Button;
 
 /**
@@ -45,11 +43,10 @@ public class ResetRefreshButtons {
     public Button _refreshButton;
 
     // Default constructor
-    public ResetRefreshButtons( final ClientProperties pClientProperties ) {
+    public ResetRefreshButtons( ) {
         // Make the JavaFX image buttons.
         _resetButton
-                = LabeledControlFactory.getResetButton( pClientProperties );
-        _refreshButton = LabeledControlFactory.getRefreshButton(
-                pClientProperties );
+                = LabeledControlFactory.getResetButton();
+        _refreshButton = LabeledControlFactory.getRefreshButton();
     }
 }

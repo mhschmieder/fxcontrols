@@ -32,7 +32,6 @@ package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxcontrols.action.PredictActions;
 import com.mhschmieder.fxcontrols.action.XAction;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
@@ -51,16 +50,14 @@ public class PredictToolBar extends ToolBar {
     // Default constructor.
     public PredictToolBar( final PredictActions predictActions,
                            final boolean hasOptionalCheckBox,
-                           final XAction resetAction,
-                           final ClientProperties pClientProperties ) {
+                           final XAction resetAction ) {
         // Always call the superclass constructor first!
         super();
 
         try {
             initToolBar( hasOptionalCheckBox,
                          predictActions,
-                         resetAction,
-                         pClientProperties );
+                         resetAction );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
@@ -70,11 +67,9 @@ public class PredictToolBar extends ToolBar {
     // Initialize the JavaFX components in this GUI sub-hierarchy.
     private void initToolBar( final boolean hasOptionalCheckBox,
                               final PredictActions predictActions,
-                              final XAction resetAction,
-                              final ClientProperties pClientProperties ) {
+                              final XAction resetAction ) {
         // Make the Nodes for the Tool Bar.
-        predictButtons = new PredictButtons( predictActions,
-                                             pClientProperties );
+        predictButtons = new PredictButtons( predictActions );
 
         // Add all the Nodes to the Tool Bar.
         final ObservableList< Node > toolbarNodes = getItems();
@@ -88,7 +83,7 @@ public class PredictToolBar extends ToolBar {
 
         // If provided, add a button for the Reset Action.
         if ( resetAction != null ) {
-            addResetButton( resetAction, toolbarNodes, pClientProperties );
+            addResetButton( resetAction, toolbarNodes );
         }
     }
 
@@ -103,12 +98,9 @@ public class PredictToolBar extends ToolBar {
             final ObservableList< Node > toolbarNodes ) {}
 
     private void addResetButton( final XAction resetAction,
-                                 final ObservableList< Node > toolbarNodes,
-                                 final ClientProperties pClientProperties) {
+                                 final ObservableList< Node > toolbarNodes ) {
         // Make the Reset Button from the provided Reset Action.
-        resetButton = LabeledControlFactory.getResetButton(
-                pClientProperties,
-                resetAction );
+        resetButton = LabeledControlFactory.getResetButton( resetAction );
 
         // Add a spacer to separate logical groupings. This forces the Reset
         //  Button to right-justify, even if window width changes.

@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.text.ParseException;
 
 import javafx.application.Platform;
@@ -56,16 +54,14 @@ public class FloatEditor extends NumberEditor {
     // The amount to increment or decrement by, using the arrow keys.
     protected float _valueIncrement;
 
-    public FloatEditor( final ClientProperties clientProperties,
-                        final String initialText,
+    public FloatEditor( final String initialText,
                         final String tooltipText,
                         final boolean applyToolkitCss,
                         final int minFractionDigitsFormat,
                         final int maxFractionDigitsFormat,
                         final int minFractionDigitsParse,
                         final int maxFractionDigitsParse ) {
-        this( clientProperties,
-              initialText,
+        this( initialText,
               tooltipText,
               applyToolkitCss,
               minFractionDigitsFormat,
@@ -76,8 +72,7 @@ public class FloatEditor extends NumberEditor {
               Float.MAX_VALUE );
     }
 
-    public FloatEditor( final ClientProperties clientProperties,
-                        final String initialText,
+    public FloatEditor( final String initialText,
                         final String tooltipText,
                         final boolean applyToolkitCss,
                         final int minFractionDigitsFormat,
@@ -86,8 +81,7 @@ public class FloatEditor extends NumberEditor {
                         final int maxFractionDigitsParse,
                         final float minimumValue,
                         final float maximumValue ) {
-        this( clientProperties,
-              initialText,
+        this( initialText,
               tooltipText,
               applyToolkitCss,
               minFractionDigitsFormat,
@@ -100,8 +94,7 @@ public class FloatEditor extends NumberEditor {
               0.0f );
     }
 
-    public FloatEditor( final ClientProperties clientProperties,
-                        final String initialText,
+    public FloatEditor( final String initialText,
                         final String tooltipText,
                         final boolean applyToolkitCss,
                         final int minFractionDigitsFormat,
@@ -113,7 +106,7 @@ public class FloatEditor extends NumberEditor {
                         final float defaultValue,
                         final float valueIncrement ) {
         // Always call the superclass constructor first!
-        super( clientProperties, initialText, tooltipText, applyToolkitCss );
+        super( initialText, tooltipText, applyToolkitCss );
 
         _defaultValue = defaultValue;
 

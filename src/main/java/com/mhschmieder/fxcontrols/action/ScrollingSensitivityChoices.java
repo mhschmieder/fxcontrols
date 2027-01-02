@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 import org.controlsfx.control.action.Action;
 
@@ -51,15 +50,11 @@ public final class ScrollingSensitivityChoices {
     public XAction _scrollingFineChoice;
 
     // Default constructor
-    public ScrollingSensitivityChoices( final ClientProperties clientProperties ) {
-        _scrollingOffChoice = LabeledActionFactory.makeScrollingOffChoice(
-                clientProperties );
-        _scrollingCoarseChoice = LabeledActionFactory.makeScrollingCoarseChoice(
-                clientProperties );
-        _scrollingMediumChoice = LabeledActionFactory.makeScrollingMediumChoice(
-                clientProperties );
-        _scrollingFineChoice = LabeledActionFactory.makeScrollingFineChoice(
-                clientProperties );
+    public ScrollingSensitivityChoices( ) {
+        _scrollingOffChoice = LabeledActionFactory.makeScrollingOffChoice();
+        _scrollingCoarseChoice = LabeledActionFactory.makeScrollingCoarseChoice();
+        _scrollingMediumChoice = LabeledActionFactory.makeScrollingMediumChoice();
+        _scrollingFineChoice = LabeledActionFactory.makeScrollingFineChoice();
     }
 
     public ScrollingSensitivity getScrollingSensitivity() {

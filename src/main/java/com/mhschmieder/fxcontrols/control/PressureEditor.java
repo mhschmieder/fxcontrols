@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.PressureConversion;
 import com.mhschmieder.jphysics.measure.PressureUnit;
@@ -45,11 +44,9 @@ public class PressureEditor extends DoubleEditor {
     // Store the Pressure Unit so we'll know when we need to convert.
     private PressureUnit _pressureUnit;
 
-    //
     // ////////////////////////////////////////////////////////////////////////
     // Constructors and Initialization
-    public PressureEditor( final ClientProperties pClientProperties,
-                           final String initialText,
+    public PressureEditor( final String initialText,
                            final String tooltipText,
                            final double minimumPressurePa,
                            final double maximumPressurePa,
@@ -57,8 +54,7 @@ public class PressureEditor extends DoubleEditor {
         // Always call the superclass constructor first!
         // NOTE: We use up to four decimal places of precision for displaying
         // pressure, and ten decimal places for parsing Pressure.
-        super( pClientProperties,
-               initialText,
+        super( initialText,
                tooltipText,
                true,
                0,

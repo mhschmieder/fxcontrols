@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.GridPane;
 
@@ -44,9 +42,7 @@ public final class MasterLevelSettingsControls {
     public GainEditor _gainEditor;
     public ToggleButton _muteToggleButton;
 
-    @SuppressWarnings( "nls" )
-    public MasterLevelSettingsControls( final ClientProperties clientProperties,
-                                        final boolean defaultToNegativeGain,
+    public MasterLevelSettingsControls( final boolean defaultToNegativeGain,
                                         final boolean channelStripContext ) {
         // Always call the superclass constructor first!
         super();
@@ -55,8 +51,7 @@ public final class MasterLevelSettingsControls {
                 true,
                 false );
 
-        _gainEditor = ControlFactory.getGainEditor( clientProperties,
-                                                    " dB",
+        _gainEditor = ControlFactory.getGainEditor( " dB",
                                                     GAIN_MINIMUM_DB,
                                                     GAIN_MAXIMUM_DB,
                                                     0.0d,

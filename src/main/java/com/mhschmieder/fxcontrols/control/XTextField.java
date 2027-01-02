@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.scene.input.KeyCode;
@@ -48,19 +46,11 @@ import javafx.scene.input.KeyCode;
  */
 public class XTextField extends TextField {
 
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
-
     public XTextField( final String initialText,
                        final String tooltipText,
-                       final boolean applyToolkitCss,
-                       final ClientProperties pClientProperties ) {
+                       final boolean applyToolkitCss ) {
         // Always call the superclass constructor first!
         super( initialText );
-
-        clientProperties = pClientProperties;
 
         try {
             initEditor( tooltipText, applyToolkitCss );
@@ -78,8 +68,8 @@ public class XTextField extends TextField {
         }
         else {
             setTooltip( new Tooltip(
-                    "Use ENTER or TAB Key to Commit Edits, and ESC to Cancel "
-                    + "Edits" ) );
+                    "Use ENTER or TAB Key to Commit Edits, and ESC to"
+                    + " Cancel Edits" ) );
         }
 
         if ( applyToolkitCss ) {
@@ -101,26 +91,16 @@ public class XTextField extends TextField {
         setOnKeyPressed( keyEvent -> {
             final KeyCode keyCode = keyEvent.getCode();
             switch ( keyCode ) {
-                case ENTER:
-                    // Commit the current selection as-is, without giving up
-                    // focus.
-                    commitValue();
-
-                    break;
-                case ESCAPE:
-                    // Revert to the most recent committed value.
-                    cancelEdit();
-
-                    break;
-                case TAB:
-                    // NOTE: Nothing to do, as Text Input Controls commit edits
-                    //  and then release focus when the TAB key is pressed, so
-                    //  that the Focus Lost handler is where value restrictions
-                    //  should be applied.
-                    break;
-                // $CASES-OMITTED$
-                default:
-                    break;
+                // Commit the current selection as-is, without giving up focus.
+                case ENTER -> commitValue();
+                // Revert to the most recent committed value.
+                case ESCAPE -> cancelEdit();
+                // NOTE: Nothing to do for TAB, as Text Input Controls commit
+                //  edits and then release focus when the TAB key is pressed, so
+                //  the Focus Lost handler is where value restrictions should be
+                //  applied.
+                case TAB -> {}
+                default -> {}
             }
         } );
     }

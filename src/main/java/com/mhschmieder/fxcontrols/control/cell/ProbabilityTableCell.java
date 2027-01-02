@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.ControlFactory;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -43,17 +42,15 @@ public class ProbabilityTableCell< T >
     private final String tooltipText;
 
     public ProbabilityTableCell( final boolean pAllowedToBeBlank,
-                                 final String pTooltipText,
-                                 final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pTooltipText, pClientProperties );
+                                 final String pTooltipText ) {
+        this( null, pAllowedToBeBlank, pTooltipText );
     }
 
     public ProbabilityTableCell( final List< Integer > pUneditableRows,
                                  final boolean pAllowedToBeBlank,
-                                 final String pTooltipText,
-                                 final ClientProperties pClientProperties ) {
+                                 final String pTooltipText ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         tooltipText = pTooltipText;
 
@@ -68,8 +65,7 @@ public class ProbabilityTableCell< T >
      */
     @Override
     protected TextField makeTextField() {
-        return ControlFactory.makeDoublePercentEditor( clientProperties,
-                                                       tooltipText,
+        return ControlFactory.makeDoublePercentEditor( tooltipText,
                                                        100.0d );
     }
 }

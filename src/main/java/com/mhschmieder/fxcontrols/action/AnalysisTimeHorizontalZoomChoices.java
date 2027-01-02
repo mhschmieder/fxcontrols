@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.Arrays;
@@ -71,37 +70,27 @@ public final class AnalysisTimeHorizontalZoomChoices {
 
     // Default constructor
     @SuppressWarnings( "nls" )
-    public AnalysisTimeHorizontalZoomChoices( final ClientProperties clientProperties ) {
+    public AnalysisTimeHorizontalZoomChoices( ) {
         _zoom7msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom7msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom7msChoice();
         _zoom70msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom70msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom70msChoice();
         _zoom14msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom14msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom14msChoice();
         _zoom140msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom140msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom140msChoice();
         _zoom28msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom28msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom28msChoice();
         _zoom280msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom280msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom280msChoice();
         _zoom56msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom56msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom56msChoice();
         _zoom560msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom560msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom560msChoice();
         _zoom112msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom112msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom112msChoice();
         _zoom1120msAnalysisTimeChoice
-                = LabeledActionFactory.getHorizontalZoom1120msChoice(
-                clientProperties );
+                = LabeledActionFactory.getHorizontalZoom1120msChoice();
 
         final Collection< Action > analysisTimeHorizontalZoomChoiceCollection
                 = Arrays.asList( _zoom7msAnalysisTimeChoice,
@@ -116,7 +105,6 @@ public final class AnalysisTimeHorizontalZoomChoices {
                                  _zoom1120msAnalysisTimeChoice );
 
         _analysisTimeHorizontalZoomChoiceGroup = ActionFactory.makeChoiceGroup(
-                clientProperties,
                 analysisTimeHorizontalZoomChoiceCollection,
                 LabeledActionFactory.BUNDLE_NAME,
                 "horizontalZoom",

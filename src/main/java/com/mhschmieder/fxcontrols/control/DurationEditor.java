@@ -33,7 +33,6 @@ package com.mhschmieder.fxcontrols.control;
 import com.mhschmieder.jcommons.time.DurationFormat;
 import com.mhschmieder.jcommons.time.DurationUtilities;
 import com.mhschmieder.jcommons.time.TimeUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.security.InvalidParameterException;
 import java.text.NumberFormat;
@@ -71,8 +70,7 @@ public class DurationEditor extends XTextField {
     // Number format cache used for locale-specific number parsing.
     protected NumberFormat numberParse;
 
-    public DurationEditor( final ClientProperties pClientProperties,
-                           final String pTooltipText,
+    public DurationEditor( final String pTooltipText,
                            final Duration pInitialValue,
                            final long pValueIncrementSeconds,
                            final ChronoUnit pChronoUnit,
@@ -80,8 +78,7 @@ public class DurationEditor extends XTextField {
         // Always call the superclass constructor first!
         super( pInitialValue.toString(),
                pTooltipText,
-               true,
-               pClientProperties );
+               true );
 
         valueIncrementSeconds = pValueIncrementSeconds;
         chronoUnit = pChronoUnit;
@@ -98,7 +95,7 @@ public class DurationEditor extends XTextField {
     }
 
     private void initEditor() {
-        numberParse = NumberFormat.getNumberInstance( clientProperties.locale );
+        numberParse = NumberFormat.getNumberInstance();
         numberParse.setGroupingUsed( true );
 
         // Validate committed input (via ENTER) and restrict to the legal range.

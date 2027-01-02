@@ -32,7 +32,6 @@ package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.ControlFactory;
 import com.mhschmieder.fxcontrols.control.FrequencyEditor;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jmath.util.XPrecision;
 
 import java.util.List;
@@ -59,28 +58,24 @@ public class FrequencyEditorTableCell< RT, VT >
      */
     protected int numberOfDecimalPlaces;
 
-    public FrequencyEditorTableCell( final boolean pAllowedToBeBlank,
-                                     final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pClientProperties );
+    public FrequencyEditorTableCell( final boolean pAllowedToBeBlank ) {
+        this( null, pAllowedToBeBlank );
     }
 
     public FrequencyEditorTableCell( final List< Integer > pUneditableRows,
-                                     final boolean pAllowedToBeBlank,
-                                     final ClientProperties pClientProperties ) {
+                                     final boolean pAllowedToBeBlank ) {
         this( pUneditableRows,
               pAllowedToBeBlank,
               PRECISION_CUTOFF_FREQUENCY_DEFAULT_HZ,
-              NUMBER_OF_DECIMAL_PLACES_DEFAULT,
-              pClientProperties );
+              NUMBER_OF_DECIMAL_PLACES_DEFAULT );
     }
 
     public FrequencyEditorTableCell( final List< Integer > pUneditableRows,
                                      final boolean pAllowedToBeBlank,
                                      final double pPrecisionCutoffFrequencyHz,
-                                     final int pNumberOfDecimalPlaces,
-                                     final ClientProperties pClientProperties ) {
+                                     final int pNumberOfDecimalPlaces ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         precisionCutoffFrequencyHz = pPrecisionCutoffFrequencyHz;
         numberOfDecimalPlaces = pNumberOfDecimalPlaces;
@@ -110,8 +105,7 @@ public class FrequencyEditorTableCell< RT, VT >
     @Override
     protected TextField makeTextField() {
         final FrequencyEditor frequencyEditor
-                = ControlFactory.getFrequencyEditor( clientProperties,
-                                                     "",
+                = ControlFactory.getFrequencyEditor( "",
                                                      " Hz",
                                                      0.0d,
                                                      200000.0d,

@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.DensityEditor;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DensityConversion;
 import com.mhschmieder.jphysics.measure.DensityUnit;
 
@@ -50,20 +49,16 @@ public class DensityTableCell< RT >
      * @param pDataModelUnit    The unit of measurement to be used for the data
      *                          model values, specified as a
      *                          {@code DensityUnit}.
-     * @param pClientProperties An object containing client properties and hat
-     *                          may influence the behavior or appearance of the
-     *                          table cell.
      */
     public DensityTableCell( final boolean pAllowedToBeBlank,
-                             final DensityUnit pDataModelUnit,
-                             final ClientProperties pClientProperties ) {
+                             final DensityUnit pDataModelUnit ) {
         // Always call the superclass constructor first!
-        super( pAllowedToBeBlank, pDataModelUnit, pClientProperties );
+        super( pAllowedToBeBlank, pDataModelUnit );
     }
 
     @Override
     protected TextField makeTextField() {
-        return new DensityEditor( clientProperties, "Edit Density" );
+        return new DensityEditor( "Edit Density" );
     }
 
     @Override

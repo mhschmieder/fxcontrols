@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.Arrays;
@@ -47,21 +46,20 @@ public final class Region2DActions extends DefaultActions {
     public SettingsActions settingsActions;
     public PredictActions predictActions;
 
-    public Region2DActions( final String propertiesCategory,
-                            final ClientProperties pClientProperties ) {
+    public Region2DActions( final String propertiesCategory ) {
         // The tool tip for "Reset" is unique per context so isn't in the
         // locale-sensitive resources for the generic action lookup.
         final String tooltipText = "Reset " + propertiesCategory
                                    + " to Default Values";
 
         // Always call the superclass constructor first!
-        super( tooltipText, pClientProperties );
+        super( tooltipText );
 
-        fileActions = new FileActions( pClientProperties );
-        settingsActions = new SettingsActions( pClientProperties );
-        predictActions = new PredictActions( pClientProperties );
+        fileActions = new FileActions();
+        settingsActions = new SettingsActions();
+        predictActions = new PredictActions();
 
-        resetAction = LabeledActionFactory.getResetAction( pClientProperties );
+        resetAction = LabeledActionFactory.getResetAction();
     }
 
     public Collection< Action > getBackgroundColorChoiceCollection() {
@@ -76,34 +74,25 @@ public final class Region2DActions extends DefaultActions {
     }
 
     public Collection< Action > getFileActionCollection(
-            final ClientProperties pClientProperties,
             final boolean vectorGraphicsSupported ) {
         // Forward this method to the File actions container.
-        return fileActions.getFileActionCollection(
-                pClientProperties,
-                vectorGraphicsSupported,
+        return fileActions.getFileActionCollection( vectorGraphicsSupported,
                 false );
     }
 
     public Collection< Action > getRegion2DMenuBarActionCollection(
-            final ClientProperties pClientProperties,
             final boolean vectorGraphicsSupported ) {
         final XActionGroup fileActionGroup
-                = LabeledActionFactory.getFileActionGroup(
-                        pClientProperties,
-                        fileActions,
+                = LabeledActionFactory.getFileActionGroup( fileActions,
                         vectorGraphicsSupported,
                         false );
 
         final XActionGroup settingsActionGroup
-                = LabeledActionFactory.getSettingsActionGroup(
-                        pClientProperties,
-                        settingsActions,
+                = LabeledActionFactory.getSettingsActionGroup( settingsActions,
                         true );
 
         final XActionGroup predictActionGroup
-                = LabeledActionFactory.getPredictActionGroup(
-                pClientProperties, predictActions );
+                = LabeledActionFactory.getPredictActionGroup( predictActions );
 
         final Collection< Action > region2DMenuBarActionCollection
                 = Arrays.asList( fileActionGroup,
@@ -119,17 +108,15 @@ public final class Region2DActions extends DefaultActions {
     }
 
     public Collection< Action > getSettingsActionCollection(
-            final ClientProperties pClientProperties ) {
+            ) {
         // Forward this method to the File actions container.
-        return settingsActions.getSettingsActionCollection( pClientProperties,
-                                                            true );
+        return settingsActions.getSettingsActionCollection( true );
     }
 
     public Collection< Action > getPredictActionCollection(
-            final ClientProperties pClientProperties ) {
+            ) {
         // Forward this method to the Predict actions container.
-        return predictActions.getPredictActionCollection(
-                pClientProperties );
+        return predictActions.getPredictActionCollection();
     }
 
     public Collection< Action > getWindowSizeActionCollection() {

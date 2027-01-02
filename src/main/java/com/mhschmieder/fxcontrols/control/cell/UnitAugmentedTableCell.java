@@ -33,7 +33,6 @@ package com.mhschmieder.fxcontrols.control.cell;
 import com.mhschmieder.fxcontrols.util.UnitContext;
 import com.mhschmieder.jcommons.lang.Abbreviated;
 import com.mhschmieder.jcommons.lang.Labeled;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 /**
  * A reusable double table cell that converts between canonical model units and
@@ -49,11 +48,9 @@ public final class UnitAugmentedTableCell< RT,
     private final UnitContext< U > unitContext;
 
     public UnitAugmentedTableCell(final boolean pAllowedToBeBlank,
-                                  final UnitContext< U > pUnitContext,
-                                  final ClientProperties pClientProperties ) {
+                                  final UnitContext< U > pUnitContext ) {
         super( pAllowedToBeBlank,
-               pUnitContext.getDataModelUnit(),
-               pClientProperties );
+               pUnitContext.getDataModelUnit() );
 
         unitContext = pUnitContext;
         setDisplayUnitProperty( unitContext.displayUnitProperty() );

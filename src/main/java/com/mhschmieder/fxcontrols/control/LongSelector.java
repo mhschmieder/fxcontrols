@@ -30,8 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 
 import javafx.collections.FXCollections;
 import javafx.scene.input.KeyEvent;
@@ -42,18 +41,14 @@ import javafx.scene.input.KeyEvent;
  */
 public class LongSelector extends NumberSelector {
 
-    public LongSelector( final ClientProperties clientProperties,
-                         final boolean useLocale,
-                         final String tooltipText,
+    public LongSelector( final String tooltipText,
                          final boolean applyToolkitCss,
                          final boolean editable,
                          final boolean searchable,
                          final long minimumValue,
                          final long maximumValue,
                          final long increment ) {
-        this( clientProperties,
-              useLocale,
-              tooltipText,
+        this( tooltipText,
               applyToolkitCss,
               editable,
               searchable );
@@ -66,40 +61,36 @@ public class LongSelector extends NumberSelector {
         }
     }
 
-    public LongSelector( final ClientProperties clientProperties,
-                         final boolean useLocale,
-                         final String tooltipText,
+    public LongSelector( final String tooltipText,
                          final boolean applyToolkitCss,
                          final boolean editable,
                          final boolean searchable ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
+        super( 0,
                0,
                0,
                0,
-               0,
-               useLocale,
                tooltipText,
                applyToolkitCss,
                editable,
                searchable );
     }
 
-    @SuppressWarnings( "nls" )
-    private final void initComboBox( final long minimumValue,
-                                     final long maximumValue,
-                                     final long increment ) {
+    private void initComboBox( final long minimumValue,
+                               final long maximumValue,
+                               final long increment ) {
         // Put together the monotonically increasing list of choices.
         // NOTE: Static arrays can't be allocated with sizes that fit in long
         //  vs. int, so we use int here, but we should switch to a collection.
         final int numberOfChoices = ( int ) StrictMath.floor(
-                ( ( maximumValue - minimumValue ) + 1 ) / increment );
+                ( double ) ( ( maximumValue - minimumValue ) + 1 )
+                / increment );
         final String[] longValues = new String[ numberOfChoices ];
 
         long longValue = minimumValue;
         for ( int i = 0; i < numberOfChoices; i++ ) {
-            longValues[ i ] = NumberFormatUtilities.formatLong( longValue,
-                                                                _numberFormat );
+            longValues[ i ] = NumberFormatting.formatLong( longValue,
+                                                           _numberFormat );
             longValue += increment;
         }
 
@@ -127,13 +118,13 @@ public class LongSelector extends NumberSelector {
 
     public final long getLongValue() {
         final String formattedValue = getValue();
-        final long longValue = NumberFormatUtilities.parseLong( formattedValue,
-                                                                _numberFormat );
+        final long longValue = NumberFormatting.parseLong( formattedValue,
+                                                           _numberFormat );
         return longValue;
     }
 
     public final void setLongValue( final long longValue ) {
-        final String formattedValue = NumberFormatUtilities.formatLong(
+        final String formattedValue = NumberFormatting.formatLong(
                 longValue,
                 _numberFormat );
         setValue( formattedValue );

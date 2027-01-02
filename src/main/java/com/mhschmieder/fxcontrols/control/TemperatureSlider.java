@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.TemperatureConversion;
 import com.mhschmieder.jphysics.measure.TemperatureUnit;
@@ -57,9 +56,8 @@ public class TemperatureSlider extends NumberSlider {
     // Store the Temperature Unit so we'll know when we need to convert.
     private TemperatureUnit _temperatureUnit;
 
-    public TemperatureSlider( final ClientProperties clientProperties ) {
-        this( clientProperties,
-              MINIMUM_TEMPERATURE_KELVIN_DEFAULT,
+    public TemperatureSlider() {
+        this( MINIMUM_TEMPERATURE_KELVIN_DEFAULT,
               MAXIMUM_TEMPERATURE_KELVIN_DEFAULT,
               INITIAL_TEMPERATURE_KELVIN_DEFAULT,
               MAJOR_TICK_SPACING_KELVIN,
@@ -67,16 +65,14 @@ public class TemperatureSlider extends NumberSlider {
               BLOCK_INCREMENT_KELVIN );
     }
 
-    public TemperatureSlider( final ClientProperties clientProperties,
-                              final double minimumTemperatureK,
+    public TemperatureSlider( final double minimumTemperatureK,
                               final double maximumTemperatureK,
                               final double initialTemperatureK,
                               final double majorTickSpacingK,
                               final double minorTickSpacingK,
                               final double blockIncrementK ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
-               minimumTemperatureK,
+        super( minimumTemperatureK,
                maximumTemperatureK,
                initialTemperatureK,
                majorTickSpacingK,

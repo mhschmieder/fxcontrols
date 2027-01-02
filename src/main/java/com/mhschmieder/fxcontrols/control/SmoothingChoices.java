@@ -34,7 +34,6 @@ import com.mhschmieder.fxcontrols.action.ActionFactory;
 import com.mhschmieder.fxcontrols.action.LabeledActionFactory;
 import com.mhschmieder.fxcontrols.action.XAction;
 import com.mhschmieder.fxcontrols.action.XActionGroup;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.acoustics.Smoothing;
 import org.controlsfx.control.action.Action;
 
@@ -58,23 +57,20 @@ public final class SmoothingChoices {
 
     // Default constructor
     @SuppressWarnings( "nls" )
-    public SmoothingChoices( final ClientProperties clientProperties ) {
-        _smoothingNarrowChoice = LabeledActionFactory.getSmoothingNarrowChoice(
-                clientProperties );
+    public SmoothingChoices( ) {
+        _smoothingNarrowChoice = LabeledActionFactory.getSmoothingNarrowChoice();
         _smoothingSixthOctaveChoice
-                = LabeledActionFactory.getSmoothingSixthOctaveChoice(
-                clientProperties );
+                = LabeledActionFactory.getSmoothingSixthOctaveChoice();
         _smoothingThirdOctaveChoice
-                = LabeledActionFactory.getSmoothingThirdOctaveChoice(
-                clientProperties );
+                = LabeledActionFactory.getSmoothingThirdOctaveChoice();
 
         final Collection< Action > smoothingChoiceCollection = Arrays.asList(
                 _smoothingNarrowChoice,
                 _smoothingSixthOctaveChoice,
                 _smoothingThirdOctaveChoice );
 
-        _smoothingChoiceGroup = ActionFactory.makeChoiceGroup( clientProperties,
-                                                               smoothingChoiceCollection,
+        _smoothingChoiceGroup = ActionFactory.makeChoiceGroup(
+                smoothingChoiceCollection,
                                                                LabeledActionFactory.BUNDLE_NAME,
                                                                "smoothing",
                                                                "/icons"

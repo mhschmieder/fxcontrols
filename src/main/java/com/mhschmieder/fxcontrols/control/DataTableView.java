@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.GlobalUtilities;
+import com.mhschmieder.jcommons.text.TextUtilities;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -76,9 +76,10 @@ public class DataTableView extends XTableView< ObservableList< String > > {
         setColumnResizePolicy( CONSTRAINED_RESIZE_POLICY );
     }
 
-    public void updateTableView( final Collection< Collection< String > > dataRows ) {
+    public void updateTableView(
+            final Collection< Collection< String > > dataRows ) {
         // Pad the vector of string vectors to the maximum column count.
-        final int maxColumn = GlobalUtilities.padStringsToMaxColumn( dataRows );
+        final int maxColumn = TextUtilities.padStringsToMaxColumn( dataRows );
 
         // Create names for the default column headers.
         final List< String > headers = new ArrayList<>( maxColumn );

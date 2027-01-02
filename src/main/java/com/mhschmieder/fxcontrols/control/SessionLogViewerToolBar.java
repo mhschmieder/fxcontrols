@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxcontrols.action.SessionLogActions;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.Region;
@@ -44,24 +43,21 @@ public final class SessionLogViewerToolBar extends ToolBar {
     public SessionLogButtons sessionLogButtons;
 
     // Default constructor
-    public SessionLogViewerToolBar( final SessionLogActions sessionLogActions,
-                                    final ClientProperties pClientProperties ) {
+    public SessionLogViewerToolBar( final SessionLogActions sessionLogActions ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initToolBar( sessionLogActions,
-                         pClientProperties );
+            initToolBar( sessionLogActions );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private void initToolBar( final SessionLogActions sessionLogActions,
-                              final ClientProperties pClientProperties ) {
+    private void initToolBar( final SessionLogActions sessionLogActions ) {
         // Make the Nodes for the Tool Bar.
-        fileActionButtons = new FileActionButtons( pClientProperties );
+        fileActionButtons = new FileActionButtons();
         textFormattingButtons = new TextFormattingButtons();
         sessionLogButtons = new SessionLogButtons( sessionLogActions );
 

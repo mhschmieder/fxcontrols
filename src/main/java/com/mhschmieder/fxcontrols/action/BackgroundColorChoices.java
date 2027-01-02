@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.action;
 
 import com.mhschmieder.fxgraphics.paint.ColorConstants;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 import org.controlsfx.control.action.ActionUtils;
 
@@ -78,67 +77,48 @@ public final class BackgroundColorChoices {
     public XAction _backgroundColorBlueGrayChoice;
     public XAction _backgroundColorLightBlueGrayChoice;
 
-    public BackgroundColorChoices( final ClientProperties pClientProperties ) {
+    public BackgroundColorChoices( ) {
         _backgroundColorBlackChoice
-                = LabeledActionFactory.getBackgroundColorBlackChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorBlackChoice();
         _backgroundColorNightChoice
-                = LabeledActionFactory.getBackgroundColorNightChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorNightChoice();
         _backgroundColorDarkCharcoalChoice
-                = LabeledActionFactory.getBackgroundColorDarkCharcoalChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorDarkCharcoalChoice();
         _backgroundColorDavysGrayChoice
-                = LabeledActionFactory.getBackgroundColorDavysGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorDavysGrayChoice();
         _backgroundColorDimGrayChoice
-                = LabeledActionFactory.getBackgroundColorDimGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorDimGrayChoice();
 
         _backgroundColorSpanishGrayChoice
-                = LabeledActionFactory.getBackgroundColorSpanishGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorSpanishGrayChoice();
         _backgroundColorDarkGrayChoice
-                = LabeledActionFactory.getBackgroundColorDarkGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorDarkGrayChoice();
         _backgroundColorMediumGrayChoice
-                = LabeledActionFactory.getBackgroundColorMediumGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorMediumGrayChoice();
         _backgroundColorLightGrayChoice
-                = LabeledActionFactory.getBackgroundColorLightGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorLightGrayChoice();
         _backgroundColorGainsboroChoice
-                = LabeledActionFactory.getBackgroundColorGainsboroChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorGainsboroChoice();
         _backgroundColorDayChoice
-                = LabeledActionFactory.getBackgroundColorDayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorDayChoice();
         _backgroundColorWhiteSmokeChoice
-                = LabeledActionFactory.getBackgroundColorWhiteSmokeChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorWhiteSmokeChoice();
         _backgroundColorWhiteChoice
-                = LabeledActionFactory.getBackgroundColorWhiteChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorWhiteChoice();
 
         _backgroundColorDarkSlateGrayChoice
-                = LabeledActionFactory.getBackgroundColorDarkSlateGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorDarkSlateGrayChoice();
         _backgroundColorSlateGrayChoice
-                = LabeledActionFactory.getBackgroundColorSlateGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorSlateGrayChoice();
         _backgroundColorLightSlateGrayChoice
-                = LabeledActionFactory.getBackgroundColorLightSlateGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorLightSlateGrayChoice();
 
         _backgroundColorDarkBlueGrayChoice
-                = LabeledActionFactory.getBackgroundColorDarkBlueGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorDarkBlueGrayChoice();
         _backgroundColorBlueGrayChoice
-                = LabeledActionFactory.getBackgroundColorBlueGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorBlueGrayChoice();
         _backgroundColorLightBlueGrayChoice
-                = LabeledActionFactory.getBackgroundColorLightBlueGrayChoice(
-                pClientProperties );
+                = LabeledActionFactory.getBackgroundColorLightBlueGrayChoice();
     }
 
     @SuppressWarnings( "nls" )

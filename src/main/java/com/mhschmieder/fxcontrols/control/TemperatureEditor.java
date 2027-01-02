@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.TemperatureConversion;
 import com.mhschmieder.jphysics.measure.TemperatureUnit;
@@ -48,8 +47,7 @@ public final class TemperatureEditor extends DoubleEditor {
     //
     // ////////////////////////////////////////////////////////////////////////
     // Constructors and Initialization
-    public TemperatureEditor( final ClientProperties pClientProperties1,
-                              final String initialText,
+    public TemperatureEditor( final String initialText,
                               final String tooltipText,
                               final double minimumTemperatureK,
                               final double maximumTemperatureK,
@@ -57,8 +55,7 @@ public final class TemperatureEditor extends DoubleEditor {
         // Always call the superclass constructor first!
         // NOTE: We use up to two decimal places of precision for displaying
         // temperature, and six decimal places for parsing Temperature.
-        super( pClientProperties1,
-               initialText,
+        super( initialText,
                tooltipText,
                true,
                0,

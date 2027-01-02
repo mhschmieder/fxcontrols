@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.FloatEditor;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -46,16 +45,14 @@ public class FloatEditorTableCell< RT, VT >
     // NOTE: This field has to follow JavaFX Property Beans conventions.
     private final FloatProperty cachedValue;
 
-    public FloatEditorTableCell( final boolean pAllowedToBeBlank,
-                                 final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pClientProperties );
+    public FloatEditorTableCell( final boolean pAllowedToBeBlank ) {
+        this( null, pAllowedToBeBlank );
     }
 
     public FloatEditorTableCell( final List< Integer > pUneditableRows,
-                                 final boolean pAllowedToBeBlank,
-                                 final ClientProperties pClientProperties ) {
+                                 final boolean pAllowedToBeBlank ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         cachedValue = new SimpleFloatProperty( 0.0f );
 
@@ -95,8 +92,7 @@ public class FloatEditorTableCell< RT, VT >
 
     @Override
     protected TextField makeTextField() {
-        return new FloatEditor( clientProperties,
-                                "0",
+        return new FloatEditor( "0",
                                 "",
                                 blankTextAllowed,
                                 0,

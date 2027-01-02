@@ -30,10 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.text.NumberFormat;
-import java.util.Locale;
 
 /**
  * This class formalizes aspects of list selection that are specific to number
@@ -51,19 +48,16 @@ public abstract class NumberSelector extends XComboBox< String > {
     // Number format cache used for locale-specific number parsing.
     protected NumberFormat _numberParse;
 
-    protected NumberSelector( final ClientProperties clientProperties,
-                              final int minFractionDigitsFormat,
+    protected NumberSelector( final int minFractionDigitsFormat,
                               final int maxFractionDigitsFormat,
                               final int minFractionDigitsParse,
                               final int maxFractionDigitsParse,
-                              final boolean useLocale,
                               final String tooltipText,
                               final boolean applyToolkitCss,
                               final boolean editable,
                               final boolean searchable ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
-               tooltipText,
+        super( tooltipText,
                applyToolkitCss,
                editable,
                searchable );
@@ -72,30 +66,22 @@ public abstract class NumberSelector extends XComboBox< String > {
             initComboBox( minFractionDigitsFormat,
                           maxFractionDigitsFormat,
                           minFractionDigitsParse,
-                          maxFractionDigitsParse,
-                          useLocale );
+                          maxFractionDigitsParse );
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    @SuppressWarnings( "nls" )
-    private final void initComboBox( final int minFractionDigitsFormat,
-                                     final int maxFractionDigitsFormat,
-                                     final int minFractionDigitsParse,
-                                     final int maxFractionDigitsParse,
-                                     final boolean useLocale ) {
+    private void initComboBox( final int minFractionDigitsFormat,
+                               final int maxFractionDigitsFormat,
+                               final int minFractionDigitsParse,
+                               final int maxFractionDigitsParse ) {
         // Cache the number formats so that we don't have to get information
         // about locale, language, etc. from the OS each time we format a
-        // number. Note, however, that in most contexts we have specific
-        // formatting that is locked to the usage domain; hence the flag. In
-        // such cases we are safest with US-English (vs. just "English").
-        final Locale numberLocale = useLocale
-                                    ? clientProperties.locale
-                                    : Locale.forLanguageTag( "en-US" );
-        _numberFormat = NumberFormat.getNumberInstance( numberLocale );
-        _numberParse = ( NumberFormat ) _numberFormat.clone();
+        // number.
+        _numberFormat = NumberFormat.getNumberInstance();
+        _numberParse = NumberFormat.getNumberInstance();
 
         // Set the precision for floating-point text formatting.
         _numberFormat.setMinimumFractionDigits( minFractionDigitsFormat );

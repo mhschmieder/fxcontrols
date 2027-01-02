@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.ArrayList;
@@ -49,21 +48,16 @@ public class ExportActions {
     public XAction _exportVectorGraphicsAction;
     public XAction _exportRenderedGraphicsAction;
 
-    public ExportActions( final ClientProperties pClientProperties ) {
-        _exportTableDataAction = LabeledActionFactory.getExportTableDataAction(
-                pClientProperties );
+    public ExportActions( ) {
+        _exportTableDataAction = LabeledActionFactory.getExportTableDataAction();
         _exportSpreadsheetDataAction
-                = LabeledActionFactory.getExportSpreadsheetDataAction(
-                pClientProperties );
+                = LabeledActionFactory.getExportSpreadsheetDataAction();
         _exportRasterGraphicsAction
-                = LabeledActionFactory.getExportRasterGraphicsAction(
-                pClientProperties );
+                = LabeledActionFactory.getExportRasterGraphicsAction();
         _exportVectorGraphicsAction
-                = LabeledActionFactory.getExportVectorGraphicsAction(
-                pClientProperties );
+                = LabeledActionFactory.getExportVectorGraphicsAction();
         _exportRenderedGraphicsAction
-                = LabeledActionFactory.getExportRenderedGraphicsAction(
-                pClientProperties );
+                = LabeledActionFactory.getExportRenderedGraphicsAction();
     }
 
     // NOTE: This method is not final, so that it can be derived for

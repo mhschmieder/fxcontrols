@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 import org.controlsfx.control.action.ActionUtils;
 
@@ -58,38 +57,25 @@ public class HelpActions {
     public final XAction _eulaAction;
     public final XAction _viewInformationAction;
 
-    public HelpActions( final ClientProperties pClientProperties,
-                        final String applicationName ) {
+    public HelpActions( final String applicationName ) {
         _helpAction
-                = LabeledActionFactory.getHelpHelpAction( pClientProperties );
-        _knowledgeBaseAction = LabeledActionFactory.getKnowledgeBaseAction(
-                pClientProperties );
-        _releaseNotesAction = LabeledActionFactory.getReleaseNotesAction(
-                pClientProperties );
-        _issueTrackingAction = LabeledActionFactory.getIssueTrackingAction(
-                pClientProperties );
-        _reportIssueAction = LabeledActionFactory.getReportIssueAction(
-                pClientProperties );
-        _sessionLogAction = LabeledActionFactory.getHelpSessionLogAction(
-                pClientProperties );
+                = LabeledActionFactory.getHelpHelpAction();
+        _knowledgeBaseAction = LabeledActionFactory.getKnowledgeBaseAction();
+        _releaseNotesAction = LabeledActionFactory.getReleaseNotesAction();
+        _issueTrackingAction = LabeledActionFactory.getIssueTrackingAction();
+        _reportIssueAction = LabeledActionFactory.getReportIssueAction();
+        _sessionLogAction = LabeledActionFactory.getHelpSessionLogAction();
         _accountManagementAction
-                = LabeledActionFactory.getHelpAccountManagementAction(
-                pClientProperties );
+                = LabeledActionFactory.getHelpAccountManagementAction();
         _checkForUpdatesAction
-                = LabeledActionFactory.getHelpCheckForUpdatesAction(
-                pClientProperties );
-        _teamMembersAction = LabeledActionFactory.getHelpTeamMembersAction(
-                pClientProperties );
+                = LabeledActionFactory.getHelpCheckForUpdatesAction();
+        _teamMembersAction = LabeledActionFactory.getHelpTeamMembersAction();
         _thirdPartyLibrariesAction
-                = LabeledActionFactory.getHelpThirdPartyLibrariesAction(
-                pClientProperties );
-        _aboutAction = LabeledActionFactory.getHelpAboutAction(
-                pClientProperties,
-                applicationName );
+                = LabeledActionFactory.getHelpThirdPartyLibrariesAction();
+        _aboutAction = LabeledActionFactory.getHelpAboutAction( applicationName );
         _eulaAction
-                = LabeledActionFactory.getHelpEulaAction( pClientProperties );
-        _viewInformationAction = LabeledActionFactory.getViewInformationAction(
-                pClientProperties );
+                = LabeledActionFactory.getHelpEulaAction();
+        _viewInformationAction = LabeledActionFactory.getViewInformationAction();
     }
 
     // NOTE: This method is not final, so that it can be derived for

@@ -33,7 +33,6 @@ package com.mhschmieder.fxcontrols.action;
 import com.mhschmieder.fxcontrols.control.ControlUtilities;
 import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcommons.util.SystemType;
 import com.mhschmieder.jcontrols.control.ButtonUtilities;
 import org.controlsfx.control.action.Action;
@@ -57,27 +56,23 @@ public final class ActionFactory {
     private ActionFactory() {
     }
 
-    public static XAction makeAction( final ClientProperties clientProperties,
-                                      final String bundleName,
+    public static XAction makeAction( final String bundleName,
                                       final String groupName,
                                       final String itemName,
                                       final String jarRelativeIconFilename ) {
-        return makeAction( clientProperties,
-                           ActionVerb.DO,
+        return makeAction( ActionVerb.DO,
                            bundleName,
                            groupName,
                            itemName,
                            jarRelativeIconFilename );
     }
 
-    private static XAction makeAction( final ClientProperties clientProperties,
-                                       final ActionVerb actionVerb,
+    private static XAction makeAction( final ActionVerb actionVerb,
                                        final String bundleName,
                                        final String groupName,
                                        final String itemName,
                                        final String jarRelativeIconFilename ) {
-        return makeAction( clientProperties,
-                           actionVerb,
+        return makeAction( actionVerb,
                            bundleName,
                            groupName,
                            itemName,
@@ -85,8 +80,7 @@ public final class ActionFactory {
                            false );
     }
 
-    private static XAction makeAction( final ClientProperties clientProperties,
-                                       final ActionVerb actionVerb,
+    private static XAction makeAction( final ActionVerb actionVerb,
                                        final String bundleName,
                                        final String groupName,
                                        final String itemName,
@@ -95,8 +89,7 @@ public final class ActionFactory {
         final XAction action = new XAction( actionVerb );
 
         // Set the menu item attributes from the resource bundle.
-        applyActionAttributes( clientProperties,
-                               action,
+        applyActionAttributes( action,
                                bundleName,
                                groupName,
                                itemName,
@@ -108,15 +101,14 @@ public final class ActionFactory {
         return action;
     }
 
-    public static void applyActionAttributes( final ClientProperties clientProperties,
-                                              final Action action,
-                                              final String bundleName,
-                                              final String groupName,
-                                              final String itemName,
-                                              final String jarRelativeIconFilename ) {
+    public static void applyActionAttributes(
+            final Action action,
+            final String bundleName,
+            final String groupName,
+            final String itemName,
+            final String jarRelativeIconFilename ) {
         // Apply the common action attributes first.
-        applyActionAttributes( clientProperties,
-                               action,
+        applyActionAttributes( action,
                                bundleName,
                                groupName,
                                itemName );
@@ -131,14 +123,12 @@ public final class ActionFactory {
         }
     }
 
-    public static void applyActionAttributes( final ClientProperties clientProperties,
-                                              final Action action,
+    public static void applyActionAttributes( final Action action,
                                               final String bundleName,
                                               final String groupName,
                                               final String itemName ) {
         // Get the action's label from the resource bundle, if applicable.
         final String menuItemLabel = ControlUtilities.getLabeledControlLabel(
-                clientProperties,
                 bundleName,
                 groupName,
                 itemName,
@@ -149,15 +139,13 @@ public final class ActionFactory {
             action.setText( menuItemLabel );
 
             // Set the action's accelerator, if it exists.
-            setActionAccelerator( clientProperties,
-                                  action,
+            setActionAccelerator( action,
                                   groupName,
                                   itemName,
                                   bundleName );
 
             // Set the action's long text (used as tool tip), if it exists.
-            setActionLongText( clientProperties,
-                               action,
+            setActionLongText( action,
                                groupName,
                                itemName,
                                bundleName );
@@ -165,8 +153,7 @@ public final class ActionFactory {
     }
 
     // If an accelerator is assigned, set it by platform.
-    public static void setActionAccelerator( final ClientProperties clientProperties,
-                                             final Action action,
+    public static void setActionAccelerator( final Action action,
                                              final String groupName,
                                              final String itemName,
                                              final String bundleName ) {
@@ -175,15 +162,12 @@ public final class ActionFactory {
             return;
         }
 
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // If an accelerator is assigned, get it from a resource bundle.
         final KeyCombination acceleratorKeyCombination
-                = makeAcceleratorKeyCombination( clientProperties.systemType,
-                                                 groupName,
+                = makeAcceleratorKeyCombination( groupName,
                                                  itemName,
                                                  resourceBundle );
         if ( acceleratorKeyCombination != null ) {
@@ -193,7 +177,6 @@ public final class ActionFactory {
 
     // If an accelerator is assigned, get it from a resource bundle.
     public static KeyCombination makeAcceleratorKeyCombination(
-            final SystemType systemType,
             final String groupName,
             final String itemName,
             final ResourceBundle resourceBundle ) {
@@ -209,7 +192,7 @@ public final class ActionFactory {
 
         // Generate the resource lookup key for the action accelerator.
         final String resourceKey = actionName + ".accelerator" + (
-                systemType == SystemType.MACOS
+                ( ClientProperties.getSystemType() == SystemType.MACOS )
                 ? ".mac"
                 : "" );
 
@@ -244,8 +227,7 @@ public final class ActionFactory {
     }
 
     // If long text (used as tool tip) is assigned, set it.
-    public static void setActionLongText( final ClientProperties clientProperties,
-                                          final Action action,
+    public static void setActionLongText( final Action action,
                                           final String groupName,
                                           final String itemName,
                                           final String bundleName ) {
@@ -254,28 +236,25 @@ public final class ActionFactory {
             return;
         }
 
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // If long text is assigned, get it from a resource bundle.
-        final String longText = ButtonUtilities.getButtonToolTipText( groupName,
-                                                                      itemName,
-                                                                      resourceBundle );
+        final String longText = ButtonUtilities.getButtonToolTipText(
+                groupName,
+                itemName,
+                resourceBundle );
         if ( ( longText != null ) && !longText.trim().isEmpty() ) {
             action.setLongText( longText );
         }
     }
 
-    public static XAction makeAction( final ClientProperties clientProperties,
-                                      final String bundleName,
+    public static XAction makeAction( final String bundleName,
                                       final String groupName,
                                       final String itemName,
                                       final String jarRelativeIconFilename,
                                       final boolean hideIfDisabled ) {
-        return makeAction( clientProperties,
-                           ActionVerb.DO,
+        return makeAction( ActionVerb.DO,
                            bundleName,
                            groupName,
                            itemName,
@@ -283,27 +262,25 @@ public final class ActionFactory {
                            hideIfDisabled );
     }
 
-    public static XActionGroup makeActionGroup( final ClientProperties clientProperties,
-                                                final Collection< Action > actions,
-                                                final String bundleName,
-                                                final String groupName,
-                                                final String jarRelativeIconFilename ) {
-        return makeActionGroup( clientProperties,
-                                actions,
+    public static XActionGroup makeActionGroup(
+            final Collection< Action > actions,
+            final String bundleName,
+            final String groupName,
+            final String jarRelativeIconFilename ) {
+        return makeActionGroup( actions,
                                 bundleName,
                                 groupName,
                                 jarRelativeIconFilename,
                                 false );
     }
 
-    public static XActionGroup makeActionGroup( final ClientProperties clientProperties,
-                                                final Collection< Action > actions,
-                                                final String bundleName,
-                                                final String groupName,
-                                                final String jarRelativeIconFilename,
-                                                final boolean hideIfDisabled ) {
-        return makeActionGroup( clientProperties,
-                                actions,
+    public static XActionGroup makeActionGroup(
+            final Collection< Action > actions,
+            final String bundleName,
+            final String groupName,
+            final String jarRelativeIconFilename,
+            final boolean hideIfDisabled ) {
+        return makeActionGroup( actions,
                                 false,
                                 bundleName,
                                 groupName,
@@ -311,21 +288,19 @@ public final class ActionFactory {
                                 hideIfDisabled );
     }
 
-    @SuppressWarnings( "nls" )
-    private static XActionGroup makeActionGroup( final ClientProperties clientProperties,
-                                                 final Collection< Action > actions,
-                                                 final boolean choiceGroup,
-                                                 final String bundleName,
-                                                 final String groupName,
-                                                 final String jarRelativeIconFilename,
-                                                 final boolean hideIfDisabled ) {
+    private static XActionGroup makeActionGroup(
+            final Collection< Action > actions,
+            final boolean choiceGroup,
+            final String bundleName,
+            final String groupName,
+            final String jarRelativeIconFilename,
+            final boolean hideIfDisabled ) {
         final XActionGroup actionGroup = new XActionGroup( "",
                                                            actions,
                                                            choiceGroup );
 
         // Set the menu attributes from the resource bundle.
-        applyActionGroupAttributes( clientProperties,
-                                    actionGroup,
+        applyActionGroupAttributes( actionGroup,
                                     bundleName,
                                     groupName,
                                     jarRelativeIconFilename );
@@ -336,40 +311,35 @@ public final class ActionFactory {
         return actionGroup;
     }
 
-    public static void applyActionGroupAttributes( final ClientProperties clientProperties,
-                                                   final ActionGroup actionGroup,
-                                                   final String bundleName,
-                                                   final String groupName,
-                                                   final String jarRelativeIconFilename ) {
-        applyActionAttributes( clientProperties,
-                               actionGroup,
+    public static void applyActionGroupAttributes(
+            final ActionGroup actionGroup,
+            final String bundleName,
+            final String groupName,
+            final String jarRelativeIconFilename ) {
+        applyActionAttributes( actionGroup,
                                bundleName,
                                groupName,
                                null,
                                jarRelativeIconFilename );
     }
 
-    public static XAction makeCheck( final ClientProperties clientProperties,
-                                     final String bundleName,
+    public static XAction makeCheck( final String bundleName,
                                      final String groupName,
                                      final String itemName,
                                      final String jarRelativeIconFilename ) {
-        return makeAction( clientProperties,
-                           ActionVerb.CHECK,
+        return makeAction( ActionVerb.CHECK,
                            bundleName,
                            groupName,
                            itemName,
                            jarRelativeIconFilename );
     }
 
-    public static XAction makeCheck( final ClientProperties clientProperties,
-                                     final String bundleName,
+    public static XAction makeCheck( final String bundleName,
                                      final String groupName,
                                      final String itemName,
                                      final String jarRelativeIconFilename,
                                      final boolean hideIfDisabled ) {
-        return makeAction( clientProperties,
-                           ActionVerb.CHECK,
+        return makeAction( ActionVerb.CHECK,
                            bundleName,
                            groupName,
                            itemName,
@@ -379,13 +349,11 @@ public final class ActionFactory {
 
     // NOTE: This is also a stand-in for now, for toggle groups, as ControlsFX
     // supports annotation hints for CheckMenuItem but not for RadioMenuItem.
-    public static XAction makeChoice( final ClientProperties clientProperties,
-                                      final String bundleName,
+    public static XAction makeChoice( final String bundleName,
                                       final String groupName,
                                       final String itemName,
                                       final String jarRelativeIconFilename ) {
-        return makeAction( clientProperties,
-                           ActionVerb.CHOOSE,
+        return makeAction( ActionVerb.CHOOSE,
                            bundleName,
                            groupName,
                            itemName,
@@ -394,14 +362,12 @@ public final class ActionFactory {
 
     // NOTE: This is also a stand-in for now, for toggle groups, as ControlsFX
     // supports annotation hints for CheckMenuItem but not for RadioMenuItem.
-    public static XAction makeChoice( final ClientProperties clientProperties,
-                                      final String bundleName,
+    public static XAction makeChoice( final String bundleName,
                                       final String groupName,
                                       final String itemName,
                                       final String jarRelativeIconFilename,
                                       final boolean hideIfDisabled ) {
-        return makeAction( clientProperties,
-                           ActionVerb.CHOOSE,
+        return makeAction( ActionVerb.CHOOSE,
                            bundleName,
                            groupName,
                            itemName,
@@ -409,27 +375,25 @@ public final class ActionFactory {
                            hideIfDisabled );
     }
 
-    public static XActionGroup makeChoiceGroup( final ClientProperties clientProperties,
-                                                final Collection< Action > choices,
-                                                final String bundleName,
-                                                final String groupName,
-                                                final String jarRelativeIconFilename ) {
-        return makeActionGroup( clientProperties,
-                                choices,
+    public static XActionGroup makeChoiceGroup(
+            final Collection< Action > choices,
+            final String bundleName,
+            final String groupName,
+            final String jarRelativeIconFilename ) {
+        return makeActionGroup( choices,
                                 true,
                                 bundleName,
                                 groupName,
                                 jarRelativeIconFilename );
     }
 
-    private static XActionGroup makeActionGroup( final ClientProperties clientProperties,
-                                                 final Collection< Action > actions,
-                                                 final boolean choiceGroup,
-                                                 final String bundleName,
-                                                 final String groupName,
-                                                 final String jarRelativeIconFilename ) {
-        return makeActionGroup( clientProperties,
-                                actions,
+    private static XActionGroup makeActionGroup(
+            final Collection< Action > actions,
+            final boolean choiceGroup,
+            final String bundleName,
+            final String groupName,
+            final String jarRelativeIconFilename ) {
+        return makeActionGroup( actions,
                                 choiceGroup,
                                 bundleName,
                                 groupName,
@@ -437,14 +401,13 @@ public final class ActionFactory {
                                 false );
     }
 
-    public static XActionGroup makeChoiceGroup( final ClientProperties clientProperties,
-                                                final Collection< Action > choices,
-                                                final String bundleName,
-                                                final String groupName,
-                                                final String jarRelativeIconFilename,
-                                                final boolean hideIfDisabled ) {
-        return makeActionGroup( clientProperties,
-                                choices,
+    public static XActionGroup makeChoiceGroup(
+            final Collection< Action > choices,
+            final String bundleName,
+            final String groupName,
+            final String jarRelativeIconFilename,
+            final boolean hideIfDisabled ) {
+        return makeActionGroup( choices,
                                 true,
                                 bundleName,
                                 groupName,
@@ -452,13 +415,11 @@ public final class ActionFactory {
                                 hideIfDisabled );
     }
 
-    public static XAction makeToggle( final ClientProperties clientProperties,
-                                      final String bundleName,
+    public static XAction makeToggle( final String bundleName,
                                       final String groupName,
                                       final String itemName,
                                       final String jarRelativeIconFilename ) {
-        return makeAction( clientProperties,
-                           ActionVerb.TOGGLE,
+        return makeAction( ActionVerb.TOGGLE,
                            bundleName,
                            groupName,
                            itemName,

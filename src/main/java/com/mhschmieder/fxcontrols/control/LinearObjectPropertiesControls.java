@@ -33,7 +33,6 @@ package com.mhschmieder.fxcontrols.control;
 import com.mhschmieder.fxgraphics.collections.GraphicalObjectCollection;
 import com.mhschmieder.fxgraphics.geometry.LinearObject;
 import com.mhschmieder.fxgraphics.layers.Layer;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -48,8 +47,7 @@ public final class LinearObjectPropertiesControls {
     public IntegerSelector _projectionZonesSelector;
 
     // Default constructor
-    public LinearObjectPropertiesControls( final ClientProperties pClientProperties,
-                                           final boolean applyToolkitCss,
+    public LinearObjectPropertiesControls( final boolean applyToolkitCss,
                                            final String linearObjectLabelDefault,
                                            final GraphicalObjectCollection< ? extends LinearObject > linearObjectCollection,
                                            final String projectorType,
@@ -57,12 +55,10 @@ public final class LinearObjectPropertiesControls {
                                            final String projectionZonesUsageContext ) {
         // Make the Linear Object Properties controls.
         _linearObjectLabelEditor = new GraphicalObjectLabelEditor(
-                pClientProperties,
                 linearObjectLabelDefault,
                 linearObjectCollection );
 
-        _layerSelector = new LayerSelector( pClientProperties,
-                                            applyToolkitCss,
+        _layerSelector = new LayerSelector( applyToolkitCss,
                                             false );
 
         final String useAsProjectorLabel = "Use as " + projectorType;
@@ -78,7 +74,6 @@ public final class LinearObjectPropertiesControls {
             projectionZonesTooltipText.append( projectionZonesUsageContext );
         }
         _projectionZonesSelector = ControlFactory.getProjectionZonesSelector(
-                pClientProperties,
                 applyToolkitCss,
                 projectionZonesTooltipText.toString() );
 

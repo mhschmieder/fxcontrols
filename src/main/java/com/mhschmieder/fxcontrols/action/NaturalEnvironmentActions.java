@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.Arrays;
@@ -50,21 +49,18 @@ public final class NaturalEnvironmentActions extends DefaultActions {
     public XAction useAirAttenuationAction;
 
     public NaturalEnvironmentActions(
-            final boolean pVectorGraphicsSupported,
-            final ClientProperties pClientProperties ) {
+            final boolean pVectorGraphicsSupported ) {
         // Always call the superclass constructor first!
-        super( "Reset Natural Environment to Default Values",
-               pClientProperties );
+        super( "Reset Natural Environment to Default Values" );
 
         vectorGraphicsSupported = pVectorGraphicsSupported;
 
-        fileActions = new FileActions( pClientProperties );
-        settingsActions = new SettingsActions( pClientProperties );
-        predictActions = new PredictActions( pClientProperties );
+        fileActions = new FileActions();
+        settingsActions = new SettingsActions();
+        predictActions = new PredictActions();
 
         useAirAttenuationAction
-                = LabeledActionFactory.getUseAirAttenuationAction(
-                pClientProperties );
+                = LabeledActionFactory.getUseAirAttenuationAction();
     }
 
     public Collection< Action > getBackgroundColorChoiceCollection() {
@@ -79,34 +75,26 @@ public final class NaturalEnvironmentActions extends DefaultActions {
     }
 
     public Collection< Action > getFileActionCollection(
-            final ClientProperties pClientProperties ) {
+            ) {
         // Forward this method to the File actions container.
         // TODO: Enable standard Vector Graphics Export for XT.
-        return fileActions.getFileActionCollection(
-                pClientProperties,
-                vectorGraphicsSupported,
+        return fileActions.getFileActionCollection( vectorGraphicsSupported,
                 false );
     }
 
-    public Collection< Action > getNaturalEnvironmentMenuBarActionCollection(
-            final ClientProperties pClientProperties ) {
+    public Collection< Action > getNaturalEnvironmentMenuBarActionCollection() {
         // TODO: Enable standard Vector Graphics Export for XT.
         final XActionGroup fileActionGroup
-                = LabeledActionFactory.getFileActionGroup(
-                        pClientProperties,
-                        fileActions,
+                = LabeledActionFactory.getFileActionGroup( fileActions,
                         vectorGraphicsSupported,
                         false );
 
         final XActionGroup settingsActionGroup
-                = LabeledActionFactory.getSettingsActionGroup(
-                        pClientProperties,
-                        settingsActions,
+                = LabeledActionFactory.getSettingsActionGroup( settingsActions,
                         true );
 
         final XActionGroup predictActionGroup
-                = LabeledActionFactory.getPredictActionGroup(
-                pClientProperties, predictActions );
+                = LabeledActionFactory.getPredictActionGroup( predictActions );
 
         final Collection< Action > naturalEnvironmentMenuBarActionCollection
                 = Arrays.asList( fileActionGroup,
@@ -122,18 +110,15 @@ public final class NaturalEnvironmentActions extends DefaultActions {
     }
 
     public Collection< Action > getSettingsActionCollection(
-            final ClientProperties pClientProperties ) {
+            ) {
         // Forward this method to the File actions container.
-        return settingsActions.getSettingsActionCollection(
-                pClientProperties,
-                true );
+        return settingsActions.getSettingsActionCollection( true );
     }
 
     public Collection< Action > getPredictActionCollection(
-            final ClientProperties pClientProperties ) {
+            ) {
         // Forward this method to the Predict actions container.
-        return predictActions.getPredictActionCollection(
-                pClientProperties );
+        return predictActions.getPredictActionCollection();
     }
 
     public Collection< Action > getWindowSizeActionCollection() {

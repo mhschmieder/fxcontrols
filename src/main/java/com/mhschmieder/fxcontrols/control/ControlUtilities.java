@@ -34,8 +34,6 @@ import com.mhschmieder.fxcontrols.action.XAction;
 import com.mhschmieder.fxcontrols.util.IconContext;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.image.ImageUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcontrols.control.ButtonUtilities;
 import org.controlsfx.control.RangeSlider;
 import org.controlsfx.control.SegmentedButton;
@@ -159,8 +157,6 @@ public class ControlUtilities {
      * <p>
      * Use this version when needing custom background colors.
      *
-     * @param clientProperties The {@link ClientProperties} grabbed at
-     *                         application startup
      * @param bundleName       Resource Name for looking up locale-sensitive
      *                         tags
      * @param groupName        Group Name for resource lookup (e.g. Menu Name)
@@ -170,13 +166,11 @@ public class ControlUtilities {
      *                         {@link Button}
      * @return A labeled {@link Button} adhering to custom style guidelines
      */
-    public static Button getLabeledButton( final ClientProperties clientProperties,
-                                           final String bundleName,
+    public static Button getLabeledButton( final String bundleName,
                                            final String groupName,
                                            final String itemName,
                                            final Color backColor ) {
-        final String buttonLabel = getLabeledControlLabel( clientProperties,
-                                                           bundleName,
+        final String buttonLabel = getLabeledControlLabel( bundleName,
                                                            groupName,
                                                            itemName,
                                                            false );
@@ -192,20 +186,19 @@ public class ControlUtilities {
         return button;
     }
 
-    public static String getLabeledControlLabel( final ClientProperties clientProperties,
-                                                 final String bundleName,
-                                                 final String groupName,
-                                                 final String itemName,
-                                                 final boolean replaceMnemonic ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+    public static String getLabeledControlLabel(
+            final String bundleName,
+            final String groupName,
+            final String itemName,
+            final boolean replaceMnemonic ) {
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         // Get the control label from the resource bundle, if applicable.
-        final String buttonLabel = ButtonUtilities.getButtonLabel( groupName,
-                                                                   itemName,
-                                                                   resourceBundle );
+        final String buttonLabel = ButtonUtilities.getButtonLabel(
+                groupName,
+                itemName,
+                resourceBundle );
         if ( buttonLabel.trim().isEmpty() ) {
             return null;
         }
@@ -423,29 +416,31 @@ public class ControlUtilities {
      * but when resource lookup is necessary for determining the label text. All
      * other parameters are optional and check for null pointers.
      *
-     * @param clientProperties The {@link ClientProperties} grabbed at
-     *                         application startup
-     * @param toggleGroup      The {@link ToggleGroup} to which this
-     *                         {@link ToggleButton} is to be assigned
-     * @param bundleName       Resource Name for looking up locale-sensitive
-     *                         tags
-     * @param groupName        Group Name for resource lookup (e.g. Menu Name)
-     * @param itemName         Item Name for resource lookup (e.g. Menu Item
-     *                         Name)
+     * @param toggleGroup The {@link ToggleGroup} to which this
+     *                    {@link ToggleButton} is to be assigned
+     * @param bundleName  Resource Name for looking up locale-sensitive tags
+     * @param groupName   Group Name for resource lookup (e.g. Menu Name)
+     * @param itemName    Item Name for resource lookup (e.g. Menu Item Name)
+     * @param tooltipText Optional {@link Tooltip} text
+     * @param cssStyleId  The CSS Style ID used for all button colors in all
+     *                    states
      * @return A labeled {@link ToggleButton} adhering to custom style
      *         guidelines
      */
-    public static ToggleButton getLabeledToggleButton( final ClientProperties clientProperties,
-                                                       final ToggleGroup toggleGroup,
+    public static ToggleButton getLabeledToggleButton( final ToggleGroup toggleGroup,
                                                        final String bundleName,
                                                        final String groupName,
-                                                       final String itemName ) {
-        final String buttonLabel = getLabeledControlLabel( clientProperties,
-                                                           bundleName,
+                                                       final String itemName,
+                                                       final String tooltipText,
+                                                       final String cssStyleId ) {
+        final String buttonLabel = getLabeledControlLabel( bundleName,
                                                            groupName,
                                                            itemName,
                                                            false );
-        return getLabeledToggleButton( toggleGroup, buttonLabel, null, null );
+        return getLabeledToggleButton( toggleGroup,
+                                       buttonLabel,
+                                       tooltipText,
+                                       cssStyleId );
     }
 
     /**
@@ -625,12 +620,10 @@ public class ControlUtilities {
         return checkBox;
     }
 
-    public static CheckBox getLabeledCheckBox( final ClientProperties clientProperties,
-                                               final String bundleName,
+    public static CheckBox getLabeledCheckBox( final String bundleName,
                                                final String groupName,
                                                final String itemName ) {
-        final String checkBoxLabel = getLabeledControlLabel( clientProperties,
-                                                             bundleName,
+        final String checkBoxLabel = getLabeledControlLabel( bundleName,
                                                              groupName,
                                                              itemName,
                                                              false );
@@ -659,12 +652,10 @@ public class ControlUtilities {
         return checkBox;
     }
 
-    public static Label getLabeledLabel( final ClientProperties clientProperties,
-                                         final String bundleName,
+    public static Label getLabeledLabel( final String bundleName,
                                          final String groupName,
                                          final String itemName ) {
-        final String labelLabel = getLabeledControlLabel( clientProperties,
-                                                          bundleName,
+        final String labelLabel = getLabeledControlLabel( bundleName,
                                                           groupName,
                                                           itemName,
                                                           false );
@@ -689,16 +680,14 @@ public class ControlUtilities {
     }
 
     // Helper method to get a number textField to pair with a slider.
-    public static DoubleEditor getNumberSliderEditor( final ClientProperties clientProperties,
-                                                      final NumberSlider numberSlider,
+    public static DoubleEditor getNumberSliderEditor( final NumberSlider numberSlider,
                                                       final int minFractionDigitsFormat,
                                                       final int maxFractionDigitsFormat,
                                                       final int minFractionDigitsParse,
                                                       final int maxFractionDigitsParse,
                                                       final double valueIncrement ) {
         // Use the current slider value and limits to set the number textField.
-        return getNumberSliderEditor( clientProperties,
-                                      minFractionDigitsFormat,
+        return getNumberSliderEditor( minFractionDigitsFormat,
                                       maxFractionDigitsFormat,
                                       minFractionDigitsParse,
                                       maxFractionDigitsParse,
@@ -710,8 +699,7 @@ public class ControlUtilities {
     }
 
     // Helper method to get a number textField, stand-alone or paired.
-    public static DoubleEditor getNumberSliderEditor( final ClientProperties clientProperties,
-                                                      final int minFractionDigitsFormat,
+    public static DoubleEditor getNumberSliderEditor( final int minFractionDigitsFormat,
                                                       final int maxFractionDigitsFormat,
                                                       final int minFractionDigitsParse,
                                                       final int maxFractionDigitsParse,
@@ -723,8 +711,7 @@ public class ControlUtilities {
         // Get the current value and format it as initial text.
         final String initialText = Double.toString( initialValue );
 
-        final DoubleEditor doubleEditor = new DoubleEditor( clientProperties,
-                                                            initialText,
+        final DoubleEditor doubleEditor = new DoubleEditor( initialText,
                                                             null,
                                                             true,
                                                             minFractionDigitsFormat,
@@ -741,14 +728,12 @@ public class ControlUtilities {
         return doubleEditor;
     }
 
-    public static void setControlProperties( final ClientProperties clientProperties,
-                                             final String bundleName,
+    public static void setControlProperties( final String bundleName,
                                              final String groupName,
                                              final String itemName,
                                              final Control control,
                                              final Object userData ) {
-        final Tooltip tooltip = getTooltip( clientProperties,
-                                            bundleName,
+        final Tooltip tooltip = getTooltip( bundleName,
                                             groupName,
                                             itemName );
         control.setTooltip( tooltip );
@@ -761,14 +746,11 @@ public class ControlUtilities {
         }
     }
 
-    public static Tooltip getTooltip( final ClientProperties clientProperties,
-                                      final String bundleName,
+    public static Tooltip getTooltip( final String bundleName,
                                       final String groupName,
                                       final String itemName ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                bundleName,
-                clientProperties.locale,
-                false );
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                bundleName );
 
         final String tooltipText = ButtonUtilities.getButtonToolTipText(
                 groupName,
@@ -1337,18 +1319,17 @@ public class ControlUtilities {
         applyIcon( labeled, iconOnly, icon );
     }
 
-    // NOTE: This method should only be used for Latin alphanumeric
-    // characters. See the Mnemonics.java example for a more complex and
-    // foolproof methodology for finding the key code for a mnemonic. We
-    // specify US-English (vs. just "English") to be safe, until support for
-    // locale-sensitive menus is added to the GUI (it is already implemented).
-    @SuppressWarnings( "nls" )
+    // NOTE: This method should only be used for Latin alphanumeric characters.
+    //  See the Mnemonics.java example for a more complex and foolproof
+    //  methodology for finding the key code for a mnemonic. We specify
+    //  US-English (vs. just "English") to be safe, until support for
+    //  locale-sensitive menus is added to the GUI (it is already implemented).
+    // TODO: See if Locale.ROOT is safer for more supported languages.
     public static char getMnemonicChar( final String key ) {
         final int mnemonicMarkerIndex = getMnemonicMarkerIndex( key );
         final int mnemonicIndex = ( mnemonicMarkerIndex >= 0 )
                                   ? mnemonicMarkerIndex + 1
                                   : 0;
-        // final char mnemonicLabel = key.toUpperCase( Locale.getDefault() )
         return key.toUpperCase( Locale.forLanguageTag( "en-US" ) )
                   .charAt( mnemonicIndex );
     }

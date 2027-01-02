@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control.cell;
 
 import com.mhschmieder.fxcontrols.control.LongEditor;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.util.List;
 
@@ -46,16 +45,14 @@ public class LongEditorTableCell< RT, VT >
     // NOTE: This field has to follow JavaFX Property Beans conventions.
     private final LongProperty cachedValue;
 
-    public LongEditorTableCell( final boolean pAllowedToBeBlank,
-                                final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pClientProperties );
+    public LongEditorTableCell( final boolean pAllowedToBeBlank ) {
+        this( null, pAllowedToBeBlank );
     }
 
     public LongEditorTableCell( final List< Integer > pUneditableRows,
-                                final boolean pAllowedToBeBlank,
-                                final ClientProperties pClientProperties ) {
+                                final boolean pAllowedToBeBlank ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         cachedValue = new SimpleLongProperty( 0L );
 
@@ -94,8 +91,7 @@ public class LongEditorTableCell< RT, VT >
 
     @Override
     protected TextField makeTextField() {
-        return new LongEditor( clientProperties,
-                               "0",
+        return new LongEditor( "0",
                                "",
                                blankTextAllowed,
                                0,

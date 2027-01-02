@@ -32,7 +32,7 @@ package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.geometry.SurfaceMaterial;
-import com.mhschmieder.jcommons.util.ClientProperties;
+
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
 import com.mhschmieder.jphysics.measure.MassUnit;
@@ -79,8 +79,7 @@ public class ControlFactory {
     private ControlFactory() {
     }
 
-    public static IntegerEditor makeIntegerPercentEditor( final ClientProperties pClientProperties,
-                                                          final String tooltipText,
+    public static IntegerEditor makeIntegerPercentEditor( final String tooltipText,
                                                           final int defaultValue ) {
         // Set the current value and format it as initial text.
         final String initialText = defaultValue + "%";
@@ -90,8 +89,7 @@ public class ControlFactory {
         final int valueIncrementPercent = 1;
 
         final IntegerEditor percentEditor
-                = new IntegerEditor( pClientProperties,
-                                     initialText,
+                = new IntegerEditor( initialText,
                                      tooltipText,
                                      true,
                                      0,
@@ -104,8 +102,7 @@ public class ControlFactory {
         return percentEditor;
     }
 
-    public static DoubleEditor makeDoublePercentEditor( final ClientProperties pClientProperties,
-                                                        final String tooltipText,
+    public static DoubleEditor makeDoublePercentEditor( final String tooltipText,
                                                         final double defaultValue ) {
         // Set the current value and format it as initial text.
         final String initialText = defaultValue + "%";
@@ -114,8 +111,7 @@ public class ControlFactory {
         // NOTE: We increment by 1 percent as this is an integer-based editor.
         final double valueIncrementPercent = 1.0d;
 
-        final DoubleEditor percentEditor = new DoubleEditor( pClientProperties,
-                                                             initialText,
+        final DoubleEditor percentEditor = new DoubleEditor( initialText,
                                                              tooltipText,
                                                              true,
                                                              0,
@@ -133,17 +129,15 @@ public class ControlFactory {
     }
 
     // Helper method to get a default Opacity Editor, usually for a table cell.
-    public static final DoubleEditor makeOpacityEditor( final ClientProperties clientProperties ) {
-        return makeOpacityEditor( clientProperties,
-                                  OpacitySlider.PERCENT_MEASUREMENT_UNIT,
+    public static final DoubleEditor makeOpacityEditor() {
+        return makeOpacityEditor( OpacitySlider.PERCENT_MEASUREMENT_UNIT,
                                   OpacitySlider.DEFAULT_MINIMUM_OPACITY_PERCENT,
                                   OpacitySlider.DEFAULT_MAXIMUM_OPACITY_PERCENT,
                                   OpacitySlider.DEFAULT_INITIAL_OPACITY_PERCENT );
     }
 
     // Helper method to get an Opacity Editor, standalone or paired.
-    public static final DoubleEditor makeOpacityEditor( final ClientProperties clientProperties,
-                                                        final String measurementUnit,
+    public static final DoubleEditor makeOpacityEditor( final String measurementUnit,
                                                         final double minimumOpacityPercent,
                                                         final double maximumOpacityPercent,
                                                         final double initialOpacityPercent ) {
@@ -160,8 +154,7 @@ public class ControlFactory {
                                    + minimumOpacityPercent + measurementUnit
                                    + " and " + maximumOpacityPercent
                                    + measurementUnit;
-        final DoubleEditor opacityEditor = new DoubleEditor( clientProperties,
-                                                             initialText,
+        final DoubleEditor opacityEditor = new DoubleEditor( initialText,
                                                              tooltipText,
                                                              true,
                                                              0,
@@ -179,11 +172,9 @@ public class ControlFactory {
     }
 
     // Helper method to get an Opacity Editor to pair with a slider.
-    public static final DoubleEditor makeOpacitySliderEditor( final ClientProperties clientProperties,
-                                                              final OpacitySlider opacitySlider ) {
+    public static final DoubleEditor makeOpacitySliderEditor( final OpacitySlider opacitySlider ) {
         // Use the current slider value and limits to set the number textField.
-        final DoubleEditor opacityEditor = makeOpacityEditor( clientProperties,
-                                                              opacitySlider.getMeasurementUnitString(),
+        final DoubleEditor opacityEditor = makeOpacityEditor( opacitySlider.getMeasurementUnitString(),
                                                               opacitySlider.getMin(),
                                                               opacitySlider.getMax(),
                                                               opacitySlider.getValue() );
@@ -237,17 +228,16 @@ public class ControlFactory {
         noticeWebEngine.load( noticeUrl.toString() );
 
         // NOTE: We're having problems with horizontal scroll bars showing up
-        // on Windows 10, if not also on Mac OS, unless we down-scale the font.
+        //  on Windows 10, if not also on Mac OS, unless we down-scale the font.
         // NOTE: This has changed with recent Java updates, so the DPI based
-        // scaling was backed out and replaced downstream with font scaling.
-        // noticeWebView.setZoom( Screen.getPrimary().getDpi() / 96 );
+        //  scaling was backed out and replaced downstream with font scaling.
+        //noticeWebView.setZoom( Screen.getPrimary().getDpi() / 96 );
         noticeWebView.autosize();
 
         return noticeWebView;
     }
 
-    public static XComboBox< SurfaceMaterial > getSurfaceMaterialSelector( final ClientProperties pClientProperties,
-                                                                           final String tooltipText,
+    public static XComboBox< SurfaceMaterial > getSurfaceMaterialSelector( final String tooltipText,
                                                                            final boolean applyToolkitCss ) {
         final SurfaceMaterial[] supportedValues = {
                 SurfaceMaterial.ACOUSTIC_TILE_ON_RIGID_SURF_KF,
@@ -262,14 +252,12 @@ public class ControlFactory {
                 SurfaceMaterial.RIGID,
                 SurfaceMaterial.VELOUR_TEN_OZ_PER_YARD_SQR_TOUCHING_WALL_CH
         };
-        return ListViewUtilities.makeLabeledSelector( pClientProperties,
-                                                      supportedValues,
+        return ListViewUtilities.makeLabeledSelector( supportedValues,
                                                       tooltipText,
                                                       SurfaceMaterial.defaultValue() );
     }
 
-    public static IntegerSelector getProjectionZonesSelector( final ClientProperties pClientProperties,
-                                                              final boolean applyToolkitCss,
+    public static IntegerSelector getProjectionZonesSelector( final boolean applyToolkitCss,
                                                               final String tooltipText ) {
         // NOTE: Limit to 12 zones vs. 24 for now, due to moire patterns that
         // occur in integer-based pixel systems such as AWT (JavaFX is
@@ -280,9 +268,7 @@ public class ControlFactory {
         final int maximumNumberOfProjectionZones = 12; // 24
         final int projectionZonesIncrement = 1;
 
-        return new IntegerSelector( pClientProperties,
-                                    true,
-                                    tooltipText,
+        return new IntegerSelector( tooltipText,
                                     applyToolkitCss,
                                     false,
                                     false,
@@ -292,13 +278,11 @@ public class ControlFactory {
     }
 
     // Helper method to get an Angle Editor, standalone or paired.
-    public static AngleEditor makeAngleEditor( final ClientProperties clientProperties,
-                                               final String tooltipText,
+    public static AngleEditor makeAngleEditor( final String tooltipText,
                                                final double minimumValue,
                                                final double maximumValue,
                                                final double initialValue ) {
-        return makeAngleEditor( clientProperties,
-                                tooltipText,
+        return makeAngleEditor( tooltipText,
                                 AngleUnit.DEGREES.abbreviation(),
                                 minimumValue,
                                 maximumValue,
@@ -306,14 +290,12 @@ public class ControlFactory {
     }
 
     // Helper method to get an Angle Editor, standalone or paired.
-    public static AngleEditor makeAngleEditor( final ClientProperties clientProperties,
-                                               final String tooltipText,
+    public static AngleEditor makeAngleEditor( final String tooltipText,
                                                final String measurementUnit,
                                                final double minimumValue,
                                                final double maximumValue,
                                                final double initialValue ) {
-        return makeAngleEditor( clientProperties,
-                                tooltipText,
+        return makeAngleEditor( tooltipText,
                                 0,
                                 2,
                                 0,
@@ -325,8 +307,7 @@ public class ControlFactory {
     }
 
     // Helper method to get an Angle Editor, standalone or paired.
-    public static AngleEditor makeAngleEditor( final ClientProperties clientProperties,
-                                               final String tooltipText,
+    public static AngleEditor makeAngleEditor( final String tooltipText,
                                                final int minFractionDigitsFormat,
                                                final int maxFractionDigitsFormat,
                                                final int minFractionDigitsParse,
@@ -338,8 +319,7 @@ public class ControlFactory {
         // Get the current value and format it as initial text.
         final String initialText = initialValue + measurementUnit;
 
-        final AngleEditor angleEditor = new AngleEditor( clientProperties,
-                                                         initialText,
+        final AngleEditor angleEditor = new AngleEditor( initialText,
                                                          tooltipText,
                                                          minFractionDigitsFormat,
                                                          maxFractionDigitsFormat,
@@ -355,8 +335,7 @@ public class ControlFactory {
     }
 
     // Helper method to get an Angle Editor, standalone or paired.
-    public static AngleEditor makeAngleEditor( final ClientProperties clientProperties,
-                                               final String tooltipText,
+    public static AngleEditor makeAngleEditor( final String tooltipText,
                                                final int minFractionDigitsFormat,
                                                final int maxFractionDigitsFormat,
                                                final int minFractionDigitsParse,
@@ -369,8 +348,7 @@ public class ControlFactory {
         // Get the current value and format it as initial text.
         final String initialText = initialValue + measurementUnit;
 
-        final AngleEditor angleEditor = new AngleEditor( clientProperties,
-                                                         initialText,
+        final AngleEditor angleEditor = new AngleEditor( initialText,
                                                          tooltipText,
                                                          minFractionDigitsFormat,
                                                          maxFractionDigitsFormat,
@@ -387,11 +365,9 @@ public class ControlFactory {
     }
 
     // Helper method to get an Angle Editor to pair with a slider.
-    public static AngleEditor makeAngleSliderEditor( final ClientProperties clientProperties,
-                                                     final AngleSlider angleSlider ) {
+    public static AngleEditor makeAngleSliderEditor( final AngleSlider angleSlider ) {
 
-        return makeAngleSliderEditor( clientProperties,
-                                      angleSlider,
+        return makeAngleSliderEditor( angleSlider,
                                       0,
                                       2,
                                       0,
@@ -399,15 +375,13 @@ public class ControlFactory {
     }
 
     // Helper method to get an Angle Editor to pair with a slider.
-    public static AngleEditor makeAngleSliderEditor( final ClientProperties clientProperties,
-                                                     final AngleSlider angleSlider,
+    public static AngleEditor makeAngleSliderEditor( final AngleSlider angleSlider,
                                                      final int minFractionDigitsFormat,
                                                      final int maxFractionDigitsFormat,
                                                      final int minFractionDigitsParse,
                                                      final int maxFractionDigitsParse ) {
         // Use the current slider value and limits to set the number textField.
-        return makeAngleEditor( clientProperties,
-                                null,
+        return makeAngleEditor( null,
                                 minFractionDigitsFormat,
                                 maxFractionDigitsFormat,
                                 minFractionDigitsParse,
@@ -419,14 +393,13 @@ public class ControlFactory {
     }
 
     // Helper method to get a custom Temperature Editor.
-    public static TemperatureEditor makeTemperatureEditor( final ClientProperties clientProperties ) {
+    public static TemperatureEditor makeTemperatureEditor() {
         // Format the default Temperature value as the initial text.
         final double initialValue
                 = TemperatureSlider.INITIAL_TEMPERATURE_KELVIN_DEFAULT;
         final String initialText = Double.toString( initialValue );
 
-        return new TemperatureEditor( clientProperties,
-                                      initialText,
+        return new TemperatureEditor( initialText,
                                       null,
                                       TemperatureSlider.MINIMUM_TEMPERATURE_KELVIN_DEFAULT,
                                       TemperatureSlider.MAXIMUM_TEMPERATURE_KELVIN_DEFAULT,
@@ -434,14 +407,13 @@ public class ControlFactory {
     }
 
     // Helper method to get a custom Pressure Editor.
-    public static PressureEditor makePressureEditor( final ClientProperties clientProperties ) {
+    public static PressureEditor makePressureEditor( ) {
         // Format the default Pressure value as the initial text.
         final double initialValue
                 = PressureSlider.INITIAL_PRESSURE_PASCALS_DEFAULT;
         final String initialText = Double.toString( initialValue );
 
-        return new PressureEditor( clientProperties,
-                                   initialText,
+        return new PressureEditor( initialText,
                                    null,
                                    PressureSlider.MINIMUM_PRESSURE_PASCALS_DEFAULT,
                                    PressureSlider.MAXIMUM_PRESSURE_PASCALS_DEFAULT,
@@ -449,15 +421,14 @@ public class ControlFactory {
     }
 
     // Helper method to get a humidity textField to pair with a slider.
-    public static HumidityEditor makeHumiditySliderEditor( final ClientProperties clientProperties,
-                                                           final HumiditySlider humiditySlider ) {
+    public static HumidityEditor makeHumiditySliderEditor(
+            final HumiditySlider humiditySlider ) {
         // Get the current slider value and format it as initial text.
         final double initialValue
                 = HumiditySlider.INITIAL_RELATIVE_HUMIDITY_DEFAULT;
         final String initialText = Double.toString( initialValue );
 
         final HumidityEditor humidityEditor = new HumidityEditor(
-                clientProperties,
                 initialText,
                 null,
                 HumiditySlider.MINIMUM_RELATIVE_HUMIDITY_DEFAULT,
@@ -471,8 +442,7 @@ public class ControlFactory {
         return humidityEditor;
     }
 
-    public static XComboBox< DistanceUnit > makeDistanceUnitSelector( final ClientProperties pClientProperties,
-                                                                      final boolean applyToolkitCss,
+    public static XComboBox< DistanceUnit > makeDistanceUnitSelector( final boolean applyToolkitCss,
                                                                       final boolean includeUnitless,
                                                                       final DistanceUnit defaultDistanceUnit ) {
         final DistanceUnit[] distanceUnitsKnown = {
@@ -486,43 +456,35 @@ public class ControlFactory {
         final DistanceUnit[] supportedValues = includeUnitless
                                                ? DistanceUnit.values()
                                                : distanceUnitsKnown;
-        return ListViewUtilities.makeLabeledSelector( pClientProperties,
-                                                      supportedValues,
+        return ListViewUtilities.makeLabeledSelector( supportedValues,
                                                       "Supported Distance "
                                                       + "Units",
                                                       defaultDistanceUnit );
     }
 
-    public static XComboBox< AngleUnit > makeAngleUnitSelector( final ClientProperties pClientProperties,
-                                                                final boolean applyToolkitCss,
+    public static XComboBox< AngleUnit > makeAngleUnitSelector( final boolean applyToolkitCss,
                                                                 final AngleUnit defaultAngleUnit ) {
-        return ListViewUtilities.makeLabeledSelector( pClientProperties,
-                                                      AngleUnit.values(),
+        return ListViewUtilities.makeLabeledSelector( AngleUnit.values(),
                                                       "Supported Angle Units",
                                                       defaultAngleUnit );
     }
 
-    public static XComboBox< MassUnit > makeMassUnitSelector( final ClientProperties pClientProperties,
-                                                              final boolean applyToolkitCss,
+    public static XComboBox< MassUnit > makeMassUnitSelector( final boolean applyToolkitCss,
                                                               final MassUnit defaultMassUnit ) {
-        return ListViewUtilities.makeLabeledSelector( pClientProperties,
-                                                      MassUnit.values(),
+        return ListViewUtilities.makeLabeledSelector( MassUnit.values(),
                                                       "Supported Mass Units",
                                                       defaultMassUnit );
     }
 
-    public static XComboBox< TemperatureUnit > makeTemperatureUnitSelector( final ClientProperties pClientProperties,
-                                                                            final boolean applyToolkitCss,
+    public static XComboBox< TemperatureUnit > makeTemperatureUnitSelector( final boolean applyToolkitCss,
                                                                             final TemperatureUnit defaultTemperatureUnit ) {
-        return ListViewUtilities.makeLabeledSelector( pClientProperties,
-                                                      TemperatureUnit.values(),
+        return ListViewUtilities.makeLabeledSelector( TemperatureUnit.values(),
                                                       "Supported Temperature "
                                                       + "Units",
                                                       defaultTemperatureUnit );
     }
 
-    public static XComboBox< PressureUnit > makePressureUnitSelector( final ClientProperties pClientProperties,
-                                                                      final boolean applyToolkitCss,
+    public static XComboBox< PressureUnit > makePressureUnitSelector( final boolean applyToolkitCss,
                                                                       final PressureUnit defaultPressureUnit ) {
         // NOTE: Atmospheres are generally an unwieldy and coarse unit in
         //  most contexts, so this default convenience method leaves it out.
@@ -531,16 +493,14 @@ public class ControlFactory {
                 PressureUnit.PASCALS,
                 PressureUnit.MILLIBARS
         };
-        return ListViewUtilities.makeLabeledSelector( pClientProperties,
-                                                      supportedValues,
+        return ListViewUtilities.makeLabeledSelector( supportedValues,
                                                       "Supported Pressure "
                                                       + "Units",
                                                       defaultPressureUnit );
     }
 
     // Helper method to get a standalone Frequency Editor.
-    public static FrequencyEditor getFrequencyEditor( final ClientProperties clientProperties,
-                                                      final String tooltipText,
+    public static FrequencyEditor getFrequencyEditor( final String tooltipText,
                                                       final String measurementUnitString,
                                                       final double minimumValue,
                                                       final double maximumValue,
@@ -552,7 +512,6 @@ public class ControlFactory {
         final String initialText = Double.toString( initialValue );
 
         final FrequencyEditor frequencyEditor = new FrequencyEditor(
-                clientProperties,
                 initialText,
                 tooltipText,
                 minimumValue,
@@ -566,9 +525,9 @@ public class ControlFactory {
         return frequencyEditor;
     }
 
-    public static Spinner< Integer > getSplRangeSpinnerInstance( final ClientProperties clientProperties,
-                                                                 final boolean applyToolkitCss,
-                                                                 final boolean useExtendedRange ) {
+    public static Spinner< Integer > getSplRangeSpinnerInstance(
+            final boolean applyToolkitCss,
+            final boolean useExtendedRange ) {
         final int minimumSplRangeDb = useExtendedRange
                                       ? 3
                                       : 42;
@@ -585,8 +544,7 @@ public class ControlFactory {
 
         // Return the fully initialized SPL Range Spinner.
         final String valueDescriptor = "an SPL range";
-        return makeIntegerSpinner( clientProperties,
-                                   applyToolkitCss,
+        return makeIntegerSpinner( applyToolkitCss,
                                    valueDescriptor,
                                    minimumSplRangeDb,
                                    maximumSplRangeDb,
@@ -598,17 +556,17 @@ public class ControlFactory {
                                    maximumSpinnerWidth );
     }
 
-    public static final Spinner< Integer > makeIntegerSpinner( final ClientProperties clientProperties,
-                                                               final boolean applyToolkitCss,
-                                                               final String valueDescriptor,
-                                                               final int minimumNumericValue,
-                                                               final int maximumNumericValue,
-                                                               final int defaultNumericValue,
-                                                               final int numericIncrement,
-                                                               final boolean wrapAround,
-                                                               final String numericFormatterPattern,
-                                                               final String measurementUnit,
-                                                               final double maximumSpinnerWidth ) {
+    public static Spinner< Integer > makeIntegerSpinner(
+            final boolean applyToolkitCss,
+            final String valueDescriptor,
+            final int minimumNumericValue,
+            final int maximumNumericValue,
+            final int defaultNumericValue,
+            final int numericIncrement,
+            final boolean wrapAround,
+            final String numericFormatterPattern,
+            final String measurementUnit,
+            final double maximumSpinnerWidth ) {
         // Start with a fully initialized Spinner, with range specified.
         final Spinner< Integer > integerSpinner = new Spinner<>(
                 minimumNumericValue,
@@ -621,8 +579,7 @@ public class ControlFactory {
                                                  maximumSpinnerWidth,
                                                  wrapAround,
                                                  numericFormatterPattern,
-                                                 measurementUnit,
-                                                 clientProperties.locale );
+                                                 measurementUnit );
 
         if ( applyToolkitCss ) {
             // Apply drop-shadow effects when the mouse enters this Node.
@@ -637,8 +594,8 @@ public class ControlFactory {
         return integerSpinner;
     }
 
-    public static Spinner< Double > getDitheringAmountSpinnerInstance( final ClientProperties clientProperties,
-                                                                       final boolean applyToolkitCss ) {
+    public static Spinner< Double > getDitheringAmountSpinnerInstance(
+            final boolean applyToolkitCss ) {
         // NOTE: The number formatter knows how to deal with percentages.
         final double minimumDitheringAmount = 0.0d;
         final double maximumDitheringAmount = 0.15d;
@@ -654,8 +611,7 @@ public class ControlFactory {
         // TODO: Switch to a handcrafted percentile spinner (see examples).
         final String valueDescriptor
                 = "amount to dither individual sound sources";
-        return makeDoubleSpinner( clientProperties,
-                                  applyToolkitCss,
+        return makeDoubleSpinner( applyToolkitCss,
                                   valueDescriptor,
                                   minimumDitheringAmount,
                                   maximumDitheringAmount,
@@ -667,17 +623,17 @@ public class ControlFactory {
                                   maximumSpinnerWidth );
     }
 
-    public static final Spinner< Double > makeDoubleSpinner( final ClientProperties clientProperties,
-                                                             final boolean applyToolkitCss,
-                                                             final String valueDescriptor,
-                                                             final double minimumNumericValue,
-                                                             final double maximumNumericValue,
-                                                             final double defaultNumericValue,
-                                                             final double numericIncrement,
-                                                             final boolean wrapAround,
-                                                             final String numericFormatterPattern,
-                                                             final String measurementUnit,
-                                                             final double maximumSpinnerWidth ) {
+    public static Spinner< Double > makeDoubleSpinner(
+            final boolean applyToolkitCss,
+            final String valueDescriptor,
+            final double minimumNumericValue,
+            final double maximumNumericValue,
+            final double defaultNumericValue,
+            final double numericIncrement,
+            final boolean wrapAround,
+            final String numericFormatterPattern,
+            final String measurementUnit,
+            final double maximumSpinnerWidth ) {
         // Start with a fully initialized Spinner, with range specified.
         final Spinner< Double > doubleSpinner = new Spinner<>(
                 minimumNumericValue,
@@ -690,8 +646,7 @@ public class ControlFactory {
                                                 maximumSpinnerWidth,
                                                 wrapAround,
                                                 numericFormatterPattern,
-                                                measurementUnit,
-                                                clientProperties.locale );
+                                                measurementUnit );
 
         if ( applyToolkitCss ) {
             // Apply drop-shadow effects when the mouse enters this Node.
@@ -707,8 +662,7 @@ public class ControlFactory {
     }
 
     // This is a helper method to get a stand-alone Bandwidth Editor.
-    public static DoubleEditor getBandwidthEditor( final ClientProperties clientProperties,
-                                                   final double minimumValue,
+    public static DoubleEditor getBandwidthEditor( final double minimumValue,
                                                    final double maximumValue,
                                                    final double initialValue ) {
         // Get the current value and format it as initial text.
@@ -718,8 +672,7 @@ public class ControlFactory {
         // Declare value increment/decrement amount for up and down arrow keys.
         final double valueIncrement = 0.01d;
 
-        final DoubleEditor bandwidthEditor = new DoubleEditor( clientProperties,
-                                                               initialText,
+        final DoubleEditor bandwidthEditor = new DoubleEditor( initialText,
                                                                null,
                                                                true,
                                                                0,
@@ -735,8 +688,7 @@ public class ControlFactory {
     }
 
     // Helper method to get a stand-alone Delay Editor.
-    public static DoubleEditor getDelayEditor( final ClientProperties clientProperties,
-                                               final String measurementUnitString,
+    public static DoubleEditor getDelayEditor( final String measurementUnitString,
                                                final double minimumValue,
                                                final double maximumValue,
                                                final double initialValue ) {
@@ -747,8 +699,7 @@ public class ControlFactory {
         // Declare value increment/decrement amount for up and down arrow keys.
         final double valueIncrementMs = 0.1d;
 
-        final DoubleEditor delayEditor = new DoubleEditor( clientProperties,
-                                                           initialText,
+        final DoubleEditor delayEditor = new DoubleEditor( initialText,
                                                            null,
                                                            true,
                                                            0,
@@ -766,8 +717,7 @@ public class ControlFactory {
     }
 
     // This is a helper method to get a standalone Gain Editor.
-    public static GainEditor getGainEditor( final ClientProperties clientProperties,
-                                            final String measurementUnitString,
+    public static GainEditor getGainEditor( final String measurementUnitString,
                                             final double gainMinimumDb,
                                             final double gainMaximumDb,
                                             final double gainDefaultDb,
@@ -776,8 +726,7 @@ public class ControlFactory {
         // TODO: Make sure this is locale-sensitive?
         final String initialText = Double.toString( gainDefaultDb );
 
-        final GainEditor gainEditor = new GainEditor( clientProperties,
-                                                      initialText,
+        final GainEditor gainEditor = new GainEditor( initialText,
                                                       null,
                                                       gainMinimumDb,
                                                       gainMaximumDb,

@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control.cell;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import java.text.NumberFormat;
 import java.util.List;
 
@@ -46,23 +44,20 @@ public abstract class NumberEditorTableCell< RT, Number >
     // Maintain a reference to the Measurement Unit label (can be blank).
     protected String _measurementUnit = "";
 
-    protected NumberEditorTableCell( final boolean pAllowedToBeBlank,
-                                     final ClientProperties pClientProperties ) {
-        this( null, pAllowedToBeBlank, pClientProperties );
+    protected NumberEditorTableCell( final boolean pAllowedToBeBlank ) {
+        this( null, pAllowedToBeBlank );
     }
 
     protected NumberEditorTableCell( final List< Integer > pUneditableRows,
-                                     final boolean pAllowedToBeBlank,
-                                     final ClientProperties pClientProperties ) {
+                                     final boolean pAllowedToBeBlank ) {
         // Always call the superclass constructor first!
-        super( pUneditableRows, pAllowedToBeBlank, pClientProperties );
+        super( pUneditableRows, pAllowedToBeBlank );
 
         // Generally, we prefer numeric fields to be centered.
         setAlignment( Pos.CENTER );
 
         // Make sure we show the numbers in the user's locale.
-        _numberFormat
-                = NumberFormat.getNumberInstance( pClientProperties.locale );
+        _numberFormat = NumberFormat.getNumberInstance();
         _numberFormat.setMinimumFractionDigits( 0 );
         _numberFormat.setMinimumIntegerDigits( 1 );
     }

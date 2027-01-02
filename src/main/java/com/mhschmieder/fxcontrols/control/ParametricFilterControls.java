@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.ToggleButton;
 
 public final class ParametricFilterControls {
@@ -63,15 +61,13 @@ public final class ParametricFilterControls {
     public DoubleEditor _bandwidthEditor;
     public GainEditor _gainEditor;
 
-    public ParametricFilterControls( final ClientProperties clientProperties,
-                                     final int filterNumber ) {
+    public ParametricFilterControls( final int filterNumber ) {
         _filterToggleButton = LabeledControlFactory.getSingleFilterToggleButton(
                 filterNumber,
                 true,
                 false );
 
-        _frequencyEditor = ControlFactory.getFrequencyEditor( clientProperties,
-                                                              "Parametric "
+        _frequencyEditor = ControlFactory.getFrequencyEditor( "Parametric "
                                                               + "Filter "
                                                               + "Center "
                                                               + "Frequency",
@@ -85,13 +81,12 @@ public final class ParametricFilterControls {
                                                               2 );
         _frequencyEditor.setValueIncrement( 0.1d );
 
-        _bandwidthEditor = ControlFactory.getBandwidthEditor( clientProperties,
-                                                              BANDWIDTH_MINIMUM_OCTAVES,
+        _bandwidthEditor = ControlFactory.getBandwidthEditor(
+                BANDWIDTH_MINIMUM_OCTAVES,
                                                               BANDWIDTH_MAXIMUM_OCTAVES,
                                                               1 );
 
-        _gainEditor = ControlFactory.getGainEditor( clientProperties,
-                                                    " dB",
+        _gainEditor = ControlFactory.getGainEditor( " dB",
                                                     GAIN_MINIMUM_DB,
                                                     GAIN_MAXIMUM_DB,
                                                     0.0d,

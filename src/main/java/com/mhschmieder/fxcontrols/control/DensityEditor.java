@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.DensityConversion;
 import com.mhschmieder.jphysics.measure.DensityUnit;
 
@@ -47,18 +46,15 @@ public class DensityEditor extends DoubleEditor {
 
     // ////////////////////////////////////////////////////////////////////////
     // Constructors and Initialization
-    public DensityEditor( final ClientProperties pClientProperties,
-                          final String tooltipText ) {
-        this( pClientProperties,
-              '0' + DensityUnit.KILOGRAMS_PER_CUBIC_METER.abbreviation(),
+    public DensityEditor( final String tooltipText ) {
+        this( '0' + DensityUnit.KILOGRAMS_PER_CUBIC_METER.abbreviation(),
               tooltipText,
               0.0d,
               Double.MAX_VALUE,
               0.0d );
     }
 
-    public DensityEditor( final ClientProperties pClientProperties,
-                          final String initialText,
+    public DensityEditor( final String initialText,
                           final String tooltipText,
                           final double minimumDensityKilogramsPerCubicMeter,
                           final double maximumDensityKilogramsPerCubicMeter,
@@ -66,8 +62,7 @@ public class DensityEditor extends DoubleEditor {
         // Always call the superclass constructor first!
         // NOTE: We use up to two decimal places of precision for displaying
         //  Density, and six decimal places for parsing Density.
-        super( pClientProperties,
-               initialText,
+        super( initialText,
                tooltipText,
                true,
                0,

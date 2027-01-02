@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.lang.StringUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import java.text.NumberFormat;
 
@@ -59,12 +58,11 @@ public abstract class NumberEditor extends XTextField {
     // This is a functional interface for resetting the control.
     protected Runnable _reset;
 
-    protected NumberEditor( final ClientProperties clientProperties,
-                            final String initialText,
+    protected NumberEditor( final String initialText,
                             final String tooltipText,
                             final boolean applyToolkitCss ) {
         // Always call the superclass constructor first!
-        super( initialText, tooltipText, applyToolkitCss, clientProperties );
+        super( initialText, tooltipText, applyToolkitCss );
 
         // As this is a new feature, it is better to set later and ignore if
         // empty.
@@ -82,9 +80,8 @@ public abstract class NumberEditor extends XTextField {
     }
 
     private final void initEditor() {
-        _numberFormat
-                = NumberFormat.getNumberInstance( clientProperties.locale );
-        _numberParse = ( NumberFormat ) _numberFormat.clone();
+        _numberFormat = NumberFormat.getNumberInstance();
+        _numberParse = NumberFormat.getNumberInstance();
 
         _numberFormat.setGroupingUsed( true );
         _numberParse.setGroupingUsed( true );

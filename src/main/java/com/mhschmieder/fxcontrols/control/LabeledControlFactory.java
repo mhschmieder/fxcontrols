@@ -42,8 +42,6 @@ import com.mhschmieder.fxcontrols.action.XActionUtilities;
 import com.mhschmieder.fxcontrols.util.RegionUtilities;
 import com.mhschmieder.fxgraphics.image.ImageUtilities;
 import com.mhschmieder.fxgraphics.paint.ColorConstants;
-import com.mhschmieder.jcommons.util.ClientProperties;
-import com.mhschmieder.jcommons.util.GlobalUtilities;
 import com.mhschmieder.jcontrols.control.ButtonUtilities;
 
 import java.util.ResourceBundle;
@@ -295,7 +293,6 @@ public final class LabeledControlFactory {
         return label;
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getHelpButton( final boolean needsGraphic ) {
         final Button helpButton = ControlUtilities.getLabeledButton( "Help",
                                                                      null,
@@ -311,13 +308,11 @@ public final class LabeledControlFactory {
         return helpButton;
     }
 
-    @SuppressWarnings( "nls" )
-    public static Button getPageSetupButton( final ClientProperties pClientProperties ) {
+    public static Button getPageSetupButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/yusukeKamiyamane/diagone/Setup16.png" );
 
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "file",
                                                "pageSetup",
                                                button,
@@ -326,13 +321,11 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    @SuppressWarnings( "nls" )
-    public static Button getPrintButton( final ClientProperties pClientProperties ) {
+    public static Button getPrintButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/everaldo/FilePrint16.png" );
 
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "file",
                                                "print",
                                                button,
@@ -341,13 +334,11 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    @SuppressWarnings( "nls" )
-    public static Button getOpenButton( final ClientProperties pClientProperties ) {
+    public static Button getOpenButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/led24/PageWhiteZip16.png" );
 
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "file",
                                                "open",
                                                button,
@@ -356,13 +347,11 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    @SuppressWarnings( "nls" )
-    public static Button getSaveAsButton( final ClientProperties pClientProperties ) {
+    public static Button getSaveAsButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/everaldo/FileSaveAs16.png" );
 
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "file",
                                                "saveAs",
                                                button,
@@ -371,7 +360,6 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getApplyButton( final String objectType ) {
         final String buttonLabel = "Apply";
         final String tooltipText = buttonLabel + " Changes to " + objectType;
@@ -381,7 +369,6 @@ public final class LabeledControlFactory {
                                                   "apply-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getCancelButton( final String objectType ) {
         final String buttonLabel = "Cancel";
         final String tooltipText = buttonLabel + " Changes to " + objectType
@@ -392,28 +379,24 @@ public final class LabeledControlFactory {
                                                   "cancel-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getCancelExportButton() {
         return ControlUtilities.getLabeledButton( "Cancel Export",
                                                   null,
                                                   "cancel-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getCancelImportButton() {
         return ControlUtilities.getLabeledButton( "Cancel Import",
                                                   null,
                                                   "cancel-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getCancelReportButton( final String tooltipText ) {
         return ControlUtilities.getLabeledButton( "Cancel Report",
                                                   tooltipText,
                                                   "cancel-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getDoneButton( final String objectType,
                                         final boolean modal ) {
         final String buttonLabel = modal
@@ -431,35 +414,30 @@ public final class LabeledControlFactory {
                                                   cssStyleId );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getExportGraphicsButton( final String tooltipText ) {
         return ControlUtilities.getLabeledButton( "Export Graphics",
                                                   tooltipText,
                                                   "export-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getGenerateReportButton( final String tooltipText ) {
         return ControlUtilities.getLabeledButton( "Generate Report",
                                                   tooltipText,
                                                   "generate-report-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getGraphicsImportButton( final String tooltipText ) {
         return ControlUtilities.getLabeledButton( "Import Graphics",
                                                   tooltipText,
                                                   "import-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getHelpAlternateButton() {
         return ControlUtilities.getLabeledButton( "Additional Help",
                                                   null,
                                                   "help-alternate-button" );
     }
 
-    @SuppressWarnings( "nls" )
     public static Button getInsertButton( final String objectType ) {
         final String buttonLabel = "Insert";
         final String tooltipText = buttonLabel + " New " + objectType;
@@ -469,13 +447,9 @@ public final class LabeledControlFactory {
                                                   "insert-button" );
     }
 
-    public static String getFileMruHeader(
-            final ClientProperties pClientProperties,
-            final int mruFileNumber ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                BUNDLE_NAME,
-                pClientProperties.locale,
-                false );
+    public static String getFileMruHeader( final int mruFileNumber ) {
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                BUNDLE_NAME );
         final String fileMruNumber = "mru" + mruFileNumber;
         final String fileMruHeader = ButtonUtilities.getButtonText(
                 "file",
@@ -521,11 +495,10 @@ public final class LabeledControlFactory {
         return toggleButton;
     }
 
-    public static Button getRefreshButton( final ClientProperties pClientProperties ) {
+    public static Button getRefreshButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/deviantArt/shlyapnikova/miniIconSet/Update16.png" );
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "view",
                                                "refresh",
                                                button,
@@ -533,12 +506,10 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    public static Button getResetButton(
-            final ClientProperties pClientProperties ) {
+    public static Button getResetButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/nineteenEightySeven/FormReset16.png" );
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "view",
                                                "reset",
                                                button,
@@ -546,28 +517,21 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    public static Button getResetButton( final ClientProperties pClientProperties,
-                                         final XAction resetAction ) {
+    public static Button getResetButton( final XAction resetAction ) {
         return ControlUtilities.getLabeledButton( resetAction, "reset-button" );
     }
 
-    public static String getEditPropertiesLabel(
-            final ClientProperties pClientProperties ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                BUNDLE_NAME,
-                pClientProperties.locale,
-                false );
+    public static String getEditPropertiesLabel() {
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                BUNDLE_NAME );
         return ButtonUtilities.getButtonText( "edit",
                                               "properties",
                                               resourceBundle );
     }
 
-    public static int getEditPropertiesMnemonicIndex(
-            final ClientProperties pClientProperties ) {
-        final ResourceBundle resourceBundle = GlobalUtilities.getResourceBundle(
-                BUNDLE_NAME,
-                pClientProperties.locale,
-                false );
+    public static int getEditPropertiesMnemonicIndex() {
+        final ResourceBundle resourceBundle = ResourceBundle.getBundle(
+                BUNDLE_NAME );
         final int editPropertiesMnemonicIndex
                 = ControlUtilities.getMnemonicIndex( "edit",
                                                      "properties",
@@ -575,12 +539,10 @@ public final class LabeledControlFactory {
         return editPropertiesMnemonicIndex;
     }
 
-    public static Button getNavigateBackButton(
-            final ClientProperties pClientProperties ) {
+    public static Button getNavigateBackButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/ahaSoft/Back16.png" );
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "navigate",
                                                "back",
                                                button,
@@ -588,12 +550,10 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    public static Button getNavigateForwardButton(
-            final ClientProperties pClientProperties ) {
+    public static Button getNavigateForwardButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/ahaSoft/Forward16.png" );
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "navigate",
                                                "forward",
                                                button,
@@ -601,13 +561,11 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    public static Button getExportSessionLogButton(
-            final ClientProperties pClientProperties ) {
+    public static Button getExportSessionLogButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/everaldo/Txt2Mimetype16.png" );
 
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "export",
                                                "sessionLog",
                                                button,
@@ -616,12 +574,11 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    public static Button getImportTableDataButton( final ClientProperties pClientProperties ) {
+    public static Button getImportTableDataButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/led24/DocExcelCsv16.png" );
 
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "import",
                                                "tableData",
                                                button,
@@ -630,12 +587,11 @@ public final class LabeledControlFactory {
         return button;
     }
 
-    public static Button getImportVectorGraphicsButton( final ClientProperties pClientProperties ) {
+    public static Button getImportVectorGraphicsButton() {
         final Button button = ControlUtilities.getIconButton(
                 "/icons/oxygenIcons/SvgMimeType16.png" );
 
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "import",
                                                "vectorGraphics",
                                                button,
@@ -700,11 +656,8 @@ public final class LabeledControlFactory {
         return toggleButton;
     }
 
-    public static Button getPredictButton(
-            final ClientProperties pClientProperties ) {
-        return ControlUtilities.getLabeledButton(
-                pClientProperties,
-                BUNDLE_NAME,
+    public static Button getPredictButton() {
+        return ControlUtilities.getLabeledButton( BUNDLE_NAME,
                 "tools",
                 "predict",
                 ColorConstants.PREDICT_BACKGROUND_COLOR );
@@ -716,21 +669,15 @@ public final class LabeledControlFactory {
                 ColorConstants.PREDICT_BACKGROUND_COLOR );
     }
 
-    public static Button getCancelButton(
-            final ClientProperties pClientProperties ) {
-        return ControlUtilities.getLabeledButton(
-                pClientProperties,
-                BUNDLE_NAME,
+    public static Button getCancelButton() {
+        return ControlUtilities.getLabeledButton( BUNDLE_NAME,
                 "tools",
                 "cancel",
                 ColorConstants.CANCEL_BACKGROUND_COLOR );
     }
 
-    public static Button getClearButton(
-            final ClientProperties pClientProperties ) {
-        return ControlUtilities.getLabeledButton(
-                pClientProperties,
-                BUNDLE_NAME,
+    public static Button getClearButton() {
+        return ControlUtilities.getLabeledButton( BUNDLE_NAME,
                 "tools",
                 "clear",
                 ColorConstants.CLEAR_BACKGROUND_COLOR );
@@ -742,12 +689,10 @@ public final class LabeledControlFactory {
                 ColorConstants.CLEAR_BACKGROUND_COLOR );
     }
 
-    public static Menu getWindowSizeMenu( final ClientProperties pClientProperties,
-                                          final WindowSizeActions windowSizeActions,
+    public static Menu getWindowSizeMenu( final WindowSizeActions windowSizeActions,
                                           final boolean maximumSizeSupported ) {
         final XActionGroup windowSizeActionGroup
                 = LabeledActionFactory.makeWindowSizeActionGroup(
-                pClientProperties,
                 windowSizeActions,
                 maximumSizeSupported );
         final Menu windowSizeMenu = XActionUtilities.createMenu(
@@ -755,24 +700,20 @@ public final class LabeledControlFactory {
         return windowSizeMenu;
     }
 
-    public static Menu getBackgroundColorMenu( final ClientProperties pClientProperties,
-                                               final BackgroundColorChoices backgroundColorChoices ) {
+    public static Menu getBackgroundColorMenu( final BackgroundColorChoices backgroundColorChoices ) {
         final XActionGroup backgroundColorChoiceGroup
                 = LabeledActionFactory.getBackgroundColorChoiceGroup(
-                pClientProperties,
                 backgroundColorChoices );
         final Menu backgroundColorMenu = XActionUtilities.createMenu(
                 backgroundColorChoiceGroup );
         return backgroundColorMenu;
     }
 
-    public static Menu getExportMenu( final ClientProperties pClientProperties,
-                                      final ExportActions exportActions,
+    public static Menu getExportMenu( final ExportActions exportActions,
                                       final boolean vectorGraphicsSupported,
                                       final boolean renderedGraphicsSupported ) {
         final XActionGroup exportActionGroup
-                = LabeledActionFactory.getExportActionGroup( pClientProperties,
-                                                             exportActions,
+                = LabeledActionFactory.getExportActionGroup( exportActions,
                                                              vectorGraphicsSupported,
                                                              renderedGraphicsSupported );
         final Menu exportMenu
@@ -780,26 +721,22 @@ public final class LabeledControlFactory {
         return exportMenu;
     }
 
-    public static Menu getFileMenu( final ClientProperties pClientProperties,
-                                    final FileActions fileActions,
+    public static Menu getFileMenu( final FileActions fileActions,
                                     final boolean vectorGraphicsSupported,
                                     final boolean renderedGraphicsSupported ) {
         final XActionGroup fileActionGroup
-                = LabeledActionFactory.getFileActionGroup( pClientProperties,
-                                                           fileActions,
+                = LabeledActionFactory.getFileActionGroup( fileActions,
                                                            vectorGraphicsSupported,
                                                            renderedGraphicsSupported );
         final Menu fileMenu = XActionUtilities.createMenu( fileActionGroup );
         return fileMenu;
     }
 
-    public static Menu getSettingsMenu( final ClientProperties pClientProperties,
-                                        final SettingsActions settingsActions,
+    public static Menu getSettingsMenu( final SettingsActions settingsActions,
                                         final boolean maximumSizeSupported ) {
         final XActionGroup settingsActionGroup
                 =
-                LabeledActionFactory.getSettingsActionGroup( pClientProperties,
-                                                               settingsActions,
+                LabeledActionFactory.getSettingsActionGroup( settingsActions,
                                                                maximumSizeSupported );
         final Menu settingsMenu = XActionUtilities.createMenu(
                 settingsActionGroup );
@@ -822,19 +759,18 @@ public final class LabeledControlFactory {
                                                                 final double aspectRatio,
                                                                 final boolean wordWrap,
                                                                 final boolean selected ) {
-        final String selectedText = "Bypassed"; //$NON-NLS-1$
-        final String deselectedText = "Enabled"; //$NON-NLS-1$
+        final String selectedText = "Bypassed";
+        final String deselectedText = "Enabled";
         final String tooltipText =
                 "Click to Toggle Surface Status Between Bypassed and "
-                + "Enabled"; //$NON-NLS-1$
+                + "Enabled";
 
         // NOTE: JavaFX CSS automatically darkens unselected buttons, and
         //  auto-selects the foreground for text fill, but we override.
         final XToggleButton toggleButton = new XToggleButton( selectedText,
                                                               deselectedText,
                                                               tooltipText,
-                                                              "bypass-toggle"
-                , //$NON-NLS-1$
+                                                              "bypass-toggle",
                                                               applyAspectRatio,
                                                               aspectRatio,
                                                               wordWrap,
@@ -843,46 +779,41 @@ public final class LabeledControlFactory {
         return toggleButton;
     }
 
-    public static CheckBox getUseAirAttenuationCheckBox( final ClientProperties clientProperties,
-                                                         final XAction useAirAttenuationAction ) {
+    public static CheckBox getUseAirAttenuationCheckBox( final XAction useAirAttenuationAction ) {
         return ControlUtilities.getLabeledCheckBox( useAirAttenuationAction );
     }
 
-    public static Label getSplRangeLabel( final ClientProperties clientProperties ) {
-        return ControlUtilities.getLabeledLabel( clientProperties,
-                                                 BUNDLE_NAME,
+    public static Label getSplRangeLabel() {
+        return ControlUtilities.getLabeledLabel( BUNDLE_NAME,
                                                  "settings",
                                                  "splRange" );
     }
 
-    public static CheckBox getAutoRangeSplCheckBox( final ClientProperties clientProperties ) {
-        return ControlUtilities.getLabeledCheckBox( clientProperties,
-                                                    BUNDLE_NAME,
+    public static CheckBox getAutoRangeSplCheckBox() {
+        return ControlUtilities.getLabeledCheckBox( BUNDLE_NAME,
                                                     "settings",
                                                     "autoRangeSpl" );
     }
 
-    public static Label getDitheringLabel( final ClientProperties clientProperties ) {
-        return ControlUtilities.getLabeledLabel( clientProperties,
-                                                 BUNDLE_NAME,
+    public static Label getDitheringLabel() {
+        return ControlUtilities.getLabeledLabel( BUNDLE_NAME,
                                                  "test",
                                                  "ditheringAmount" );
     }
 
-    public static CheckBox getUseDitheringCheckBox( final ClientProperties clientProperties ) {
-        return ControlUtilities.getLabeledCheckBox( clientProperties,
-                                                    BUNDLE_NAME,
+    public static CheckBox getUseDitheringCheckBox() {
+        return ControlUtilities.getLabeledCheckBox( BUNDLE_NAME,
                                                     "test",
                                                     "useDithering" );
     }
 
     public static XToggleButton getPolarityToggleButton( final boolean applyAspectRatio,
                                                          final boolean selected ) {
-        final String selectedText = "Reversed"; //$NON-NLS-1$
-        final String deselectedText = "Normal"; //$NON-NLS-1$
+        final String selectedText = "Reversed";
+        final String deselectedText = "Normal";
         final String tooltipText =
                 "Click to Toggle Polarity Status Between Normal and "
-                + "Reversed"; //$NON-NLS-1$
+                + "Reversed";
 
         // NOTE: JavaFX CSS automatically darkens unselected buttons, and
         // auto-selects the foreground for text fill; we use a custom fill.
@@ -891,7 +822,6 @@ public final class LabeledControlFactory {
                                                               tooltipText,
                                                               "polarity"
                                                               + "-toggle",
-                //$NON-NLS-1$
                                                               applyAspectRatio,
                                                               3.0d,
                                                               false,
@@ -902,11 +832,10 @@ public final class LabeledControlFactory {
 
     public static XToggleButton getMuteToggleButton( final boolean applyAspectRatio,
                                                      final boolean selected ) {
-        final String selectedText = "Muted"; //$NON-NLS-1$
-        final String deselectedText = "Mute"; //$NON-NLS-1$
+        final String selectedText = "Muted";
+        final String deselectedText = "Mute";
         final String tooltipText
                 = "Click to Toggle Mute Status Between Muted and Unmuted";
-        //$NON-NLS-1$
 
         // NOTE: JavaFX CSS automatically darkens unselected buttons, and
         // auto-selects the foreground for text fill; we use a custom fill.
@@ -914,7 +843,6 @@ public final class LabeledControlFactory {
                                                               deselectedText,
                                                               tooltipText,
                                                               "mute-toggle",
-                //$NON-NLS-1$
                                                               applyAspectRatio,
                                                               3.0d,
                                                               false,
@@ -926,9 +854,9 @@ public final class LabeledControlFactory {
     public static ToggleButton getSingleFilterToggleButton( final int filterNumber,
                                                             final boolean applyAspectRatio,
                                                             final boolean selected ) {
-        final String selectedText = filterNumber + " Bypassed"; //$NON-NLS-1$
-        final String deselectedText = filterNumber + " Enabled"; //$NON-NLS-1$
-        final String tooltipText = "Bypass/Enable Filter"; //$NON-NLS-1$
+        final String selectedText = filterNumber + " Bypassed";
+        final String deselectedText = filterNumber + " Enabled";
+        final String tooltipText = "Bypass/Enable Filter";
 
         // NOTE: JavaFX CSS automatically darkens unselected buttons, and
         //  auto-selects the foreground for text fill, but we mimic legacy apps.
@@ -976,7 +904,7 @@ public final class LabeledControlFactory {
 
     public static ToggleButton getParametricToggleButton( final boolean applyAspectRatio ) {
         final ToggleButton toggleButton = getProcessingFilterToggleButton(
-                "Parametric", //$NON-NLS-1$
+                "Parametric",
                 applyAspectRatio,
                 false );
 
@@ -1000,10 +928,10 @@ public final class LabeledControlFactory {
                                                        final double aspectRatio,
                                                        final boolean wordWrap,
                                                        final boolean selected ) {
-        final String selectedText = filterName + " Bypassed"; //$NON-NLS-1$
-        final String deselectedText = filterName + " Enabled"; //$NON-NLS-1$
+        final String selectedText = filterName + " Bypassed";
+        final String deselectedText = filterName + " Enabled";
         final String tooltipText = "Bypass/Enable " + filterName
-                                   + " Filter"; //$NON-NLS-1$ //$NON-NLS-2$
+                                   + " Filter";
 
         // NOTE: JavaFX CSS automatically darkens unselected buttons, and
         // auto-selects the foreground for text fill, but we mimic legacy apps.
@@ -1023,10 +951,10 @@ public final class LabeledControlFactory {
     public static XToggleButton getHighLowPassToggleButton( final String filterName,
                                                             final boolean applyAspectRatio,
                                                             final boolean selected ) {
-        final String selectedText = "Bypassed"; //$NON-NLS-1$
-        final String deselectedText = "Enabled"; //$NON-NLS-1$
+        final String selectedText = "Bypassed";
+        final String deselectedText = "Enabled";
         final String tooltipText = "Bypass/Enable " + filterName
-                                   + " Filter"; //$NON-NLS-1$ //$NON-NLS-2$
+                                   + " Filter";
 
         // NOTE: JavaFX CSS automatically darkens unselected buttons, and
         // auto-selects the foreground for text fill, but we mimic legacy apps.
@@ -1045,7 +973,7 @@ public final class LabeledControlFactory {
 
     public static ToggleButton getGeneralAllPassToggleButton( final boolean applyAspectRatio ) {
         final ToggleButton toggleButton = getProcessingFilterToggleButton(
-                "All Pass", //$NON-NLS-1$
+                "All Pass",
                 applyAspectRatio,
                 true );
 
@@ -1056,7 +984,7 @@ public final class LabeledControlFactory {
         // NOTE: We only have to abbreviate when in the channel strip context.
         final String filterName = applyAspectRatio
                                   ? "Equalization"
-                                  : "EQ"; //$NON-NLS-1$ //$NON-NLS-2$
+                                  : "EQ";
         final ToggleButton toggleButton = getProcessingFilterToggleButton(
                 filterName,
                 applyAspectRatio,
@@ -1067,9 +995,9 @@ public final class LabeledControlFactory {
 
     public static ToggleButton getAllFiltersToggleButton( final boolean applyAspectRatio,
                                                           final boolean selected ) {
-        final String selectedText = "<<<"; //$NON-NLS-1$
-        final String deselectedText = ">>>"; //$NON-NLS-1$
-        final String tooltipText = "Bypass/Enable All Filters"; //$NON-NLS-1$
+        final String selectedText = "<<<";
+        final String deselectedText = ">>>";
+        final String tooltipText = "Bypass/Enable All Filters";
 
         // NOTE: JavaFX CSS automatically darkens unselected buttons, and
         // auto-selects the foreground for text fill, but we mimic legacy apps.
@@ -1112,10 +1040,9 @@ public final class LabeledControlFactory {
                                                   "remove-element-button" );
     }
 
-    public static Button getImportGraphics3dsButton( final ClientProperties pClientProperties ) {
+    public static Button getImportGraphics3dsButton() {
         // Get the label from the localized properties file.
         final String buttonLabel = ControlUtilities.getLabeledControlLabel(
-                pClientProperties,
                 BUNDLE_NAME,
                 "import",
                 "graphics3ds",
@@ -1130,8 +1057,7 @@ public final class LabeledControlFactory {
         final Button button = new Button( buttonLabel, icon );
 
         // Set the tool tip, drop-shadow effect, etc.
-        ControlUtilities.setControlProperties( pClientProperties,
-                                               BUNDLE_NAME,
+        ControlUtilities.setControlProperties( BUNDLE_NAME,
                                                "import",
                                                "graphics3ds",
                                                button,

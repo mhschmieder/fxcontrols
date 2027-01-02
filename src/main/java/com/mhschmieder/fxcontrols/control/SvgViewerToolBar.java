@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
-
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.Region;
 
@@ -44,21 +42,21 @@ public class SvgViewerToolBar extends ToolBar {
     public FileActionButtons _fileActionButtons;
 
     // Default constructor
-    public SvgViewerToolBar( final ClientProperties pClientProperties ) {
+    public SvgViewerToolBar( ) {
         // Always call the superclass constructor first!
         super();
 
         try {
-            initToolBar( pClientProperties );
+            initToolBar();
         }
         catch ( final Exception ex ) {
             ex.printStackTrace();
         }
     }
 
-    private final void initToolBar( final ClientProperties pClientProperties ) {
+    private void initToolBar() {
         // Make the Nodes for the Tool Bar.
-        _fileActionButtons = new FileActionButtons( pClientProperties );
+        _fileActionButtons = new FileActionButtons();
 
         // Add some spacers to separate logical groupings.
         final int spacerWidth = 40;

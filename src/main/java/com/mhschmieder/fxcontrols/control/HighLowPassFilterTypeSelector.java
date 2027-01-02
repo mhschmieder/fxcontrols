@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jsigproc.filter.ElectronicFilterType;
 import com.mhschmieder.jsigproc.filter.HighLowPassFilterType;
 
@@ -55,14 +54,12 @@ public final class HighLowPassFilterTypeSelector extends TextSelector {
     // Cache the type of Electronic Filter this selector is being used for.
     private final ElectronicFilterType _filterType;
 
-    public HighLowPassFilterTypeSelector( final ClientProperties clientProperties,
-                                          final String tooltipText,
+    public HighLowPassFilterTypeSelector( final String tooltipText,
                                           final boolean applyToolkitCss,
                                           final ElectronicFilterType filterType,
                                           final boolean showHighOrderFilters ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
-               tooltipText,
+        super( tooltipText,
                applyToolkitCss,
                false,
                false,

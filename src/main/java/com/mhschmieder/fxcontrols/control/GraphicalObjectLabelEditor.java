@@ -32,8 +32,7 @@ package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxgraphics.collections.GraphicalObjectCollection;
 import com.mhschmieder.fxgraphics.geometry.GraphicalObject;
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 
 import java.text.NumberFormat;
 
@@ -55,22 +54,18 @@ public final class GraphicalObjectLabelEditor extends TextEditor {
             _graphicalObjectCollection;
 
     public GraphicalObjectLabelEditor(
-            final ClientProperties pClientProperties,
             final String graphicalObjectLabelDefault,
             final GraphicalObjectCollection< ? extends GraphicalObject >
                     graphicalObjectCollection ) {
         this( graphicalObjectCollection.getNewLabelDefault(
                       graphicalObjectLabelDefault ),
-              null,
-              pClientProperties,
-              graphicalObjectLabelDefault,
+              null, graphicalObjectLabelDefault,
               graphicalObjectCollection );
     }
 
     public GraphicalObjectLabelEditor(
             final String initialText,
             final String tooltipText,
-            final ClientProperties pClientProperties,
             final String graphicalObjectLabelDefault,
             final GraphicalObjectCollection< ? extends GraphicalObject >
                     graphicalObjectCollection ) {
@@ -78,8 +73,7 @@ public final class GraphicalObjectLabelEditor extends TextEditor {
         super( initialText,
                tooltipText,
                true,
-               true,
-               pClientProperties );
+               true );
 
         _graphicalObjectLabelDefault = graphicalObjectLabelDefault;
         _graphicalObjectCollection = graphicalObjectCollection;
@@ -94,20 +88,16 @@ public final class GraphicalObjectLabelEditor extends TextEditor {
 
     private void initEditor() {
         _uniquefierNumberFormat
-                = NumberFormatUtilities.getUniquefierNumberFormat(
-                clientProperties.locale );
+                = NumberFormatting.getUniquefierNumberFormat();
     }
 
     public GraphicalObjectLabelEditor(
             final String initialText,
-            final ClientProperties pClientProperties,
             final String graphicalObjectLabelDefault,
             final GraphicalObjectCollection< ? extends GraphicalObject >
                     graphicalObjectCollection ) {
         this( initialText,
-              null,
-              pClientProperties,
-              graphicalObjectLabelDefault,
+              null, graphicalObjectLabelDefault,
               graphicalObjectCollection );
     }
 

@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.PhysicsConstants;
 import com.mhschmieder.jphysics.measure.PressureConversion;
 import com.mhschmieder.jphysics.measure.PressureUnit;
@@ -48,18 +47,17 @@ public class PressureSlider extends NumberSlider {
             = PhysicsConstants.PRESSURE_REFERENCE_PA;
 
     // Default tick spacing in pascals.
-    private static final double MAJOR_TICK_SPACING_PASCALS = 10000.0d;
-    private static final double MINOR_TICK_SPACING_PASCALS = 2000.0d;
+    private static final double MAJOR_TICK_SPACING_PASCALS = 10_000.0d;
+    private static final double MINOR_TICK_SPACING_PASCALS = 2_000.0d;
 
     // Declare block increment/decrement amount for left and right arrows.
-    private static final double BLOCK_INCREMENT_PASCALS = 1000.0d;
+    private static final double BLOCK_INCREMENT_PASCALS = 1_000.0d;
 
     // Store the Pressure Unit so we'll know when we need to convert.
     private PressureUnit _pressureUnit;
 
-    public PressureSlider( final ClientProperties clientProperties ) {
-        this( clientProperties,
-              MINIMUM_PRESSURE_PASCALS_DEFAULT,
+    public PressureSlider( ) {
+        this( MINIMUM_PRESSURE_PASCALS_DEFAULT,
               MAXIMUM_PRESSURE_PASCALS_DEFAULT,
               INITIAL_PRESSURE_PASCALS_DEFAULT,
               MAJOR_TICK_SPACING_PASCALS,
@@ -67,16 +65,14 @@ public class PressureSlider extends NumberSlider {
               BLOCK_INCREMENT_PASCALS );
     }
 
-    public PressureSlider( final ClientProperties clientProperties,
-                           final double minimumPressurePa,
+    public PressureSlider( final double minimumPressurePa,
                            final double maximumPressurePa,
                            final double initialPressurePa,
                            final double majorTickSpacingPa,
                            final double minorTickSpacingPa,
                            final double blockIncrementPa ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
-               minimumPressurePa,
+        super( minimumPressurePa,
                maximumPressurePa,
                initialPressurePa,
                majorTickSpacingPa,

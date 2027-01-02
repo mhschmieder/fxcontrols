@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jmath.util.AngleAdjust;
 
 public class AngleEditor extends DoubleEditor {
@@ -39,8 +38,7 @@ public class AngleEditor extends DoubleEditor {
     // NOTE: We increment by 0.1 degrees as this is a common default.
     public static final double VALUE_INCREMENT_DEGREES = 0.1d;
 
-    public AngleEditor( final ClientProperties pClientProperties,
-                        final String initialText,
+    public AngleEditor( final String initialText,
                         final String tooltipText,
                         final int minFractionDigitsFormat,
                         final int maxFractionDigitsFormat,
@@ -49,8 +47,7 @@ public class AngleEditor extends DoubleEditor {
                         final double minimumValue,
                         final double maximumValue,
                         final double initialValue ) {
-        this( pClientProperties,
-              initialText,
+        this( initialText,
               tooltipText,
               minFractionDigitsFormat,
               maxFractionDigitsFormat,
@@ -62,8 +59,7 @@ public class AngleEditor extends DoubleEditor {
               VALUE_INCREMENT_DEGREES );
     }
 
-    public AngleEditor( final ClientProperties pClientProperties,
-                        final String initialText,
+    public AngleEditor( final String initialText,
                         final String tooltipText,
                         final int minFractionDigitsFormat,
                         final int maxFractionDigitsFormat,
@@ -74,8 +70,7 @@ public class AngleEditor extends DoubleEditor {
                         final double initialValue,
                         final double valueIncrement ) {
         // Always call the superclass constructor first!
-        super( pClientProperties,
-               initialText,
+        super( initialText,
                tooltipText,
                true,
                minFractionDigitsFormat,

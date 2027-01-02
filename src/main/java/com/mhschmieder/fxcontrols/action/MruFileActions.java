@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.action;
 
 import com.mhschmieder.fxcontrols.control.LabeledControlFactory;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jcommons.util.PreferenceUtilities;
 import org.controlsfx.control.action.Action;
 
@@ -47,15 +46,8 @@ public class MruFileActions {
 
     public XAction[] _mruFileActions;
 
-    /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
-
     // Default constructor
-    public MruFileActions( final ClientProperties pClientProperties ) {
-        clientProperties = pClientProperties;
-
+    public MruFileActions() {
         // Make the MRU File Actions.
         final int maximumNumberOfMruFiles = PreferenceUtilities.MRU_CACHE_SIZE;
         _mruFileActions = new XAction[ maximumNumberOfMruFiles ];
@@ -63,7 +55,6 @@ public class MruFileActions {
         for ( int i = 0; i < maximumNumberOfMruFiles; i++ ) {
             final int mruFileNumber = i + 1;
             final XAction mruAction = LabeledActionFactory.makeFileMruAction(
-                    pClientProperties,
                     mruFileNumber );
             _mruFileActions[ i ] = mruAction;
         }
@@ -108,7 +99,6 @@ public class MruFileActions {
                     final File mruFile = new File( mruFilename );
                     final String mruLabel = '_'
                                             + LabeledControlFactory.getFileMruHeader(
-                            clientProperties,
                             i + 1 ) + ' ' + mruFile.getName();
 
                     mruFileAction.setText( mruLabel );

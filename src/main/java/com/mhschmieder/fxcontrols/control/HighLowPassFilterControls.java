@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxcontrols.util.LabelFactory;
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jsigproc.filter.ElectronicFilterType;
 
 import javafx.geometry.HPos;
@@ -49,8 +48,7 @@ public final class HighLowPassFilterControls {
 
     public ToggleButton _highLowPassToggleButton;
 
-    public HighLowPassFilterControls( final ClientProperties clientProperties,
-                                      final boolean applyToolkitCss,
+    public HighLowPassFilterControls( final boolean applyToolkitCss,
                                       final ElectronicFilterType filterType,
                                       final boolean showHighOrderFilters,
                                       final double minimumFrequencyHz,
@@ -62,7 +60,6 @@ public final class HighLowPassFilterControls {
         final String highLowPassFilterSlopeTooltipText
                 = LabelFactory.getHighLowPassFilterSlopeTooltip( filterType );
         _highLowPassFilterSelector = new HighLowPassFilterTypeSelector(
-                clientProperties,
                 highLowPassFilterSlopeTooltipText,
                 applyToolkitCss,
                 filterType,
@@ -73,7 +70,6 @@ public final class HighLowPassFilterControls {
         final String highLowPassCutoffFrequencyTooltip = filterTypeName
                                                          + " Cutoff Frequency";
         _highLowPassCutoffFrequencyEditor = ControlFactory.getFrequencyEditor(
-                clientProperties,
                 highLowPassCutoffFrequencyTooltip,
                 " Hz",
                 minimumFrequencyHz,

@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.ArrayList;
@@ -45,16 +44,13 @@ public class SessionLogActions {
     public XAction sessionLogNewAction;
     public XAction sessionLogUpdateAction;
 
-    public SessionLogActions( final ClientProperties pClientProperties ) {
-        sessionLogNewAction = LabeledActionFactory.getSessionLogNewAction(
-                pClientProperties );
-        sessionLogUpdateAction = LabeledActionFactory.getSessionLogUpdateAction(
-                pClientProperties );
+    public SessionLogActions( ) {
+        sessionLogNewAction = LabeledActionFactory.getSessionLogNewAction();
+        sessionLogUpdateAction = LabeledActionFactory.getSessionLogUpdateAction();
     }
 
     // NOTE: This method is not final, so that it can be derived for additions.
-    public Collection< Action > getSessionLogActionCollection(
-            final ClientProperties pClientProperties ) {
+    public Collection< Action > getSessionLogActionCollection() {
         final Collection< Action > sessionLogCollection
                 = new ArrayList<>( 2 );
 

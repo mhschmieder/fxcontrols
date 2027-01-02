@@ -30,8 +30,7 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.text.NumberFormatUtilities;
-import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.text.NumberFormatting;
 
 import javafx.collections.FXCollections;
 import javafx.scene.input.KeyEvent;
@@ -46,18 +45,14 @@ import javafx.scene.input.KeyEvent;
  */
 public class IntegerSelector extends NumberSelector {
 
-    public IntegerSelector( final ClientProperties clientProperties,
-                            final boolean useLocale,
-                            final String tooltipText,
+    public IntegerSelector( final String tooltipText,
                             final boolean applyToolkitCss,
                             final boolean editable,
                             final boolean searchable,
                             final int minimumValue,
                             final int maximumValue,
                             final int increment ) {
-        this( clientProperties,
-              useLocale,
-              tooltipText,
+        this( tooltipText,
               applyToolkitCss,
               editable,
               searchable );
@@ -70,37 +65,33 @@ public class IntegerSelector extends NumberSelector {
         }
     }
 
-    public IntegerSelector( final ClientProperties clientProperties,
-                            final boolean useLocale,
-                            final String tooltipText,
+    public IntegerSelector( final String tooltipText,
                             final boolean applyToolkitCss,
                             final boolean editable,
                             final boolean searchable ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
+        super( 0,
                0,
                0,
                0,
-               0,
-               useLocale,
                tooltipText,
                applyToolkitCss,
                editable,
                searchable );
     }
 
-    @SuppressWarnings( "nls" )
-    private final void initComboBox( final int minimumValue,
-                                     final int maximumValue,
-                                     final int increment ) {
+    private void initComboBox( final int minimumValue,
+                               final int maximumValue,
+                               final int increment ) {
         // Put together the monotonically increasing list of choices.
         final int numberOfChoices = ( int ) StrictMath.floor(
-                ( ( maximumValue - minimumValue ) + 1 ) / increment );
+                ( double ) ( ( maximumValue - minimumValue ) + 1 )
+                / increment );
         final String[] integerValues = new String[ numberOfChoices ];
 
         int integerValue = minimumValue;
         for ( int i = 0; i < numberOfChoices; i++ ) {
-            integerValues[ i ] = NumberFormatUtilities.formatInteger(
+            integerValues[ i ] = NumberFormatting.formatInteger(
                     integerValue,
                     _numberFormat );
             integerValue += increment;
@@ -130,14 +121,14 @@ public class IntegerSelector extends NumberSelector {
 
     public final int getIntegerValue() {
         final String formattedValue = getValue();
-        final int integerValue = NumberFormatUtilities.parseInteger(
+        final int integerValue = NumberFormatting.parseInteger(
                 formattedValue,
                 _numberFormat );
         return integerValue;
     }
 
     public final void setIntegerValue( final int integerValue ) {
-        final String formattedValue = NumberFormatUtilities.formatInteger(
+        final String formattedValue = NumberFormatting.formatInteger(
                 integerValue,
                 _numberFormat );
         setValue( formattedValue );

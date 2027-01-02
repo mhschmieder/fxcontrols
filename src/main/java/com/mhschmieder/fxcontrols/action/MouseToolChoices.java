@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jgraphics.input.MouseToolMode;
 import org.controlsfx.control.action.Action;
 
@@ -53,24 +52,18 @@ public final class MouseToolChoices {
     public XActionGroup _mouseToolChoiceGroup;
 
     // Default constructor
-    public MouseToolChoices( final ClientProperties pClientProperties ) {
-        _selectToolChoice = LabeledActionFactory.getSelectToolChoice(
-                pClientProperties );
-        _panToolChoice = LabeledActionFactory.getPanToolChoice(
-                pClientProperties );
-        _zoomToolChoice = LabeledActionFactory.getZoomToolChoice(
-                pClientProperties );
-        _rotateToolChoice = LabeledActionFactory.getRotateToolChoice(
-                pClientProperties );
-        _lineToolChoice = LabeledActionFactory.getLineToolChoice(
-                pClientProperties );
+    public MouseToolChoices() {
+        _selectToolChoice = LabeledActionFactory.getSelectToolChoice();
+        _panToolChoice = LabeledActionFactory.getPanToolChoice();
+        _zoomToolChoice = LabeledActionFactory.getZoomToolChoice();
+        _rotateToolChoice = LabeledActionFactory.getRotateToolChoice();
+        _lineToolChoice = LabeledActionFactory.getLineToolChoice();
 
         final Collection< Action > mouseToolChoiceCollection
                 = getMouseToolChoiceCollection();
 
         _mouseToolChoiceGroup
-                = ActionFactory.makeChoiceGroup( pClientProperties,
-                                                 mouseToolChoiceCollection,
+                = ActionFactory.makeChoiceGroup( mouseToolChoiceCollection,
                                                  LabeledActionFactory.BUNDLE_NAME,
                                                  "mouseTools",
                                                  null,

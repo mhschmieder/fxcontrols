@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.Collection;
@@ -45,9 +44,8 @@ public class DefaultActions {
 
     public XAction resetAction;
 
-    public DefaultActions( final String tooltipText,
-                           final ClientProperties pClientProperties ) {
-        resetAction = LabeledActionFactory.getResetAction( pClientProperties );
+    public DefaultActions( final String tooltipText ) {
+        resetAction = LabeledActionFactory.getResetAction();
 
         // The tool tip for "Reset" is unique per context so isn't in the
         // locale-sensitive resources for the generic action lookup.

@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jsigproc.dsp.DigitalFilterUtilities;
 
 import javafx.collections.FXCollections;
@@ -38,15 +37,12 @@ import javafx.collections.ObservableList;
 
 public final class ButterworthFilterSlopeSelector extends IntegerSelector {
 
-    public ButterworthFilterSlopeSelector( final ClientProperties pClientProperties,
-                                           final boolean applyToolkitCss,
+    public ButterworthFilterSlopeSelector( final boolean applyToolkitCss,
                                            final String tooltipText,
                                            final short[] filterSlopeOrder,
                                            final int defaultFilterSlopeIndex ) {
         // Always call the superclass constructor first!
-        super( pClientProperties,
-               true,
-               tooltipText,
+        super( tooltipText,
                applyToolkitCss,
                false,
                false );

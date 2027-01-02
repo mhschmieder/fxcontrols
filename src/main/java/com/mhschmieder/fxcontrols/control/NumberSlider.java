@@ -31,6 +31,7 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.jcommons.util.ClientProperties;
+import com.mhschmieder.jcommons.util.SystemType;
 import com.mhschmieder.jgraphics.input.ScrollingSensitivity;
 
 import java.text.NumberFormat;
@@ -51,28 +52,26 @@ import javafx.util.StringConverter;
 public class NumberSlider extends Slider {
 
     /**
-     * Cache the Client Properties (System Type, Locale, etc.).
-     */
-    public ClientProperties clientProperties;
-    /**
      * Number format cache used to control the mantissa in label formatter.
      */
     protected NumberFormat numberFormat;
+
     /**
      * Flag for determining whether to support gestures.
      */
     private boolean gesturesEnabled;
+
     /**
      * Keep track of the current Scrolling Sensitivity for the Mouse
      */
     private ScrollingSensitivity scrollingSensitivity;
+
     /**
      * Maintain a reference to the Measurement Unit label (can be blank).
      */
     private String measurementUnitString;
 
-    public NumberSlider( final ClientProperties pClientProperties,
-                         final double minimumValue,
+    public NumberSlider( final double minimumValue,
                          final double maximumValue,
                          final double initialValue,
                          final double majorTickSpacing,
@@ -82,8 +81,7 @@ public class NumberSlider extends Slider {
         // NOTE: As this is the older constructor that assumed a precise
         //  associated text field for the slider, we stick to integer-only
         //  tick labels and "snap to ticks" turned on.
-        this( pClientProperties,
-              minimumValue,
+        this( minimumValue,
               maximumValue,
               initialValue,
               0,
@@ -95,8 +93,7 @@ public class NumberSlider extends Slider {
               true );
     }
 
-    public NumberSlider( final ClientProperties pClientProperties,
-                         final double minimumValue,
+    public NumberSlider( final double minimumValue,
                          final double maximumValue,
                          final double initialValue,
                          final int minFractionDigitsFormat,
@@ -108,8 +105,6 @@ public class NumberSlider extends Slider {
                          final boolean snapToTicks ) {
         // Always call the superclass constructor first!
         super( minimumValue, maximumValue, initialValue );
-
-        clientProperties = pClientProperties;
 
         gesturesEnabled = false;
         scrollingSensitivity = ScrollingSensitivity.defaultValue();
@@ -136,8 +131,7 @@ public class NumberSlider extends Slider {
                                    final double blockIncrement,
                                    final boolean useContextMenu,
                                    final boolean snapToTicks ) {
-        numberFormat
-                = NumberFormat.getNumberInstance( clientProperties.locale );
+        numberFormat = NumberFormat.getNumberInstance();
         numberFormat.setGroupingUsed( true );
         numberFormat.setMinimumFractionDigits( minFractionDigitsFormat );
         numberFormat.setMaximumFractionDigits( maxFractionDigitsFormat );
@@ -274,21 +268,15 @@ public class NumberSlider extends Slider {
         }
 
         // NOTE: The scroll direction convention on macOS tends to be inverted.
-        switch ( clientProperties.systemType ) {
-            case MACOS:
-                if ( scrollDeltaY >= 0.0d ) {
-                    scrolledDelta = -scrolledDelta;
-                }
-                break;
-            case WINDOWS:
-            case LINUX:
-            case UNIX:
-            case SOLARIS:
-            default:
-                if ( scrollDeltaY < 0.0d ) {
-                    scrolledDelta = -scrolledDelta;
-                }
-                break;
+        if ( ClientProperties.getSystemType() == SystemType.MACOS ) {
+            if ( scrollDeltaY >= 0.0d ) {
+                scrolledDelta = -scrolledDelta;
+            }
+        }
+        else {
+            if ( scrollDeltaY < 0.0d ) {
+                scrolledDelta = -scrolledDelta;
+            }
         }
 
         final double currentValue = getValue();

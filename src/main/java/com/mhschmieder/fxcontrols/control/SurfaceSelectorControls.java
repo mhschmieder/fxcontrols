@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxgraphics.geometry.SurfaceMaterial;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -50,20 +49,17 @@ public final class SurfaceSelectorControls {
     public ToggleButton _surfaceStatusButton;
     public XComboBox< SurfaceMaterial > _surfaceMaterialSelector;
 
-    public SurfaceSelectorControls( final ClientProperties pClientProperties,
-                                    final boolean applyToolkitCss,
+    public SurfaceSelectorControls( final boolean applyToolkitCss,
                                     final int surfaceNumber ) {
         // Make the permanent static label for the Surface ID.
-        final String surfaceId = "Surface " + surfaceNumber; //$NON
-        // -NLS-1$
+        final String surfaceId = "Surface " + surfaceNumber;
         _surfaceIdLabel = new Label( surfaceId );
         _surfaceIdLabel.setAlignment( Pos.CENTER );
 
         // Make a dummy default Surface Name until data is loaded.
         final String surfaceNameDefault = surfaceId;
         _surfaceNameEditor = new TextEditor( surfaceNameDefault,
-                                             applyToolkitCss,
-                                             pClientProperties );
+                                             applyToolkitCss );
 
         _surfaceStatusButton
                 = LabeledControlFactory.getSurfaceBypassedToggleButton( true,
@@ -75,7 +71,6 @@ public final class SurfaceSelectorControls {
                 "The material whose absorption properties should be applied to "
                 + surfaceId;
         _surfaceMaterialSelector = ControlFactory.getSurfaceMaterialSelector(
-                pClientProperties,
                 tooltipText,
                 applyToolkitCss );
 

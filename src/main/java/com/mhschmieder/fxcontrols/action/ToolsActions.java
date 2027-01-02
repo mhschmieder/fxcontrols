@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 import org.controlsfx.control.action.ActionUtils;
 
@@ -47,16 +46,14 @@ public class ToolsActions {
     public XAction projectReportAction;
     public XAction csvViewerAction;
 
-    public ToolsActions( final ClientProperties pClientProperties ) {
-        projectReportAction = LabeledActionFactory.getProjectReportAction(
-                pClientProperties );
-        csvViewerAction = LabeledActionFactory.getCsvViewerAction(
-                pClientProperties );
+    public ToolsActions( ) {
+        projectReportAction = LabeledActionFactory.getProjectReportAction();
+        csvViewerAction = LabeledActionFactory.getCsvViewerAction();
     }
 
     // NOTE: This method is not final, so that it can be derived for
     //  additions.
-    public Collection< Action > getToolsActionCollection( final ClientProperties pClientProperties ) {
+    public Collection< Action > getToolsActionCollection() {
         final Collection< Action > toolsActionCollection = new ArrayList<>();
 
         toolsActionCollection.add( projectReportAction );

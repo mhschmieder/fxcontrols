@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.control;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import com.mhschmieder.jphysics.measure.AngleUnit;
 import com.mhschmieder.jphysics.util.AngleFormatUtilities;
 
@@ -54,16 +53,13 @@ public final class AngleSelector extends DoubleSelector {
     // Maintain a reference to the Angle Unit.
     private AngleUnit _angleUnit;
 
-    public AngleSelector( final ClientProperties clientProperties,
-                          final String tooltipText,
+    public AngleSelector( final String tooltipText,
                           final boolean applyToolkitCss ) {
         // Always call the superclass constructor first!
-        super( clientProperties,
-               0,
+        super( 0,
                1,
                0,
                1,
-               true,
                tooltipText,
                applyToolkitCss,
                false,

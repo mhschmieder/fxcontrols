@@ -30,7 +30,6 @@
  */
 package com.mhschmieder.fxcontrols.action;
 
-import com.mhschmieder.jcommons.util.ClientProperties;
 import org.controlsfx.control.action.Action;
 
 import java.util.ArrayList;
@@ -48,13 +47,10 @@ public class LoadActions {
     /**
      * This is the default constructor, when no customization is required.
      *
-     * @param pClientProperties The Client Properties, including Client Type and
-     *                          OS Name
      */
-    public LoadActions( final ClientProperties pClientProperties ) {
+    public LoadActions( ) {
         _projectSettingsAction
-                = LabeledActionFactory.getLoadProjectSettingsAction(
-                pClientProperties );
+                = LabeledActionFactory.getLoadProjectSettingsAction();
     }
 
     public final Collection< Action > getLoadActionCollection() {

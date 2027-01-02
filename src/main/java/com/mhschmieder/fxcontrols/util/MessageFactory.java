@@ -449,14 +449,15 @@ public class MessageFactory {
                                           null );
     }
 
-    public static String getSaveFileChangesMessage( final File file,
-                                                    final String changeCategory,
-                                                    final String fileCategory,
-                                                    final FileAction fileAction ) {
+    public static String getSaveFileChangesMessage(
+            final File file,
+            final String changeCategory,
+            final String fileCategory,
+            final FileAction fileAction ) {
         final String fileCategoryLowercase = fileCategory.isBlank()
                                              ? "file"
                                              : fileCategory.toLowerCase(
-                                                     Locale.US );
+                                                     Locale.ROOT );
         final String actionClause = getFileSavePostActionClause( fileAction );
 
         final StringBuilder promptMessageBody = new StringBuilder();

@@ -31,7 +31,6 @@
 package com.mhschmieder.fxcontrols.control;
 
 import com.mhschmieder.fxcontrols.action.NaturalEnvironmentActions;
-import com.mhschmieder.jcommons.util.ClientProperties;
 
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
@@ -48,20 +47,17 @@ public final class NaturalEnvironmentToolBar extends PredictToolBar {
 
     // Default constructor
     public NaturalEnvironmentToolBar(
-            final NaturalEnvironmentActions naturalEnvironmentActions,
-            final ClientProperties pClientProperties ) {
+            final NaturalEnvironmentActions naturalEnvironmentActions ) {
         // NOTE: We make the Air Attenuation Check Box immediately so that the
         //  Optional Check Box method in the superclass doesn't need reference.
         useAirAttenuationCheckBox
                 = LabeledControlFactory.getUseAirAttenuationCheckBox(
-                pClientProperties,
                 naturalEnvironmentActions.useAirAttenuationAction );
 
         // Always call the superclass constructor first!
         super( naturalEnvironmentActions.predictActions,
                true,
-               naturalEnvironmentActions.resetAction,
-               pClientProperties );
+               naturalEnvironmentActions.resetAction );
     }
 
     /**
